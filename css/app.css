@@ -483,6 +483,12 @@ button:focus-visible {
 
 /* State colours */
 
+/* Before a round the ring is only a soft brand tint; its label stays a readable grey */
+body[data-state="idle"] .phase,
+body[data-state="ready"] .phase {
+  color: var(--muted);
+}
+
 body[data-state="running"] {
   --ring: var(--accent);
 }

@@ -4,10 +4,10 @@
 
 /* The mini timer sits on its own window background, so it differs from the page in a few colours */
 :root {
-  --bg: light-dark(#ffffff, #0f1115);
-  --alarm-bg: light-dark(#ffd6d6, #5a161b);
-  --btn: light-dark(#eef0f4, #1f2430);
-  --btn-line: light-dark(#d3d8e0, #3a4150);
+  --bg: light-dark(#ffffff, #0e0c16);
+  --alarm-bg: light-dark(#ffd6e0, #551632);
+  --btn: light-dark(#ece9f7, #211c33);
+  --btn-line: light-dark(#d6d0ea, #3a3456);
 }
 
 * {
@@ -143,6 +143,11 @@ button {
   border-color: var(--success);
   background: var(--success);
   color: var(--on-success);
+}
+
+body[data-state="idle"] .status,
+body[data-state="ready"] .status {
+  color: var(--muted);
 }
 
 body[data-state="running"] {

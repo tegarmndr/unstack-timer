@@ -5,31 +5,35 @@
 :root {
   color-scheme: light dark;
 
-  --bg: light-dark(#f5f6f8, #0f1115);
-  --alarm-bg: light-dark(#ffe0e0, #3a1215);
-  --surface: light-dark(#ffffff, #171a21);
-  --surface-sunken: light-dark(#f5f6f8, #11141a);
-  --line: light-dark(#dde1e8, #262b36);
-  --hover: light-dark(#eef0f4, #1f2430);
-  --chip: light-dark(#eef0f4, #1f2430);
-  --chip-text: light-dark(#3a4150, #c6cad6);
+  /* Brand: electric violet on violet-tinted neutrals */
+  --accent: light-dark(#5b45e0, #8b7bff);
+  --on-accent: light-dark(#ffffff, #0d0828);
 
-  --text: light-dark(#14161b, #e6e8ee);
-  --muted: light-dark(#5b6375, #8b93a7);
+  --bg: light-dark(#f7f6fb, #0e0c16);
+  --alarm-bg: light-dark(#ffe0e8, #3a1124);
+  --surface: light-dark(#ffffff, #161322);
+  --surface-sunken: light-dark(#f2f0f9, #121020);
+  --line: light-dark(#e1ddf0, #2a2540);
+  --hover: light-dark(#ece9f7, #211c33);
+  --chip: light-dark(#ece9f7, #211c33);
+  --chip-text: light-dark(#3f3760, #cdc6e6);
 
-  --accent: light-dark(#2f6fe0, #5b9dff);
-  --on-accent: light-dark(#ffffff, #06101f);
-  --warning: light-dark(#9a6700, #f2b84b);
-  --danger: light-dark(#c62828, #ff5c5c);
-  --rest: light-dark(#5f4bc4, #a99bff);
+  --text: light-dark(#17142a, #eeebfa);
+  --muted: light-dark(#625a80, #918aac);
+
+  /* States: each keeps its own hue so running, last minute, time's up and rest stay distinct */
+  --warning: light-dark(#9a6700, #ffcf5c);
+  --danger: light-dark(#c81e4a, #ff6b8b);
+  --rest: light-dark(#0f8f86, #4fd1c5);
 
   /* The same in both themes: filled buttons and pills keep their colour */
-  --success: #3ecf8e;
+  --success: #3ee09a;
   --on-success: #03140c;
-  --hint: #f2b84b;
+  --hint: #ffcf5c;
   --on-hint: #1a1300;
 
-  --ring: var(--muted);
+  /* Ring and progress colour; states override it. Before a round it's a soft brand tint, not grey. */
+  --ring: color-mix(in oklab, var(--accent) 55%, var(--line));
 
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
