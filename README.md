@@ -33,7 +33,7 @@ The principles behind it:
 
 3. When time is up, the alarm rings and you choose:
    - **Get a small hint / Get a bigger hint** to move on to the next round.
-   - **Think 5 more min** if you feel close to the answer. Only **once per problem**.
+   - **Think 5 more min** if you feel close to the answer, as often as you need. Each use is counted on the round label (`+5 ×3`) and in the log, so you can see when you're stuck.
    - **Solved** when you've cracked it. This button is also there while a round is running.
 4. After round 3 runs out, read the solution and press **Finish problem**.
 5. **Rest** to take a break between problems. Work time pauses while you rest, and the session log opens by itself.
