@@ -118,6 +118,7 @@ const en = {
   "log.rest": "Rest {n}",
   "log.now": "now",
   "log.extra": "+{min} min extra time",
+  "log.empty": "Your session history appears here once you start a session.",
 
   // Share
   "share.topic": "What did you practise?",
@@ -320,6 +321,7 @@ const id = {
   "log.rest": "Istirahat {n}",
   "log.now": "sekarang",
   "log.extra": "+{min} menit tambahan",
+  "log.empty": "Riwayat sesimu akan muncul di sini setelah kamu memulai sesi.",
 
   "share.topic": "Apa yang kamu latih?",
   "share.topicHint": "Opsional, tampil di gambar",

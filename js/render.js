@@ -28,7 +28,7 @@ function buttonsFor(compact) {
   const b = (action, label, kind, ico) => button(action, label, kind, compact ? "" : ico);
   switch (S.state) {
     case "idle":
-      return compact ? "" : b("startSession", t("btn.startSession"), "primary", "play");
+      return b("startSession", t("btn.startSession"), "primary", compact ? "" : "play");
     case "ready":
       return compact
         ? b("startProblem", t("btn.startProblem"), "primary")
@@ -72,11 +72,11 @@ export function render() {
   renderGuide();
   renderPips();
 
-  const showLog = ui.logOpen && S.state !== "idle";
-  $("summary").hidden = !showLog;
-  $("logBtn").hidden = S.state === "idle" || S.state === "done"; // the summary is always shown when done
-  $("logBtn").setAttribute("aria-expanded", String(showLog));
-  $("miniWrap").hidden = !MINI_SUPPORTED || S.state === "idle" || S.state === "done";
+  // History and Mini timer are always there, so nothing appears out of nowhere once a session starts.
+  $("summary").hidden = !ui.logOpen;
+  $("summary").classList.toggle("empty", S.blocks.length === 0);
+  $("logBtn").setAttribute("aria-expanded", String(ui.logOpen));
+  $("miniWrap").hidden = !MINI_SUPPORTED;
   document.querySelector('[data-action="toggleMini"]').setAttribute("aria-pressed", String(!!mini));
 
   if (mini) {
@@ -160,7 +160,7 @@ export function tick() {
   const titleKey = { running: "title.running", timesup: "title.timesUp", rest: "title.rest", done: "title.done" };
   document.title = t(titleKey[S.state] ?? "title.idle", { cd: v.cd, round: S.round });
 
-  if (ui.logOpen && S.state !== "idle") renderSummary(now);
+  if (ui.logOpen && S.blocks.length) renderSummary(now);
   if (mini) tickMini(v, work);
 }
 
