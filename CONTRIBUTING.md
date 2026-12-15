@@ -110,3 +110,46 @@ git config core.hooksPath .githooks
 ```
 
 The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR.
+
+## Releasing
+
+Releases are cut from `main` after the PRs for them are merged. Each one is a GitHub release with a
+`vX.Y.Z` tag and notes written for people who use the app.
+
+### Version number
+
+Versions follow [Semantic Versioning](https://semver.org/). Pick the bump from the commits on `main`
+since the last release (`git log --oneline vLAST..main`):
+
+| Since the last release                          | Bump          | Example         |
+| ----------------------------------------------- | ------------- | --------------- |
+| Any `!` or `BREAKING CHANGE`                    | **major**     | 1.1.0 → 2.0.0   |
+| Any `feat`                                      | **minor**     | 1.1.0 → 1.2.0   |
+| Only `fix` or `perf`                            | **patch**     | 1.1.0 → 1.1.1   |
+| Only `docs`, `chore`, `ci`, `build`, `style`, `refactor`, `test` | no release needed | |
+
+The highest row that applies wins: a `feat` plus a `fix` is a minor release.
+
+### Notes
+
+Start from [`.github/release-notes-template.md`](.github/release-notes-template.md):
+
+- **What's new**, **Fixes**, **Breaking changes**: one bullet per change, linked to its PR.
+  Delete the sections that have nothing in them.
+- Describe the change from the user's side ("Problems finished with the solution are now recorded"),
+  not the code's side ("add `done` counter to blocks").
+- End with the **Live** link and the **Full changes** compare link between the two tags.
+
+### Steps
+
+1. Merge the PRs for the release and update `main`.
+2. Choose the version with the table above.
+3. Fill in a copy of the notes template.
+4. Create the release from the latest commit on `main`:
+
+   ```sh
+   gh release create vX.Y.Z --target "$(git rev-parse origin/main)" \
+     --title "Unstuck vX.Y.Z" --notes-file notes.md
+   ```
+
+5. Check the release page and that the live site shows the change.
