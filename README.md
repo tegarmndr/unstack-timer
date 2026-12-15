@@ -1,0 +1,93 @@
+# Unstuck
+
+**Try first. Get a hint when stuck.**
+
+Unstuck is a personal timer for coding practice. It makes sure you give a problem a real attempt first, then hands you help step by step right when you get stuck, so every study session keeps moving.
+
+**Open it:** [tegarmndr.github.io/unstuck](https://tegarmndr.github.io/unstuck/)
+
+![Unstuck: a round in progress, time's up, and the mini timer](docs/screenshot.png)
+
+## Why Unstuck exists
+
+When practising coding with *deliberate practice*, there's one personal rule that matters: **if you've been stuck for about 10 minutes, look for a hint.** It keeps you on track for your learning goals and stops one problem from eating the whole session.
+
+That rule is hard to keep by willpower alone. When you're focused, it's easy to lose track of time and keep pushing long after progress has stopped. It's just as easy to give up too early. Unstuck **keeps the time limit for you.**
+
+The principles behind it:
+
+- **Speed over depth.** Each problem gets at most 3 rounds and has to end with an answer, even if that means reading the solution at the end.
+- **Simple.** Only what's really needed, in plain words, so it doesn't add mental load while you're focused on a problem.
+- **For personal use.** No account, no database, just one page on GitHub Pages.
+
+## How to use it
+
+1. **Start session** to begin tracking your work time.
+2. **Start problem** each time you begin a problem. A problem has 3 rounds:
+
+   | Round | Name | Default | What you do |
+   | --- | --- | --- | --- |
+   | 1 | On your own | 10 min | Work on it without help |
+   | 2 | Small hint | 5 min | Look at a small hint, then keep going |
+   | 3 | Bigger hint | 5 min | Look at a bigger hint |
+
+3. When time is up, the alarm rings and you choose:
+   - **Get a small hint / Get a bigger hint** to move on to the next round.
+   - **Think 5 more min** if you feel close to the answer. Only **once per problem**.
+   - **Solved** when you've cracked it. This button is also there while a round is running.
+4. After round 3 runs out, read the solution and press **Finish problem**.
+5. **Rest** to take a break between problems. Work time pauses while you rest, and the session log opens by itself.
+6. **End session** when you're done for the day.
+
+## Features
+
+- **An alarm that still rings in another tab.** The alarm sound is scheduled when the round starts, so it fires on time even when the tab isn't in front. If you allow notifications, you also get a "Time's up" notification.
+- **A mini timer** that stays on top of other apps, with its own action buttons. It opens automatically on **Start problem**. If you close its window with the X, click anywhere on the Unstuck page to bring it back. To turn it off, use the **Mini timer** button on the page.
+- **Adjustable round durations** through the **Rounds** button (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.
+- **A session log** through the **Log** button: total work and rest time, problems solved, and a breakdown of every work and rest block.
+- **Themes:** System, Light or Dark.
+
+## Limitations
+
+- **The mini timer only works in Chrome and Edge**, because it uses [Document Picture-in-Picture](https://developer.chrome.com/docs/web-platform/document-picture-in-picture). In other browsers the main timer still works normally.
+- **The mini timer can't open by itself when you switch tabs.** Browsers only allow a picture-in-picture window to open right after a click or key press on the page.
+- **Sessions aren't saved.** Refreshing or closing the tab clears the running session. The page asks for confirmation before it closes.
+
+## Privacy
+
+There's no account, server or database. Only two settings are stored, in your own browser's `localStorage`:
+
+| Key | Contents | When it's stored |
+| --- | --- | --- |
+| `unstuck-theme` | Theme choice | Only if you pick Light or Dark |
+| `unstuck-rounds` | Round 1–3 durations | Only if they differ from the defaults |
+
+The Inter and JetBrains Mono fonts are loaded from Google Fonts.
+
+## Running locally
+
+The whole app is one file, `index.html`, with no build step and no dependencies.
+
+```sh
+git clone https://github.com/tegarmndr/unstuck.git
+cd unstuck
+python3 -m http.server 5500
+```
+
+Then open [http://localhost:5500](http://localhost:5500). The Live Server extension for VS Code works too. The mini timer needs `localhost` or HTTPS.
+
+## Contributing
+
+Every change to `main` goes through a pull request, with commits following [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and one scope per PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Unstuck is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+
+- ✅ **Allowed:** using it, studying the code, and changing it for personal, educational or other non-commercial purposes.
+- ❌ **Not allowed:** selling it, or using it or a modified version of it for commercial purposes, without written permission.
+- If you share a copy, keep the license and the `Required Notice` line with it.
+
+For commercial use, contact [@tegarmndr](https://github.com/tegarmndr).
+
+Copyright (c) 2026 Tegar Mandiri.
