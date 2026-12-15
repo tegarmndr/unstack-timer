@@ -35,9 +35,17 @@ Scopes we use:
 | `theme` | Light / dark / system theme                               |
 | `a11y`  | Accessibility                                             |
 | `share` | Sharing a session as an image or text                     |
+| `i18n`  | Text in the dictionary and translations                   |
 | `repo`  | Repo rules, CI, templates, contributing docs              |
 
 Add a new scope here when a new part of the app appears, rather than stretching an existing one.
+
+## Text in the app
+
+Every piece of text the app shows lives in `js/i18n.js`, keyed by name: buttons, labels, the guide,
+the share card. Code calls `t("key", { vars })`; static text in `index.html` carries
+`data-i18n="key"` (or `data-i18n-attr="placeholder:key"`). To change wording, edit the dictionary,
+not the markup or the code. Add new text there too, so it can be translated.
 
 ## Commit messages
 
