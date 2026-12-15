@@ -127,7 +127,7 @@
   .summary-head{display:flex;justify-content:space-between;align-items:baseline}
   .summary h2,.settings h2{margin:0;font-size:15px;font-weight:600}
   .muted{font-size:12px;color:var(--muted)}
-  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .stat{background:var(--stat);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
   .stat span:first-child{font-size:11px;color:var(--muted)}
   .stat span:last-child{font-size:15px;font-weight:500}
@@ -204,6 +204,7 @@
     <div class="stats">
       <div class="stat"><span>Work time</span><span class="mono" id="workTime">00:00:00</span></div>
       <div class="stat"><span>Rest time</span><span class="mono" id="restTime">00:00:00</span></div>
+      <div class="stat"><span>Problems</span><span class="mono" id="problemCount">0</span></div>
       <div class="stat"><span>Solved</span><span class="mono" id="solvedCount">0</span></div>
     </div>
     <div id="rows"></div>
@@ -294,7 +295,7 @@
   // state: idle | ready | running | timesup | rest
   const S = {
     state: "idle",
-    blocks: [],            // { type: "work" | "rest", start, end, solved }
+    blocks: [],            // { type: "work" | "rest", start, end, done, solved }; done = problems finished, solved or with the solution
     problemNo: 0,
     round: 0, ext: false, extUsed: false,
     endAt: 0, roundTotal: 0, timer: null,
@@ -302,6 +303,8 @@
   const openBlock = () => S.blocks[S.blocks.length - 1];
   const sumBlocks = (type, now) => S.blocks.filter(b => b.type === type).reduce((a, b) => a + ((b.end ?? now) - b.start), 0);
   const solvedTotal = () => S.blocks.reduce((a, b) => a + (b.solved || 0), 0);
+  const doneTotal = () => S.blocks.reduce((a, b) => a + (b.done || 0), 0);
+  const tally = (done, solved) => `${done} ${done === 1 ? "problem" : "problems"} · ${solved} solved`;
 
   // ---------- Alarm sound (scheduled on the audio clock so it fires on time in a background tab) ----------
   let actx = null, alarmBus = null;
@@ -450,6 +453,7 @@
   function silence() { stopAlarm(); document.body.classList.remove("alarm"); }
   function endProblem(solved) {
     silence(); clearTimeout(S.timer);
+    openBlock().done++;              // "Finish problem" (looked at the solution) still counts as a problem done
     if (solved) openBlock().solved++;
     S.round = 0; S.ext = false; S.extUsed = false;
     S.state = "ready";
@@ -459,7 +463,7 @@
     startSession() {
       unlockAudio();
       if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
-      S.blocks = [{ type: "work", start: Date.now(), end: null, solved: 0 }];
+      S.blocks = [{ type: "work", start: Date.now(), end: null, done: 0, solved: 0 }];
       S.problemNo = 0;
       S.state = "ready";
     },
@@ -498,7 +502,7 @@
     backToWork() {
       const now = Date.now();
       openBlock().end = now;
-      S.blocks.push({ type: "work", start: now, end: null, solved: 0 });
+      S.blocks.push({ type: "work", start: now, end: null, done: 0, solved: 0 });
       S.state = "ready";
       logOpen = false;
     },
@@ -608,9 +612,8 @@
       case "idle":
         cd = mmss(roundMin[0] * 60000); phase = "Not started"; frac = 1; label = "No active problem"; break;
       case "ready": {
-        const n = solvedTotal();
         cd = mmss(roundMin[0] * 60000); phase = "Ready for the next problem"; frac = 1;
-        label = `${n} ${n === 1 ? "problem" : "problems"} solved`; break;
+        label = tally(doneTotal(), solvedTotal()); break;
       }
       case "running": {
         const left = S.endAt - now;
@@ -662,13 +665,14 @@
     $("startedAt").textContent = S.blocks.length ? `Started ${hm(S.blocks[0].start)}` : "";
     $("workTime").textContent = hms(sumBlocks("work", now));
     $("restTime").textContent = hms(sumBlocks("rest", now));
+    $("problemCount").textContent = doneTotal();
     $("solvedCount").textContent = solvedTotal();
     let w = 0, r = 0;
     $("rows").innerHTML = S.blocks.map(b => {
       const isRest = b.type === "rest";
       const label = isRest ? `Rest ${++r}` : `Work ${++w}`;
       const range = `${hm(b.start)} – ${b.end ? hm(b.end) : "now"}`;
-      const note = b.end === null ? "now" : isRest ? "" : `${b.solved} solved`;
+      const note = isRest ? (b.end === null ? "now" : "") : tally(b.done, b.solved);
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
         <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span></div></div>`;
