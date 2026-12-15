@@ -6,6 +6,7 @@ import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { S, ui } from "./state.js";
 import { initShare, shareActions } from "./share.js";
+import { askLanguageOnFirstVisit } from "./welcome.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange } from "./timer.js";
 
@@ -58,8 +59,9 @@ onLanguageChange(() => {
   render();
 });
 
-setLanguage(currentLanguage());
+setLanguage(currentLanguage(), { remember: false });
 initShare();
+askLanguageOnFirstVisit();
 setTheme(theme);
 setPalette(palette);
 setInterval(tick, 250);

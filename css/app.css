@@ -806,6 +806,91 @@ button:focus-visible {
   display: none;
 }
 
+/* First-visit language dialog, written in both languages */
+
+.lang-dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: 28px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+
+.lang-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-logo {
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.lang-dialog h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lang-dialog h2 [lang="id"] {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lang-options button {
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  font-size: 16px;
+}
+
+.lang-options button:hover {
+  border-color: var(--accent);
+}
+
+.lang-options .tag {
+  display: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.lang-options .suggested {
+  border-color: var(--accent);
+}
+
+.lang-options .suggested .tag {
+  display: inline-block;
+}
+
+.lang-dialog .note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* State colours */
 
 /* Before a round the ring is only a soft brand tint; its label stays a readable grey */

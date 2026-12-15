@@ -424,6 +424,8 @@ export const STRINGS = { en, id };
 export const LANGUAGES = ["en", "id"];
 
 // English unless "id" was chosen; index.html sets <html lang> from the same key before the page paints.
+// The key is stored once the visitor picks a language (the first visit asks), so it also tells us
+// whether they've been asked.
 const STORAGE_KEY = STORAGE_KEYS.lang;
 let lang = (() => {
   try {
@@ -438,12 +440,22 @@ const listeners = [];
 /** Called after the language changes, so the page can re-render its dynamic text. */
 export const onLanguageChange = (fn) => listeners.push(fn);
 
-export function setLanguage(next) {
-  lang = LANGUAGES.includes(next) ? next : "en";
+export function hasChosenLanguage() {
   try {
-    if (lang === "en") localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, lang);
-  } catch (e) {}
+    return localStorage.getItem(STORAGE_KEY) !== null;
+  } catch (e) {
+    return true; // no storage: don't ask on every visit
+  }
+}
+
+/** Applies a language; remember: false applies it without counting as the visitor's choice. */
+export function setLanguage(next, { remember = true } = {}) {
+  lang = LANGUAGES.includes(next) ? next : "en";
+  if (remember) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+  }
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-lang-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langChoice === lang)));
   applyStatic();

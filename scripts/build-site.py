@@ -64,7 +64,11 @@ def main(out: Path) -> None:
             f'<link rel="preload" href="{v("css/mini.css")}" as="style">')
     replace(index, '<link rel="icon" type="image/svg+xml" href="favicon.svg">',
             f'<link rel="icon" type="image/svg+xml" href="{v("favicon.svg")}">')
-    replace(index, '<img class="logo" src="favicon.svg"', f'<img class="logo" src="{v("favicon.svg")}"')
+    # Every <img src="favicon.svg"> (header logo, language dialog)
+    text = index.read_text()
+    if 'src="favicon.svg"' not in text:
+        sys.exit("build-site: expected at least one img with src=\"favicon.svg\" in index.html")
+    index.write_text(text.replace('src="favicon.svg"', f'src="{v("favicon.svg")}"'))
     replace(index, '<script type="module" src="js/main.js"></script>',
             f'<script type="module" src="{v("js/main.js")}"></script>')
     # The import map has to come before any module script.
