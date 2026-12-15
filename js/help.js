@@ -43,6 +43,8 @@ function guideText() {
       return `Out of rounds. Study the solution until you could explain it, then press Finish problem. Close to the answer? Think ${EXTRA_MIN} more min.`;
     case "rest":
       return "Take a break; your work time is paused. Press Back to work when you're ready.";
+    case "done":
+      return "Session complete. Look back at how it went, then press Done to clear it and start fresh.";
   }
   return "";
 }

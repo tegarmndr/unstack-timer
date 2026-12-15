@@ -40,12 +40,14 @@ function buttonsFor(compact) {
     }
     case "rest":
       return b("backToWork", "Back to work", "primary", "work");
+    case "done":
+      return compact ? "" : b("finishSession", "Done", "primary", "check");
   }
   return "";
 }
 
 function renderPips() {
-  $("pips").hidden = S.state === "rest";
+  $("pips").hidden = S.state === "rest" || S.state === "done";
   $("pips").innerHTML = ROUND_NAMES.map((name, i) => {
     const n = i + 1;
     const done = S.round > n || (S.round === n && S.state === "timesup");
@@ -64,9 +66,9 @@ export function render() {
 
   const showLog = ui.logOpen && S.state !== "idle";
   $("summary").hidden = !showLog;
-  $("logBtn").hidden = S.state === "idle";
+  $("logBtn").hidden = S.state === "idle" || S.state === "done"; // the summary is always shown when done
   $("logBtn").setAttribute("aria-expanded", String(showLog));
-  $("miniWrap").hidden = !MINI_SUPPORTED || S.state === "idle";
+  $("miniWrap").hidden = !MINI_SUPPORTED || S.state === "idle" || S.state === "done";
   document.querySelector('[data-action="toggleMini"]').setAttribute("aria-pressed", String(!!mini));
 
   if (mini) {
@@ -113,6 +115,15 @@ function timerView(now) {
       const r = now - openBlock().start;
       return { cd: r >= 3600000 ? hms(r) : hms(r).slice(3), phase: "Resting", frac: 1, label: "Resting" };
     }
+    case "done": {
+      const work = sumBlocks("work", now);
+      return {
+        cd: work >= 3600000 ? hms(work) : hms(work).slice(3),
+        phase: "Session complete",
+        frac: 1,
+        label: tally(doneTotal(), solvedTotal()),
+      };
+    }
   }
 }
 
@@ -145,7 +156,9 @@ export function tick() {
         ? "⏰ Time's up · Unstuck"
         : S.state === "rest"
           ? `Resting · ${v.cd} · Unstuck`
-          : "Unstuck";
+          : S.state === "done"
+            ? "Session complete · Unstuck"
+            : "Unstuck";
 
   if (ui.logOpen && S.state !== "idle") renderSummary(now);
   if (mini) tickMini(v, work);
