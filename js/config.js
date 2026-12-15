@@ -10,4 +10,5 @@ export const STORAGE_KEYS = {
   theme: "unstuck-theme",
   rounds: "unstuck-rounds",
   helpSeen: "unstuck-help-seen",
+  palette: "unstuck-palette",
 };

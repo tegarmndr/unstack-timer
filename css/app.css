@@ -626,6 +626,41 @@ button:focus-visible {
   cursor: default;
 }
 
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.palettes button {
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 10px 6px;
+  border-radius: 12px;
+  color: var(--muted);
+  font: 500 12px var(--sans);
+}
+
+.palettes button:hover {
+  background: var(--hover);
+}
+
+.palettes button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--chip);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--swatch), #000 15%);
+}
+
 /* Session log */
 
 .summary {

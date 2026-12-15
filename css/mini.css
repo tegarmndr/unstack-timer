@@ -2,12 +2,10 @@
 
 @import url("tokens.css");
 
-/* The mini timer sits on its own window background, so it differs from the page in a few colours */
+/* Buttons in the small window use the palette's chip colour with a slightly stronger edge */
 :root {
-  --bg: light-dark(#ffffff, #0e0c16);
-  --alarm-bg: light-dark(#ffd6e0, #551632);
-  --btn: light-dark(#ece9f7, #211c33);
-  --btn-line: light-dark(#d6d0ea, #3a3456);
+  --btn: var(--chip);
+  --btn-line: color-mix(in oklab, var(--line), var(--text) 12%);
 }
 
 * {

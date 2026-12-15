@@ -1,7 +1,7 @@
 // The mini timer: a Document Picture-in-Picture window that stays on top of other apps (Chrome/Edge).
 
 import { S } from "./state.js";
-import { theme, onThemeChange } from "./theme.js";
+import { onAppearanceChange, palette, theme } from "./theme.js";
 
 export const MINI_SUPPORTED = "documentPictureInPicture" in window;
 
@@ -36,6 +36,7 @@ export async function openMini() {
 
   const d = mini.document;
   d.documentElement.dataset.theme = theme;
+  if (palette !== "violet") d.documentElement.dataset.palette = palette;
   d.head.innerHTML = `<meta charset="UTF-8"><title>Unstuck</title>
     <link rel="stylesheet" href="${new URL("css/mini.css", document.baseURI)}">`;
   d.body.innerHTML = `
@@ -68,8 +69,12 @@ export function closeMini() {
 
 export const toggleMini = () => (mini ? closeMini() : openMini());
 
-onThemeChange((t) => {
-  if (mini) mini.document.documentElement.dataset.theme = t;
+onAppearanceChange(({ theme: t, palette: p }) => {
+  if (!mini) return;
+  const html = mini.document.documentElement;
+  html.dataset.theme = t;
+  if (p === "violet") delete html.dataset.palette;
+  else html.dataset.palette = p;
 });
 
 // Browsers only allow opening PiP right after a click or key press on the page itself (clicking the

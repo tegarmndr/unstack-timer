@@ -7,8 +7,8 @@ import { roundMin } from "./rounds.js";
 import { S } from "./state.js";
 
 // Bump when the guide gains something returning visitors should notice; the link then shows "New".
-// 1: first guide. 2: sharing a session.
-const HELP_VERSION = 2;
+// 1: first guide. 2: sharing a session. 3: colour palettes.
+const HELP_VERSION = 3;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {
@@ -140,7 +140,8 @@ function helpHtml() {
           it off with the Mini timer button.</li>
         <li><b>On a phone</b>, the alarm may not sound while the screen is locked or you're in another
           app. A computer works best.</li>
-        <li><b>Settings</b> changes the length of each round and the theme.</li>
+        <li><b>Settings</b> changes the length of each round, the theme and the colour: violet, rose,
+          peach, teal or sky. Your share card uses the colour you pick.</li>
         <li><b>Share</b> a session from its summary, as an image or as text. The image is made in your
           browser; nothing is uploaded.</li>
         <li>Everything stays in this browser tab. Closing or refreshing it ends the session.</li>
