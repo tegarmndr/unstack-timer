@@ -86,16 +86,31 @@
   .b-primary:hover,.b-warn:hover,.b-ok:hover{filter:brightness(1.08)}
 
   .mini{display:flex;justify-content:center}
-  .mini button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;
+  .mini button,.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;
                background:var(--chip);color:var(--chip-text);font:500 13px var(--sans)}
   .bottom{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
   .theme{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .theme button{min-height:44px;padding:0 12px;border:0;border-radius:0;font:500 13px var(--sans);color:var(--muted)}
   .theme button[aria-pressed="true"]{background:var(--chip);color:var(--text);font-weight:600}
 
+  .chip[aria-expanded="true"]{color:var(--text);font-weight:600}
+
+  .settings{display:flex;flex-direction:column;gap:14px}
+  .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field .fname{font-size:13px;font-weight:600}
+  .field .fsub{font-size:12px;color:var(--muted);margin-top:-4px}
+  .field input{font:500 16px var(--mono);min-height:44px;width:100%;padding:0 12px;border-radius:10px;
+               border:1px solid var(--line);background:var(--stat);color:var(--text)}
+  .field input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+  .field input[aria-invalid="true"]{border-color:var(--red)}
+  .settings-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .settings-foot button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:500 13px var(--sans)}
+  .settings-foot button:disabled{opacity:.45;cursor:default}
+
   .summary{display:flex;flex-direction:column;gap:12px}
   .summary-head{display:flex;justify-content:space-between;align-items:baseline}
-  .summary h2{margin:0;font-size:15px;font-weight:600}
+  .summary h2,.settings h2{margin:0;font-size:15px;font-weight:600}
   .muted{font-size:12px;color:var(--muted)}
   .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .stat{background:var(--stat);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -151,6 +166,21 @@
     <div class="actions" id="actions"></div>
   </section>
 
+  <section class="card settings" id="settings" aria-labelledby="settingsTitle" hidden>
+    <div class="summary-head">
+      <h2 id="settingsTitle">Round durations</h2>
+      <span class="muted">in minutes</span>
+    </div>
+    <div class="fields" id="fields"></div>
+    <div class="settings-foot">
+      <span class="muted" id="settingsNote" aria-live="polite"></span>
+      <button type="button" class="b-ghost" data-action="resetRounds" id="resetRounds">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset to defaults
+      </button>
+    </div>
+  </section>
+
   <section class="card summary" id="summary" hidden>
     <div class="summary-head">
       <h2>Session summary</h2>
@@ -165,6 +195,10 @@
   </section>
 
   <div class="bottom">
+  <button type="button" class="chip" data-action="toggleSettings" id="settingsBtn" aria-expanded="false" aria-controls="settings">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    Rounds
+  </button>
   <div class="mini" id="miniWrap" hidden>
     <button type="button" data-action="toggleMini">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1"/></svg>
@@ -182,7 +216,8 @@
 <script>
 (() => {
   // ---------- Settings (minutes) ----------
-  const ROUND_MIN = [10, 5, 5];          // round 1, 2, 3
+  const DEFAULT_ROUND_MIN = [10, 5, 5];  // round 1, 2, 3; used until the user changes them
+  const ROUND_LIMITS = { min: 1, max: 180 };
   const EXTRA_MIN = 5;                   // "Think 5 more min", once per problem
   const ROUND_NAMES = ["On your own", "Small hint", "Bigger hint"];
 
@@ -192,6 +227,47 @@
   const hms = ms => { const t = Math.max(0, Math.floor(ms / 1000)); return `${pad(Math.floor(t / 3600))}:${pad(Math.floor(t % 3600 / 60))}:${pad(t % 60)}`; };
   const hm = ts => { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   const C = 691.15;
+
+  // ---------- Round durations (optional; stored only when they differ from the defaults) ----------
+  const ROUNDS_KEY = "unstuck-rounds";
+  const validMin = v => Number.isInteger(v) && v >= ROUND_LIMITS.min && v <= ROUND_LIMITS.max;
+  function loadRounds() {
+    try {
+      const v = JSON.parse(localStorage.getItem(ROUNDS_KEY));
+      if (Array.isArray(v) && v.length === 3 && v.every(validMin)) return v;
+    } catch (e) {}
+    return DEFAULT_ROUND_MIN.slice();
+  }
+  let roundMin = loadRounds();
+  const isDefaultRounds = () => roundMin.every((m, i) => m === DEFAULT_ROUND_MIN[i]);
+  function saveRounds() {
+    try {
+      if (isDefaultRounds()) localStorage.removeItem(ROUNDS_KEY);
+      else localStorage.setItem(ROUNDS_KEY, JSON.stringify(roundMin));
+    } catch (e) {}
+  }
+
+  // ---------- Round durations panel ----------
+  let settingsOpen = false;
+  function renderFields() {
+    $("fields").innerHTML = ROUND_NAMES.map((name, i) => `
+      <label class="field" for="r${i + 1}">
+        <span class="fname">Round ${i + 1}</span><span class="fsub">${name}</span>
+        <input type="number" id="r${i + 1}" data-round="${i}" value="${roundMin[i]}" placeholder="${DEFAULT_ROUND_MIN[i]}"
+               min="${ROUND_LIMITS.min}" max="${ROUND_LIMITS.max}" step="1" inputmode="numeric" required>
+      </label>`).join("");
+  }
+  function onRoundInput(e) {
+    const el = e.target.closest("[data-round]"); if (!el) return;
+    const v = Number(el.value), ok = el.value !== "" && validMin(v);
+    el.setAttribute("aria-invalid", String(!ok));
+    if (ok) { roundMin[+el.dataset.round] = v; saveRounds(); }
+    render();
+  }
+  function onRoundCommit(e) {     // leaving a field with a bad value puts the saved one back
+    const el = e.target.closest("[data-round]"); if (!el) return;
+    el.value = roundMin[+el.dataset.round]; el.setAttribute("aria-invalid", "false"); render();
+  }
 
   // ---------- State ----------
   // state: idle | ready | running | timesup | rest
@@ -371,12 +447,12 @@
       if (!mini) openMini();               // must run inside the click
       S.problemNo++;
       S.round = 1; S.ext = false; S.extUsed = false;
-      startRound(ROUND_MIN[0]);
+      startRound(roundMin[0]);
     },
     nextHint() {
       silence();
       S.round++; S.ext = false;
-      startRound(ROUND_MIN[S.round - 1]);
+      startRound(roundMin[S.round - 1]);
     },
     extend() {
       if (S.extUsed) return;
@@ -386,6 +462,11 @@
     },
     solved() { endProblem(true); },
     finish() { endProblem(false); },
+    toggleSettings() {
+      settingsOpen = !settingsOpen;
+      if (settingsOpen) { renderFields(); setTimeout(() => $("r1").focus()); }   // focus once the panel is shown
+    },
+    resetRounds() { roundMin = DEFAULT_ROUND_MIN.slice(); saveRounds(); renderFields(); },
     rest() {
       const now = Date.now();
       openBlock().end = now;
@@ -430,6 +511,13 @@
 
   function render() {
     document.body.dataset.state = S.state;
+    $("settings").hidden = !settingsOpen;
+    $("settingsBtn").setAttribute("aria-expanded", String(settingsOpen));
+    $("resetRounds").disabled = isDefaultRounds();
+    const bad = !!document.querySelector('#fields [aria-invalid="true"]');
+    $("settingsNote").textContent = bad ? `Use a whole number from ${ROUND_LIMITS.min} to ${ROUND_LIMITS.max}.`
+      : (S.state === "running" || S.state === "timesup") ? "Changes apply from the next round."
+      : isDefaultRounds() ? `Default: ${DEFAULT_ROUND_MIN.join(" / ")} min.` : `Default was ${DEFAULT_ROUND_MIN.join(" / ")} min.`;
     $("actions").innerHTML = buttonsFor(false);
 
     // Round pips
@@ -475,10 +563,10 @@
     const name = ROUND_NAMES[S.round - 1];
     switch (S.state) {
       case "idle":
-        cd = mmss(ROUND_MIN[0] * 60000); phase = "Not started"; frac = 1; label = "No active problem"; break;
+        cd = mmss(roundMin[0] * 60000); phase = "Not started"; frac = 1; label = "No active problem"; break;
       case "ready": {
         const n = solvedTotal();
-        cd = mmss(ROUND_MIN[0] * 60000); phase = "Ready for the next problem"; frac = 1;
+        cd = mmss(roundMin[0] * 60000); phase = "Ready for the next problem"; frac = 1;
         label = `${n} ${n === 1 ? "problem" : "problems"} solved`; break;
       }
       case "running": {
@@ -553,6 +641,8 @@
     fn(); render();
   }
   document.addEventListener("click", onClick);
+  $("fields").addEventListener("input", onRoundInput);
+  $("fields").addEventListener("change", onRoundCommit);
   window.addEventListener("beforeunload", e => { if (S.state !== "idle") { e.preventDefault(); e.returnValue = ""; } });
 
   setTheme(theme);
