@@ -242,7 +242,7 @@
   // ---------- Settings (minutes) ----------
   const DEFAULT_ROUND_MIN = [10, 5, 5];  // round 1, 2, 3; used until the user changes them
   const ROUND_LIMITS = { min: 1, max: 180 };
-  const EXTRA_MIN = 5;                   // "Think 5 more min", once per problem
+  const EXTRA_MIN = 5;                   // "Think 5 more min": as often as you like, and every use is shown
   const ROUND_NAMES = ["On your own", "Small hint", "Bigger hint"];
 
   const $ = id => document.getElementById(id);
@@ -299,9 +299,9 @@
   // state: idle | ready | running | timesup | rest
   const S = {
     state: "idle",
-    blocks: [],            // { type: "work" | "rest", start, end, done, solved }; done = problems finished, solved or with the solution
+    blocks: [],            // { type: "work" | "rest", start, end, done, solved, extraMin }; done = problems finished, solved or with the solution
     problemNo: 0,
-    round: 0, ext: false, extUsed: false,
+    round: 0, ext: 0,      // ext = times "+5 min" was used in the current round
     endAt: 0, roundTotal: 0, timer: null,
   };
   const openBlock = () => S.blocks[S.blocks.length - 1];
@@ -309,6 +309,9 @@
   const solvedTotal = () => S.blocks.reduce((a, b) => a + (b.solved || 0), 0);
   const doneTotal = () => S.blocks.reduce((a, b) => a + (b.done || 0), 0);
   // "3 problems · 2 solved", plus "· 1 with solution" where there's room (the log rows)
+  // " · +5" after the first extra 5 minutes in a round, " · +5 ×3" after the third
+  // (non-breaking spaces keep "+5 ×3" together if the label wraps)
+  const extLabel = () => S.ext ? ` · +${EXTRA_MIN}${S.ext > 1 ? `\u00a0×${S.ext}` : "\u00a0min"}` : "";
   const tally = (done, solved, withSolution) =>
     `${done} ${done === 1 ? "problem" : "problems"} · ${solved} solved${withSolution ? ` · ${done - solved} with solution` : ""}`;
 
@@ -461,7 +464,7 @@
     silence(); clearTimeout(S.timer);
     openBlock().done++;              // "Finish problem" (looked at the solution) still counts as a problem done
     if (solved) openBlock().solved++;
-    S.round = 0; S.ext = false; S.extUsed = false;
+    S.round = 0; S.ext = 0;
     S.state = "ready";
   }
 
@@ -469,7 +472,7 @@
     startSession() {
       unlockAudio();
       if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
-      S.blocks = [{ type: "work", start: Date.now(), end: null, done: 0, solved: 0 }];
+      S.blocks = [{ type: "work", start: Date.now(), end: null, done: 0, solved: 0, extraMin: 0 }];
       S.problemNo = 0;
       S.state = "ready";
     },
@@ -477,18 +480,18 @@
       unlockAudio();
       if (!mini) openMini();               // must run inside the click
       S.problemNo++;
-      S.round = 1; S.ext = false; S.extUsed = false;
+      S.round = 1; S.ext = 0;
       startRound(roundMin[0]);
     },
     nextHint() {
       silence();
-      S.round++; S.ext = false;
+      S.round++; S.ext = 0;
       startRound(roundMin[S.round - 1]);
     },
     extend() {
-      if (S.extUsed) return;
       silence();
-      S.ext = true; S.extUsed = true;
+      S.ext++;
+      openBlock().extraMin += EXTRA_MIN;
       startRound(EXTRA_MIN);
     },
     solved() { endProblem(true); },
@@ -508,7 +511,7 @@
     backToWork() {
       const now = Date.now();
       openBlock().end = now;
-      S.blocks.push({ type: "work", start: now, end: null, done: 0, solved: 0 });
+      S.blocks.push({ type: "work", start: now, end: null, done: 0, solved: 0, extraMin: 0 });
       S.state = "ready";
       logOpen = false;
     },
@@ -547,7 +550,7 @@
           + `<div class="sub">${b("endSession", "End session", "quiet", "stop")}</div>`;
       case "running": return b("solved", "Solved", "ok", "check");
       case "timesup": {
-        const more = S.extUsed ? "" : b("extend", compact ? "+5 min" : `Think ${EXTRA_MIN} more min`, "ghost", "clock");
+        const more = b("extend", compact ? `+${EXTRA_MIN} min` : `Think ${EXTRA_MIN} more min`, "ghost", "clock");
         if (S.round < 3) {
           const hint = compact ? "Get hint" : (S.round === 1 ? "Get a small hint" : "Get a bigger hint");
           return b("nextHint", hint, "warn", "bulb") + more + b("solved", "Solved", "ok", "check");
@@ -576,7 +579,7 @@
       const n = i + 1;
       const done = S.round > n || (S.round === n && S.state === "timesup");
       const cur = S.round === n && S.state === "running";
-      return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${n} · ${name}${cur && S.ext ? " · +5" : ""}</span>`;
+      return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${n} · ${name}${cur ? extLabel() : ""}</span>`;
     }).join("");
 
     // Session log (Log button; opens by itself while resting)
@@ -625,7 +628,7 @@
         const left = S.endAt - now;
         if (left <= 0) { timesUp(); return; }   // backup in case setTimeout fired late
         cd = mmss(left); frac = left / S.roundTotal;
-        phase = `Round ${S.round} · ${name}${S.ext ? " · +5 min" : ""}`;
+        phase = `Round ${S.round} · ${name}${extLabel()}`;
         label = `Problem ${S.problemNo} · Round ${S.round}/3`;
         document.body.classList.toggle("lastmin", left <= 60000);
         break;
@@ -659,7 +662,7 @@
         S.state === "idle" ? "" : `Session ${hms(work)}${S.state === "rest" ? " · paused" : ""}`;
       d.getElementById("mCd").textContent = cd;
       d.getElementById("mStatus").textContent =
-        S.state === "running" ? `Round ${S.round}/3 · ${name}${S.ext ? " · +5" : ""}`
+        S.state === "running" ? `Round ${S.round}/3 · ${name}${extLabel()}`
         : S.state === "timesup" ? `Round ${S.round}/3 · ${S.round < 3 ? "Time's up" : "Out of rounds"}`
         : S.state === "rest" ? "Resting" : phase;
       d.getElementById("mBar").style.width = `${Math.max(0, Math.min(1, frac)) * 100}%`;
@@ -682,7 +685,8 @@
       const note = isRest ? (b.end === null ? "now" : "") : tally(b.done, b.solved, true);
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
-        <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span></div></div>`;
+        <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span>${
+          b.extraMin ? `<span class="muted">+${b.extraMin} min extra time</span>` : ""}</div></div>`;
     }).join("");
   }
 
