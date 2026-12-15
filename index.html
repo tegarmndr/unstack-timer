@@ -83,6 +83,10 @@
   .b-warn{background:#f2b84b;border-color:#f2b84b;color:#1a1300}
   .b-ok{background:var(--green);border-color:var(--green);color:#03140c}
   .b-ghost{font-weight:500}
+  /* Secondary, less prominent action on its own line under the main ones (e.g. End session) */
+  .actions .sub{flex-basis:100%;display:flex;justify-content:center}
+  .b-quiet{border-color:transparent;font:500 13px var(--sans);color:var(--muted);min-height:44px;padding:0 14px}
+  .b-quiet:hover{color:var(--red);background:var(--hover)}
   .ico{flex:none;display:block}
   .b-ghost:hover{background:var(--hover)}
   .b-primary:hover,.b-warn:hover,.b-ok:hover{filter:brightness(1.08)}
@@ -521,7 +525,8 @@
     switch (S.state) {
       case "idle": return compact ? "" : b("startSession", "Start session", "primary", "play");
       case "ready": return compact ? b("startProblem", "Start problem", "primary")
-        : b("startProblem", "Start problem", "primary", "play") + b("rest", "Rest", "ghost", "coffee") + b("endSession", "End session", "ghost", "stop");
+        : b("startProblem", "Start problem", "primary", "play") + b("rest", "Rest", "ghost", "coffee")
+          + `<div class="sub">${b("endSession", "End session", "quiet", "stop")}</div>`;
       case "running": return b("solved", "Solved", "ok", "check");
       case "timesup": {
         const more = S.extUsed ? "" : b("extend", compact ? "+5 min" : `Think ${EXTRA_MIN} more min`, "ghost", "clock");
