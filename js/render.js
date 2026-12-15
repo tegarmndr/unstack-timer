@@ -41,7 +41,7 @@ function buttonsFor(compact) {
       const more = b("extend", t(compact ? "btn.thinkMoreShort" : "btn.thinkMore", { min: EXTRA_MIN }), "ghost", "clock");
       if (S.round < 3) {
         const hint = t(compact ? "btn.hintShort" : S.round === 1 ? "btn.smallHint" : "btn.biggerHint");
-        return b("nextHint", hint, "warn", "bulb") + more + b("solved", t("btn.solved"), "ok", "check");
+        return b("nextHint", hint, "warn", "book") + more + b("solved", t("btn.solved"), "ok", "check");
       }
       return more + b("finish", t("btn.finish"), "primary", "flag");
     }

@@ -12,11 +12,11 @@ const en = {
 
   // Rounds
   "round.1": "On your own",
-  "round.2": "Small hint",
-  "round.3": "Bigger hint",
+  "round.2": "Peek at a hint",
+  "round.3": "Peek at the approach",
 
   // Header and guide panel
-  tagline: "Try first. Get a hint when stuck.",
+  tagline: "Try first. Then peek at your own hints.",
   "help.link": "How it works",
   "help.new": "New",
   "help.title": "How it works",
@@ -32,7 +32,7 @@ const en = {
   "phase.ready": "Ready for the next problem",
   "phase.round": "Round {round} · {name}{ext}",
   "phase.timesUp": "Time's up",
-  "phase.outOfRounds": "Out of rounds · look at the solution",
+  "phase.outOfRounds": "Out of rounds · open the solution",
   "phase.resting": "Resting",
   "phase.complete": "Session complete",
   pip: "{n} · {name}{ext}",
@@ -52,9 +52,9 @@ const en = {
   "btn.solved": "Solved",
   "btn.thinkMore": "Think {min} more min",
   "btn.thinkMoreShort": "+{min} min",
-  "btn.smallHint": "Get a small hint",
-  "btn.biggerHint": "Get a bigger hint",
-  "btn.hintShort": "Get hint",
+  "btn.smallHint": "Peek at a hint",
+  "btn.biggerHint": "Peek at the approach",
+  "btn.hintShort": "Peek",
   "btn.finish": "Finish problem",
   "btn.backToWork": "Back to work",
   "btn.done": "Done",
@@ -77,7 +77,7 @@ const en = {
   // Notifications
   "notify.title": "Time's up",
   "notify.roundOver": "Round {round} is over.",
-  "notify.outOfRounds": "Out of rounds. Look at the solution.",
+  "notify.outOfRounds": "Out of rounds. Open the solution from your problem's source.",
 
   // Bottom bar
   "bar.settings": "Settings",
@@ -151,40 +151,41 @@ const en = {
   },
 
   // The line under the buttons, per state
-  "guide.idle": "Press Start session when you sit down to practise. Your work time starts counting.",
+  "guide.idle":
+    "Unstuck doesn't give hints or answers. It times your attempts and tells you when to look at your problem's own hints. Press Start session when you're ready.",
   "guide.ready":
-    "Pick a problem, then press Start problem: {r1} min on your own first. Need a break? Rest pauses your work time.",
+    "Pick a problem from your book, course or website, then press Start problem: {r1} min on your own first. Need a break? Rest pauses your work time.",
   "guide.extra": "{min} more minutes to finish your idea. Press Solved as soon as you crack it.",
   "guide.round1": "Work on it without any help. Press Solved as soon as you crack it.",
   "guide.round2":
-    "Take a small hint: a nudge, like the problem's first hint or its topic. Then keep going on your own.",
+    "Open your problem's hints (in the book, site or course) and take just a small one: the first hint or the topic. Then keep going on your own.",
   "guide.round3":
-    "Take a bigger hint: the approach, without the full answer. Then keep going. Press Solved when you crack it.",
+    "Look up the approach in your problem's source, but not the full answer. Then keep going. Press Solved when you crack it.",
   "guide.timesUp1":
-    "Still stuck? Take a small hint for the next round ({mins} min). Close to the answer? Think {min} more min. Cracked it? Solved.",
+    "Still stuck? Peek at a hint from your problem's source, with {mins} min for the next round. Close to the answer? Think {min} more min. Cracked it? Solved.",
   "guide.timesUp2":
-    "Still stuck? Take a bigger hint for the next round ({mins} min). Close to the answer? Think {min} more min. Cracked it? Solved.",
+    "Still stuck? Peek at the approach in your problem's source, with {mins} min for the next round. Close to the answer? Think {min} more min. Cracked it? Solved.",
   "guide.outOfRounds":
-    "Out of rounds. Study the solution until you could explain it, then press Finish problem. Close to the answer? Think {min} more min.",
+    "Out of rounds. Open the solution from your problem's source and study it until you could explain it, then press Finish problem. Close to the answer? Think {min} more min.",
   "guide.rest": "Take a break; your work time is paused. Press Back to work when you're ready.",
   "guide.done": "Nice work. Share it from the summary below if you like, then press Done to start fresh.",
 
   // How it works panel (inline HTML allowed)
   "help.lead":
-    "<b>Unstuck is a timer for practice problems.</b> It makes you try each problem on your own first, then lets you get help one step at a time, so you neither give up too early nor stay stuck for an hour.",
+    "<b>Unstuck is a timer for practice problems. It doesn't give hints or answers.</b> It makes you try each problem on your own first, then tells you when to look at the problem's own hints, one step at a time, so you neither give up too early nor stay stuck for an hour.",
   "help.problem":
     "A <b>problem</b> is any single exercise you solve to learn: a coding challenge, a maths question, a physics exercise, a grammar drill.",
   "help.hintsTitle": "Hints come from your problem, not from Unstuck",
   "help.hintsIntro":
-    "Unstuck only tells you <i>when</i> to look. You take the hint from wherever the problem comes from: the book, the course, the website, or a friend.",
+    "Unstuck only tells you <i>when</i> to look. You look wherever the problem comes from: the book, the course, the website, or a friend. Each round lets you see a little more:",
   "help.colGeneral": "In general",
   "help.colCoding": "In coding",
-  "help.smallHint": "Small hint",
+  "help.smallHint": "Hint",
   "help.smallHintWhat": "a nudge in the right direction",
   "help.smallHintGeneral": 'The hint at the back of the book, or a friend saying "think about the area first"',
   "help.smallHintCoding": 'The problem\'s first hint, its topic tag (say, "two pointers"), or one example worked by hand',
-  "help.biggerHint": "Bigger hint",
-  "help.biggerHintWhat": "the approach, not the answer",
+  "help.biggerHint": "Approach",
+  "help.biggerHintWhat": "how to solve it, not the answer",
   "help.biggerHintGeneral": "The first steps of a worked example, or the matching section of your notes",
   "help.biggerHintCoding": "The idea or pseudocode from the editorial, without the code",
   "help.solution": "Solution",
@@ -195,11 +196,11 @@ const en = {
   "help.step1": "<b>Start session</b> when you sit down to practise. Your work time starts counting.",
   "help.step2": "<b>Start problem.</b> Round 1, <i>on your own</i>: {r1} min, just you and the problem.",
   "help.step3":
-    "Time's up and still stuck? Take a <b>small hint</b> for round 2 ({r2} min). Still stuck after that? A <b>bigger hint</b> for round 3 ({r3} min).",
+    "Time's up and still stuck? Round 2 ({r2} min): <b>peek at a hint</b> from the problem's source. Still stuck after that? Round 3 ({r3} min): <b>peek at the approach</b>.",
   "help.step4":
     "Close to the answer? <b>Think {min} more min</b>, as often as you need. Each extra {min} minutes is counted, so you can see when you're really stuck.",
   "help.step5":
-    "Press <b>Solved</b> as soon as you crack it. If round 3 runs out, study the <b>solution</b> until you could explain it, then press <b>Finish problem</b>. Every problem ends with an answer, and you move on.",
+    "Press <b>Solved</b> as soon as you crack it. If round 3 runs out, open the <b>solution</b> from the problem's source and study it until you could explain it, then press <b>Finish problem</b>. Every problem ends with an answer, and you move on.",
   "help.step6": "<b>Rest</b> between problems. <b>History</b> shows how your session went.",
   "help.step7":
     "<b>End session</b> when you're done. You'll see a summary you can <b>share</b> as an image or as text, to show what you got through.",
@@ -210,7 +211,7 @@ const en = {
     'When you press Start session, your browser asks to <b>show notifications</b>. Allow it, so "Time\'s up" reaches you while you\'re in another tab or app.',
   "help.logTitle": "Reading your history",
   "help.logProblems": "<b>Problems</b>: every problem you finished.",
-  "help.logSolved": "<b>Solved</b>: you cracked it yourself. Using hints still counts.",
+  "help.logSolved": "<b>Solved</b>: you cracked it yourself. Peeking at hints still counts.",
   "help.logWithSolution": "<b>With solution</b>: you needed the full solution. Worth trying again another day.",
   "help.knowTitle": "Good to know",
   "help.knowMini":
@@ -228,10 +229,10 @@ const id = {
   locale: "id-ID",
 
   "round.1": "Sendiri",
-  "round.2": "Petunjuk kecil",
-  "round.3": "Petunjuk besar",
+  "round.2": "Intip petunjuk",
+  "round.3": "Intip pendekatan",
 
-  tagline: "Coba dulu. Ambil petunjuk saat buntu.",
+  tagline: "Coba dulu. Baru intip petunjuk soalmu.",
   "help.link": "Cara pakai",
   "help.new": "Baru",
   "help.title": "Cara pakai",
@@ -246,7 +247,7 @@ const id = {
   "phase.ready": "Siap untuk soal berikutnya",
   "phase.round": "Ronde {round} · {name}{ext}",
   "phase.timesUp": "Waktu habis",
-  "phase.outOfRounds": "Ronde habis · lihat solusinya",
+  "phase.outOfRounds": "Ronde habis · buka solusinya",
   "phase.resting": "Istirahat",
   "phase.complete": "Sesi selesai",
   pip: "{n} · {name}{ext}",
@@ -261,9 +262,9 @@ const id = {
   "btn.solved": "Berhasil",
   "btn.thinkMore": "Pikir {min} menit lagi",
   "btn.thinkMoreShort": "+{min} mnt",
-  "btn.smallHint": "Ambil petunjuk kecil",
-  "btn.biggerHint": "Ambil petunjuk besar",
-  "btn.hintShort": "Petunjuk",
+  "btn.smallHint": "Intip petunjuk",
+  "btn.biggerHint": "Intip pendekatan",
+  "btn.hintShort": "Intip",
   "btn.finish": "Selesaikan soal",
   "btn.backToWork": "Kembali kerja",
   "btn.done": "Selesai",
@@ -283,7 +284,7 @@ const id = {
 
   "notify.title": "Waktu habis",
   "notify.roundOver": "Ronde {round} selesai.",
-  "notify.outOfRounds": "Ronde habis. Lihat solusinya.",
+  "notify.outOfRounds": "Ronde habis. Buka solusi dari sumber soalmu.",
 
   "bar.settings": "Pengaturan",
   "bar.log": "Riwayat",
@@ -350,39 +351,40 @@ const id = {
     return `Hari ini di Unstuck${topic ? ` (${topic})` : ""}: ${parts.join(" · ")} 💪`;
   },
 
-  "guide.idle": "Tekan Mulai sesi saat kamu siap berlatih. Waktu kerjamu mulai dihitung.",
+  "guide.idle":
+    "Unstuck tidak memberi petunjuk atau jawaban. Unstuck mengatur waktu usahamu dan memberi tahu kapan saatnya melihat petunjuk dari soalmu. Tekan Mulai sesi saat kamu siap.",
   "guide.ready":
-    "Pilih satu soal, lalu tekan Mulai soal: {r1} menit kerjakan sendiri dulu. Butuh jeda? Istirahat menghentikan waktu kerjamu.",
+    "Pilih satu soal dari buku, kursus, atau situsmu, lalu tekan Mulai soal: {r1} menit kerjakan sendiri dulu. Butuh jeda? Istirahat menghentikan waktu kerjamu.",
   "guide.extra": "{min} menit lagi untuk menuntaskan idemu. Tekan Berhasil begitu kamu memecahkannya.",
   "guide.round1": "Kerjakan tanpa bantuan apa pun. Tekan Berhasil begitu kamu memecahkannya.",
   "guide.round2":
-    "Ambil petunjuk kecil: sebuah dorongan, seperti petunjuk pertama dari soalnya atau topiknya. Lalu lanjutkan sendiri.",
+    "Buka petunjuk dari sumber soalmu (buku, situs, atau kursus), cukup yang kecil: petunjuk pertama atau topiknya. Lalu lanjutkan sendiri.",
   "guide.round3":
-    "Ambil petunjuk besar: pendekatannya, tanpa jawaban lengkap. Lalu lanjutkan. Tekan Berhasil saat kamu memecahkannya.",
+    "Cari pendekatannya di sumber soalmu, tapi jangan jawaban lengkapnya. Lalu lanjutkan. Tekan Berhasil saat kamu memecahkannya.",
   "guide.timesUp1":
-    "Masih buntu? Ambil petunjuk kecil untuk ronde berikutnya ({mins} menit). Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
+    "Masih buntu? Intip petunjuk dari sumber soalmu, dengan {mins} menit untuk ronde berikutnya. Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
   "guide.timesUp2":
-    "Masih buntu? Ambil petunjuk besar untuk ronde berikutnya ({mins} menit). Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
+    "Masih buntu? Intip pendekatannya di sumber soalmu, dengan {mins} menit untuk ronde berikutnya. Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
   "guide.outOfRounds":
-    "Ronde habis. Pelajari solusinya sampai kamu bisa menjelaskannya, lalu tekan Selesaikan soal. Hampir dapat? Pikir {min} menit lagi.",
+    "Ronde habis. Buka solusi dari sumber soalmu dan pelajari sampai kamu bisa menjelaskannya, lalu tekan Selesaikan soal. Hampir dapat? Pikir {min} menit lagi.",
   "guide.rest": "Istirahat dulu; waktu kerjamu dijeda. Tekan Kembali kerja saat kamu siap.",
   "guide.done": "Kerja bagus. Bagikan dari ringkasan di bawah kalau mau, lalu tekan Selesai untuk mulai dari awal.",
 
   "help.lead":
-    "<b>Unstuck adalah timer untuk latihan soal.</b> Kamu mencoba setiap soal sendiri dulu, lalu mendapat bantuan selangkah demi selangkah, supaya tidak menyerah terlalu cepat dan tidak buntu berjam-jam.",
+    "<b>Unstuck adalah timer untuk latihan soal. Unstuck tidak memberi petunjuk atau jawaban.</b> Kamu mencoba setiap soal sendiri dulu, lalu Unstuck memberi tahu kapan saatnya melihat petunjuk dari soalnya, selangkah demi selangkah, supaya tidak menyerah terlalu cepat dan tidak buntu berjam-jam.",
   "help.problem":
     "<b>Soal</b> adalah satu latihan apa pun yang kamu kerjakan untuk belajar: soal pemrograman, soal matematika, soal fisika, latihan tata bahasa.",
   "help.hintsTitle": "Petunjuk datang dari soalmu, bukan dari Unstuck",
   "help.hintsIntro":
-    "Unstuck hanya memberi tahu <i>kapan</i> saatnya melihat. Petunjuknya kamu ambil dari sumber soalnya: buku, kursus, situs, atau teman.",
+    "Unstuck hanya memberi tahu <i>kapan</i> saatnya melihat. Kamu melihatnya di sumber soalnya: buku, kursus, situs, atau teman. Setiap ronde boleh melihat sedikit lebih banyak:",
   "help.colGeneral": "Secara umum",
   "help.colCoding": "Dalam pemrograman",
-  "help.smallHint": "Petunjuk kecil",
+  "help.smallHint": "Petunjuk",
   "help.smallHintWhat": "dorongan ke arah yang benar",
   "help.smallHintGeneral": 'Petunjuk di bagian belakang buku, atau teman yang bilang "coba pikirkan luasnya dulu"',
   "help.smallHintCoding": 'Petunjuk pertama dari soal, label topiknya (misalnya "two pointers"), atau satu contoh yang dikerjakan manual',
-  "help.biggerHint": "Petunjuk besar",
-  "help.biggerHintWhat": "pendekatannya, bukan jawabannya",
+  "help.biggerHint": "Pendekatan",
+  "help.biggerHintWhat": "cara menyelesaikannya, bukan jawabannya",
   "help.biggerHintGeneral": "Langkah awal dari contoh soal, atau bagian catatanmu yang sesuai",
   "help.biggerHintCoding": "Ide atau pseudokode dari pembahasan resminya, tanpa kodenya",
   "help.solution": "Solusi",
@@ -393,11 +395,11 @@ const id = {
   "help.step1": "<b>Mulai sesi</b> saat kamu siap berlatih. Waktu kerjamu mulai dihitung.",
   "help.step2": "<b>Mulai soal.</b> Ronde 1, <i>sendiri</i>: {r1} menit, hanya kamu dan soalnya.",
   "help.step3":
-    "Waktu habis dan masih buntu? Ambil <b>petunjuk kecil</b> untuk ronde 2 ({r2} menit). Masih buntu juga? <b>Petunjuk besar</b> untuk ronde 3 ({r3} menit).",
+    "Waktu habis dan masih buntu? Ronde 2 ({r2} menit): <b>intip petunjuk</b> dari sumber soalnya. Masih buntu juga? Ronde 3 ({r3} menit): <b>intip pendekatannya</b>.",
   "help.step4":
     "Hampir dapat? <b>Pikir {min} menit lagi</b>, sebanyak yang kamu perlu. Setiap tambahan {min} menit dihitung, jadi kamu bisa melihat kapan kamu benar-benar buntu.",
   "help.step5":
-    "Tekan <b>Berhasil</b> begitu kamu memecahkannya. Kalau ronde 3 habis, pelajari <b>solusinya</b> sampai kamu bisa menjelaskannya, lalu tekan <b>Selesaikan soal</b>. Setiap soal selesai dengan jawaban, dan kamu lanjut.",
+    "Tekan <b>Berhasil</b> begitu kamu memecahkannya. Kalau ronde 3 habis, buka <b>solusi</b> dari sumber soalnya dan pelajari sampai kamu bisa menjelaskannya, lalu tekan <b>Selesaikan soal</b>. Setiap soal selesai dengan jawaban, dan kamu lanjut.",
   "help.step6": "<b>Istirahat</b> di antara soal. <b>Riwayat</b> menunjukkan jalannya sesimu.",
   "help.step7":
     "<b>Akhiri sesi</b> setelah selesai. Kamu akan melihat ringkasan yang bisa kamu <b>bagikan</b> sebagai gambar atau teks, untuk menunjukkan apa saja yang sudah kamu kerjakan.",
