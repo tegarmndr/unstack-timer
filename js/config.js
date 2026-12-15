@@ -6,4 +6,5 @@ export const EXTRA_MIN = 5;
 export const STORAGE_KEYS = {
   theme: "unstuck-theme",
   rounds: "unstuck-rounds",
+  helpSeen: "unstuck-help-seen",
 };

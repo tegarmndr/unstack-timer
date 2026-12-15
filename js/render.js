@@ -4,6 +4,7 @@
 
 import { EXTRA_MIN, ROUND_NAMES } from "./config.js";
 import { $, clamp01, hm, hms, mmss, tzName, tzOffset } from "./format.js";
+import { renderGuide, renderHelp } from "./help.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
@@ -55,8 +56,10 @@ function renderPips() {
 
 export function render() {
   document.body.dataset.state = S.state;
+  renderHelp(ui.helpOpen);
   renderRoundsPanel(ui.settingsOpen);
   $("actions").innerHTML = buttonsFor(false);
+  renderGuide();
   renderPips();
 
   const showLog = ui.logOpen && S.state !== "idle";
