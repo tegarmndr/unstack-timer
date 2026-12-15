@@ -6,6 +6,7 @@ import { closeMini, mini, openMini, toggleMini } from "./mini.js";
 import { renderFields, resetRounds, roundMin } from "./rounds.js";
 import { S, openBlock, restBlock, ui, workBlock } from "./state.js";
 import { $ } from "./format.js";
+import { markHelpSeen } from "./help.js";
 
 let onChange = () => {};
 /** Called when the timer changes on its own (time's up), so the page can re-render. */
@@ -113,4 +114,12 @@ export const actions = {
     ui.logOpen = !ui.logOpen;
   },
   toggleMini,
+  toggleHelp() {
+    ui.helpOpen = !ui.helpOpen;
+    if (!ui.helpOpen) markHelpSeen();
+  },
+  closeHelp() {
+    ui.helpOpen = false;
+    markHelpSeen();
+  },
 };

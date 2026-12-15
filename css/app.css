@@ -84,6 +84,82 @@ h1 {
   color: var(--muted);
 }
 
+/* "How it works" link and panel */
+
+button.link {
+  display: inline;
+  min-height: 0;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 500 12px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+button.link:active {
+  transform: none;
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.help h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.help p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.help .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.help .steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.help .tips {
+  margin: 0;
+  padding: 10px 12px 10px 28px;
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.help .tips b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.help-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-foot button {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
 /* Timer card */
 
 .card {
@@ -155,6 +231,15 @@ h1 {
   font-weight: 500;
   text-align: center;
   color: var(--ring);
+}
+
+.guide {
+  max-width: 380px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--muted);
 }
 
 .pips {

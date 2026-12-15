@@ -1,8 +1,9 @@
 import { $ } from "./format.js";
+import { isFirstVisit } from "./help.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput } from "./rounds.js";
-import { S } from "./state.js";
+import { S, ui } from "./state.js";
 import { setTheme, theme } from "./theme.js";
 import { actions, onTimerChange } from "./timer.js";
 
@@ -33,6 +34,9 @@ window.addEventListener("beforeunload", (e) => {
 
 configureMini({ onClick, onChange: render });
 onTimerChange(render);
+
+// First visit: open the guide once, so someone who only got the link knows what to do.
+ui.helpOpen = isFirstVisit();
 
 setTheme(theme);
 setInterval(tick, 250);

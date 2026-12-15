@@ -34,7 +34,11 @@
       <img class="logo" src="favicon.svg" alt="" width="32" height="32">
       <div>
         <h1>Unstuck</h1>
-        <div class="tagline">Try first. Get a hint when stuck.</div>
+        <div class="tagline">
+          Try first. Get a hint when stuck.
+          <button type="button" class="link" data-action="toggleHelp" id="helpBtn" aria-expanded="false"
+            aria-controls="help">How it works</button>
+        </div>
       </div>
     </div>
     <div class="clock">
@@ -42,6 +46,16 @@
       <div class="tz" id="tz"></div>
     </div>
   </header>
+
+  <section class="card help" id="help" aria-labelledby="helpTitle" hidden>
+    <div class="summary-head">
+      <h2 id="helpTitle">How it works</h2>
+    </div>
+    <div id="helpBody"></div>
+    <div class="help-foot">
+      <button type="button" class="b-primary" data-action="closeHelp">Got it</button>
+    </div>
+  </section>
 
   <section class="card main">
     <div class="topline">
@@ -60,6 +74,7 @@
     </div>
     <div class="pips" id="pips"></div>
     <div class="actions" id="actions"></div>
+    <p class="guide" id="guide" aria-live="polite"></p>
   </section>
 
   <section class="card settings" id="settings" aria-labelledby="settingsTitle" hidden>

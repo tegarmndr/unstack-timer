@@ -19,6 +19,7 @@ export const S = {
 export const ui = {
   settingsOpen: false,
   logOpen: false,
+  helpOpen: false,
 };
 
 /** done = problems finished, solved or with the solution */
