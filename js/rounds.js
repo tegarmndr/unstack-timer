@@ -1,6 +1,7 @@
 // Round durations: optional, stored only when they differ from the defaults.
 
-import { DEFAULT_ROUND_MIN, ROUND_LIMITS, ROUND_NAMES, STORAGE_KEYS } from "./config.js";
+import { DEFAULT_ROUND_MIN, ROUND_LIMITS, STORAGE_KEYS } from "./config.js";
+import { roundName, t } from "./i18n.js";
 import { $ } from "./format.js";
 import { S } from "./state.js";
 
@@ -33,10 +34,10 @@ export function resetRounds() {
 }
 
 export function renderFields() {
-  $("fields").innerHTML = ROUND_NAMES.map(
-    (name, i) => `
+  $("fields").innerHTML = [0, 1, 2].map(
+    (i) => `
       <label class="field" for="r${i + 1}">
-        <span class="fname">Round ${i + 1}</span><span class="fsub">${name}</span>
+        <span class="fname">${t("settings.round", { n: i + 1 })}</span><span class="fsub">${roundName(i)}</span>
         <input type="number" id="r${i + 1}" data-round="${i}" value="${roundMin[i]}"
                placeholder="${DEFAULT_ROUND_MIN[i]}" min="${ROUND_LIMITS.min}" max="${ROUND_LIMITS.max}"
                step="1" inputmode="numeric" required>
@@ -74,10 +75,8 @@ export function renderRoundsPanel(open) {
   const invalid = !!document.querySelector('#fields [aria-invalid="true"]');
   const defaults = DEFAULT_ROUND_MIN.join(" / ");
   $("settingsNote").textContent = invalid
-    ? `Use a whole number from ${ROUND_LIMITS.min} to ${ROUND_LIMITS.max}.`
+    ? t("settings.invalid", ROUND_LIMITS)
     : S.state === "running" || S.state === "timesup"
-      ? "Changes apply from the next round."
-      : isDefaultRounds()
-        ? `Default: ${defaults} min.`
-        : `Default was ${defaults} min.`;
+      ? t("settings.nextRound")
+      : t(isDefaultRounds() ? "settings.default" : "settings.defaultWas", { defaults });
 }

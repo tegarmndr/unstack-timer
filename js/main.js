@@ -1,5 +1,6 @@
 import { $ } from "./format.js";
 import { isFirstVisit } from "./help.js";
+import { applyStatic } from "./i18n.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput } from "./rounds.js";
@@ -46,6 +47,7 @@ onTimerChange(render);
 // First visit: open the guide once, so someone who only got the link knows what to do.
 ui.helpOpen = isFirstVisit();
 
+applyStatic();
 initShare();
 setTheme(theme);
 setPalette(palette);

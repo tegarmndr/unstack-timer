@@ -2,9 +2,10 @@
 // something happens; tick() updates the numbers four times a second. All times come from Date.now(),
 // so nothing drifts.
 
-import { EXTRA_MIN, ROUND_NAMES } from "./config.js";
+import { EXTRA_MIN } from "./config.js";
 import { $, clamp01, hm, hms, mmss, tzName, tzOffset } from "./format.js";
 import { renderGuide, renderHelp } from "./help.js";
+import { locale, roundName, t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
@@ -21,38 +22,39 @@ function buttonsFor(compact) {
   const b = (action, label, kind, ico) => button(action, label, kind, compact ? "" : ico);
   switch (S.state) {
     case "idle":
-      return compact ? "" : b("startSession", "Start session", "primary", "play");
+      return compact ? "" : b("startSession", t("btn.startSession"), "primary", "play");
     case "ready":
       return compact
-        ? b("startProblem", "Start problem", "primary")
-        : b("startProblem", "Start problem", "primary", "play") +
-            b("rest", "Rest", "ghost", "coffee") +
-            `<div class="sub">${b("endSession", "End session", "quiet", "stop")}</div>`;
+        ? b("startProblem", t("btn.startProblem"), "primary")
+        : b("startProblem", t("btn.startProblem"), "primary", "play") +
+            b("rest", t("btn.rest"), "ghost", "coffee") +
+            `<div class="sub">${b("endSession", t("btn.endSession"), "quiet", "stop")}</div>`;
     case "running":
-      return b("solved", "Solved", "ok", "check");
+      return b("solved", t("btn.solved"), "ok", "check");
     case "timesup": {
-      const more = b("extend", compact ? `+${EXTRA_MIN} min` : `Think ${EXTRA_MIN} more min`, "ghost", "clock");
+      const more = b("extend", t(compact ? "btn.thinkMoreShort" : "btn.thinkMore", { min: EXTRA_MIN }), "ghost", "clock");
       if (S.round < 3) {
-        const hint = compact ? "Get hint" : S.round === 1 ? "Get a small hint" : "Get a bigger hint";
-        return b("nextHint", hint, "warn", "bulb") + more + b("solved", "Solved", "ok", "check");
+        const hint = t(compact ? "btn.hintShort" : S.round === 1 ? "btn.smallHint" : "btn.biggerHint");
+        return b("nextHint", hint, "warn", "bulb") + more + b("solved", t("btn.solved"), "ok", "check");
       }
-      return more + b("finish", "Finish problem", "primary", "flag");
+      return more + b("finish", t("btn.finish"), "primary", "flag");
     }
     case "rest":
-      return b("backToWork", "Back to work", "primary", "work");
+      return b("backToWork", t("btn.backToWork"), "primary", "work");
     case "done":
-      return compact ? "" : b("finishSession", "Done", "primary", "check");
+      return compact ? "" : b("finishSession", t("btn.done"), "primary", "check");
   }
   return "";
 }
 
 function renderPips() {
   $("pips").hidden = S.state === "rest" || S.state === "done";
-  $("pips").innerHTML = ROUND_NAMES.map((name, i) => {
+  $("pips").innerHTML = [0, 1, 2].map((i) => {
     const n = i + 1;
     const done = S.round > n || (S.round === n && S.state === "timesup");
     const cur = S.round === n && S.state === "running";
-    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${n} · ${name}${cur ? extLabel() : ""}</span>`;
+    const text = t("pip", { n, name: roundName(i), ext: cur ? extLabel() : "" });
+    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${text}</span>`;
   }).join("");
 }
 
@@ -82,15 +84,15 @@ export function render() {
 
 /** Countdown text, label under it, ring fill (0–1) and the label above the ring, for the current state. */
 function timerView(now) {
-  const name = ROUND_NAMES[S.round - 1];
-  const problem = `Problem ${S.problemNo} · Round ${S.round}/3`;
+  const name = roundName(S.round - 1);
+  const problem = t("top.problem", { problem: S.problemNo, round: S.round });
   switch (S.state) {
     case "idle":
-      return { cd: mmss(roundMin[0] * 60000), phase: "Not started", frac: 1, label: "No active problem" };
+      return { cd: mmss(roundMin[0] * 60000), phase: t("phase.notStarted"), frac: 1, label: t("top.noProblem") };
     case "ready":
       return {
         cd: mmss(roundMin[0] * 60000),
-        phase: "Ready for the next problem",
+        phase: t("phase.ready"),
         frac: 1,
         label: tally(doneTotal(), solvedTotal()),
       };
@@ -99,7 +101,7 @@ function timerView(now) {
       return {
         left,
         cd: mmss(left),
-        phase: `Round ${S.round} · ${name}${extLabel()}`,
+        phase: t("phase.round", { round: S.round, name, ext: extLabel() }),
         frac: left / S.roundTotal,
         label: problem,
       };
@@ -107,19 +109,19 @@ function timerView(now) {
     case "timesup":
       return {
         cd: "00:00",
-        phase: S.round < 3 ? "Time's up" : "Out of rounds · look at the solution",
+        phase: t(S.round < 3 ? "phase.timesUp" : "phase.outOfRounds"),
         frac: 0,
         label: problem,
       };
     case "rest": {
       const r = now - openBlock().start;
-      return { cd: r >= 3600000 ? hms(r) : hms(r).slice(3), phase: "Resting", frac: 1, label: "Resting" };
+      return { cd: r >= 3600000 ? hms(r) : hms(r).slice(3), phase: t("phase.resting"), frac: 1, label: t("top.resting") };
     }
     case "done": {
       const work = sumBlocks("work", now);
       return {
         cd: work >= 3600000 ? hms(work) : hms(work).slice(3),
-        phase: "Session complete",
+        phase: t("phase.complete"),
         frac: 1,
         label: tally(doneTotal(), solvedTotal()),
       };
@@ -129,12 +131,12 @@ function timerView(now) {
 
 export function tick() {
   const now = Date.now();
-  $("clock").textContent = new Date(now).toLocaleTimeString("en-GB", { hour12: false });
+  $("clock").textContent = new Date(now).toLocaleTimeString(locale(), { hour12: false });
   $("tz").textContent = `${tzName} · ${tzOffset()}`;
 
   const work = sumBlocks("work", now);
   $("session").textContent = hms(work);
-  $("sessionNote").textContent = S.state === "rest" ? " · paused" : "";
+  $("sessionNote").textContent = S.state === "rest" ? t("top.paused") : "";
 
   const v = timerView(now);
   if (S.state === "running" && v.left <= 0) {
@@ -149,16 +151,8 @@ export function tick() {
   $("ringFg").style.strokeDashoffset = RING_LENGTH * (1 - clamp01(v.frac));
 
   // Live status first (stays readable on narrow tabs), app name last so the tab is always identifiable.
-  document.title =
-    S.state === "running"
-      ? `${v.cd} · Round ${S.round} · Unstuck`
-      : S.state === "timesup"
-        ? "⏰ Time's up · Unstuck"
-        : S.state === "rest"
-          ? `Resting · ${v.cd} · Unstuck`
-          : S.state === "done"
-            ? "Session complete · Unstuck"
-            : "Unstuck";
+  const titleKey = { running: "title.running", timesup: "title.timesUp", rest: "title.rest", done: "title.done" };
+  document.title = t(titleKey[S.state] ?? "title.idle", { cd: v.cd, round: S.round });
 
   if (ui.logOpen && S.state !== "idle") renderSummary(now);
   if (mini) tickMini(v, work);
@@ -166,24 +160,24 @@ export function tick() {
 
 function tickMini(v, work) {
   const d = mini.document;
-  const name = ROUND_NAMES[S.round - 1];
+  const name = roundName(S.round - 1);
   d.getElementById("mSession").textContent =
-    S.state === "idle" ? "" : `Session ${hms(work)}${S.state === "rest" ? " · paused" : ""}`;
+    S.state === "idle" ? "" : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
   d.getElementById("mCd").textContent = v.cd;
   d.getElementById("mStatus").textContent =
     S.state === "running"
-      ? `Round ${S.round}/3 · ${name}${extLabel()}`
+      ? t("mini.round", { round: S.round, name, ext: extLabel() })
       : S.state === "timesup"
-        ? `Round ${S.round}/3 · ${S.round < 3 ? "Time's up" : "Out of rounds"}`
+        ? t(S.round < 3 ? "mini.timesUp" : "mini.outOfRounds", { round: S.round })
         : S.state === "rest"
-          ? "Resting"
+          ? t("mini.resting")
           : v.phase;
   d.getElementById("mBar").style.width = `${clamp01(v.frac) * 100}%`;
   d.body.classList.toggle("lastmin", document.body.classList.contains("lastmin"));
 }
 
 function renderSummary(now) {
-  $("startedAt").textContent = S.blocks.length ? `Started ${hm(S.blocks[0].start)}` : "";
+  $("startedAt").textContent = S.blocks.length ? t("log.started", { time: hm(S.blocks[0].start) }) : "";
   $("workTime").textContent = hms(sumBlocks("work", now));
   $("restTime").textContent = hms(sumBlocks("rest", now));
   $("problemCount").textContent = doneTotal();
@@ -195,10 +189,10 @@ function renderSummary(now) {
   $("rows").innerHTML = S.blocks
     .map((b) => {
       const isRest = b.type === "rest";
-      const label = isRest ? `Rest ${++r}` : `Work ${++w}`;
-      const range = `${hm(b.start)} – ${b.end ? hm(b.end) : "now"}`;
-      const note = isRest ? (b.end === null ? "now" : "") : tally(b.done, b.solved, true);
-      const extra = b.extraMin ? `<span class="muted">+${b.extraMin} min extra time</span>` : "";
+      const label = isRest ? t("log.rest", { n: ++r }) : t("log.work", { n: ++w });
+      const range = `${hm(b.start)} – ${b.end ? hm(b.end) : t("log.now")}`;
+      const note = isRest ? (b.end === null ? t("log.now") : "") : tally(b.done, b.solved, true);
+      const extra = b.extraMin ? `<span class="muted">${t("log.extra", { min: b.extraMin })}</span>` : "";
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
         <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span>${extra}</div>
