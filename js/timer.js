@@ -7,6 +7,7 @@ import { renderFields, resetRounds, roundMin } from "./rounds.js";
 import { S, openBlock, restBlock, ui, workBlock } from "./state.js";
 import { $ } from "./format.js";
 import { markHelpSeen } from "./help.js";
+import { t } from "./i18n.js";
 
 let onChange = () => {};
 /** Called when the timer changes on its own (time's up), so the page can re-render. */
@@ -26,7 +27,7 @@ export function timesUp() {
   S.state = "timesup";
   document.body.classList.add("alarm");
   unlockAudio();
-  notify(S.round < 3 ? `Round ${S.round} is over.` : "Out of rounds. Look at the solution.");
+  notify(S.round < 3 ? t("notify.roundOver", { round: S.round }) : t("notify.outOfRounds"));
   onChange();
 }
 
@@ -94,7 +95,7 @@ export const actions = {
   },
   /** Stops the clock and shows the summary; the session is only cleared by Done. */
   endSession() {
-    if (!confirm("End this session? You'll see a summary of it next.")) return;
+    if (!confirm(t("confirm.endSession"))) return;
     silence();
     clearTimeout(S.timer);
     closeMini();

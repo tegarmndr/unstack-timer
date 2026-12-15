@@ -1,6 +1,8 @@
 // The alarm is scheduled on the audio clock when a round starts, so it rings on time
 // even when the tab is in the background and its timers are throttled.
 
+import { t } from "./i18n.js";
+
 let ctx = null;
 let bus = null;
 
@@ -56,7 +58,7 @@ export function requestNotifications() {
 export function notify(body) {
   if (!("Notification" in window) || Notification.permission !== "granted" || document.hasFocus()) return;
   try {
-    const n = new Notification("Time's up", { body, requireInteraction: true, tag: "unstuck" });
+    const n = new Notification(t("notify.title"), { body, requireInteraction: true, tag: "unstuck" });
     n.onclick = () => {
       window.focus();
       n.close();

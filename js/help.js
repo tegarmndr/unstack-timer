@@ -3,6 +3,7 @@
 
 import { EXTRA_MIN, STORAGE_KEYS } from "./config.js";
 import { $ } from "./format.js";
+import { t } from "./i18n.js";
 import { roundMin } from "./rounds.js";
 import { S } from "./state.js";
 
@@ -34,119 +35,68 @@ export function markHelpSeen() {
 /** What to do now, for the current state. */
 function guideText() {
   const [r1, r2, r3] = roundMin;
+  const min = EXTRA_MIN;
   switch (S.state) {
     case "idle":
-      return "Press Start session when you sit down to practise. Your work time starts counting.";
+      return t("guide.idle");
     case "ready":
-      return `Pick a problem, then press Start problem: ${r1} min on your own first. Need a break? Rest pauses your work time.`;
+      return t("guide.ready", { r1 });
     case "running":
-      if (S.ext) return `${EXTRA_MIN} more minutes to finish your idea. Press Solved as soon as you crack it.`;
-      if (S.round === 1) return "Work on it without any help. Press Solved as soon as you crack it.";
-      if (S.round === 2)
-        return "Take a small hint: a nudge, like the problem's first hint or its topic. Then keep going on your own.";
-      return "Take a bigger hint: the approach, without the full answer. Then keep going. Press Solved when you crack it.";
+      if (S.ext) return t("guide.extra", { min });
+      return t(`guide.round${S.round}`);
     case "timesup":
-      if (S.round < 3) {
-        const [size, mins] = S.round === 1 ? ["small", r2] : ["bigger", r3];
-        return `Still stuck? Take a ${size} hint for the next round (${mins} min). Close to the answer? Think ${EXTRA_MIN} more min. Cracked it? Solved.`;
-      }
-      return `Out of rounds. Study the solution until you could explain it, then press Finish problem. Close to the answer? Think ${EXTRA_MIN} more min.`;
+      if (S.round < 3) return t(`guide.timesUp${S.round}`, { mins: S.round === 1 ? r2 : r3, min });
+      return t("guide.outOfRounds", { min });
     case "rest":
-      return "Take a break; your work time is paused. Press Back to work when you're ready.";
+      return t("guide.rest");
     case "done":
-      return "Nice work. Share it from the summary below if you like, then press Done to start fresh.";
+      return t("guide.done");
   }
   return "";
 }
 
 function helpHtml() {
   const [r1, r2, r3] = roundMin;
+  const min = EXTRA_MIN;
+  const hintRow = (name) => `
+        <tr>
+          <th><b>${t(`help.${name}`)}</b><span>${t(`help.${name}What`)}</span></th>
+          <td>${t(`help.${name}General`)}</td>
+          <td>${t(`help.${name}Coding`)}</td>
+        </tr>`;
+  const items = (...keys) => keys.map((k) => `<li>${t(k, { r1, r2, r3, min })}</li>`).join("\n");
+  const fold = (title, ...keys) => `
+    <details>
+      <summary>${t(title)}</summary>
+      <ul class="tips">${items(...keys)}</ul>
+    </details>`;
   return `
     <section class="sec">
-      <p class="lead"><b>Unstuck is a timer for practice problems.</b> It makes you try each problem on
-      your own first, then lets you get help one step at a time, so you neither give up too early nor
-      stay stuck for an hour.</p>
-    <p>A <b>problem</b> is any single exercise you solve to learn: a coding challenge, a maths question,
-      a physics exercise, a grammar drill.</p>
+      <p class="lead">${t("help.lead")}</p>
+      <p>${t("help.problem")}</p>
     </section>
 
     <section class="sec">
-    <h3>Hints come from your problem, not from Unstuck</h3>
-    <p>Unstuck only tells you <i>when</i> to look. You take the hint from wherever the problem comes
-      from: the book, the course, the website, or a friend.</p>
-    <table class="hints">
-      <thead><tr><th></th><th>In general</th><th>In coding</th></tr></thead>
-      <tbody>
-        <tr>
-          <th><b>Small hint</b><span>a nudge in the right direction</span></th>
-          <td>The hint at the back of the book, or a friend saying "think about the area first"</td>
-          <td>The problem's first hint, its topic tag (say, "two pointers"), or one example worked by hand</td>
-        </tr>
-        <tr>
-          <th><b>Bigger hint</b><span>the approach, not the answer</span></th>
-          <td>The first steps of a worked example, or the matching section of your notes</td>
-          <td>The idea or pseudocode from the editorial, without the code</td>
-        </tr>
-        <tr>
-          <th><b>Solution</b><span>the full answer</span></th>
-          <td>The answer key or the full worked solution</td>
-          <td>The editorial's code or an accepted solution</td>
-        </tr>
-      </tbody>
-    </table>
+      <h3>${t("help.hintsTitle")}</h3>
+      <p>${t("help.hintsIntro")}</p>
+      <table class="hints">
+        <thead><tr><th></th><th>${t("help.colGeneral")}</th><th>${t("help.colCoding")}</th></tr></thead>
+        <tbody>${hintRow("smallHint")}${hintRow("biggerHint")}${hintRow("solution")}
+        </tbody>
+      </table>
     </section>
 
     <section class="sec">
-    <h3>How a problem goes</h3>
-    <ol class="steps">
-      <li><b>Start session</b> when you sit down to practise. Your work time starts counting.</li>
-      <li><b>Start problem.</b> Round 1, <i>on your own</i>: ${r1} min, just you and the problem.</li>
-      <li>Time's up and still stuck? Take a <b>small hint</b> for round 2 (${r2} min). Still stuck after
-        that? A <b>bigger hint</b> for round 3 (${r3} min).</li>
-      <li>Close to the answer? <b>Think ${EXTRA_MIN} more min</b>, as often as you need. Each extra
-        ${EXTRA_MIN} minutes is counted, so you can see when you're really stuck.</li>
-      <li>Press <b>Solved</b> as soon as you crack it. If round 3 runs out, study the <b>solution</b>
-        until you could explain it, then press <b>Finish problem</b>. Every problem ends with an
-        answer, and you move on.</li>
-      <li><b>Rest</b> between problems. <b>Log</b> shows how your session went.</li>
-      <li><b>End session</b> when you're done. You'll see a summary you can <b>share</b> as an image or
-        as text, to show what you got through.</li>
-    </ol>
+      <h3>${t("help.stepsTitle")}</h3>
+      <ol class="steps">
+        ${items("help.step1", "help.step2", "help.step3", "help.step4", "help.step5", "help.step6", "help.step7")}
+      </ol>
     </section>
 
     <div class="folds">
-    <details>
-      <summary>Before you start</summary>
-      <ul class="tips">
-        <li><b>Turn your sound on.</b> When time is up, an alarm beeps for about 30 seconds and the page
-          flashes.</li>
-        <li>When you press Start session, your browser asks to <b>show notifications</b>. Allow it, so
-          "Time's up" reaches you while you're in another tab or app.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Reading the log</summary>
-      <ul class="tips">
-        <li><b>Problems</b>: every problem you finished.</li>
-        <li><b>Solved</b>: you cracked it yourself. Using hints still counts.</li>
-        <li><b>With solution</b>: you needed the full solution. Worth trying again another day.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Good to know</summary>
-      <ul class="tips">
-        <li><b>Mini timer</b> (Chrome and Edge): a small window that opens on Start problem and stays on
-          top of other apps. Drag it anywhere. If you close it, click the page to bring it back, or turn
-          it off with the Mini timer button.</li>
-        <li><b>On a phone</b>, the alarm may not sound while the screen is locked or you're in another
-          app. A computer works best.</li>
-        <li><b>Settings</b> changes the length of each round, the theme and the colour: violet, rose,
-          peach, teal or sky. Your share card uses the colour you pick.</li>
-        <li><b>Share</b> a session from its summary, as an image or as text. The image is made in your
-          browser; nothing is uploaded.</li>
-        <li>Everything stays in this browser tab. Closing or refreshing it ends the session.</li>
-      </ul>
-    </details>
+      ${fold("help.beforeTitle", "help.sound", "help.notifications")}
+      ${fold("help.logTitle", "help.logProblems", "help.logSolved", "help.logWithSolution")}
+      ${fold("help.knowTitle", "help.knowMini", "help.knowPhone", "help.knowSettings", "help.knowShare", "help.knowTab")}
     </div>`;
 }
 

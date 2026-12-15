@@ -1,4 +1,5 @@
 import { EXTRA_MIN } from "./config.js";
+import { t } from "./i18n.js";
 
 /**
  * The session. `state` is one of: idle | ready | running | timesup | rest | done.
@@ -35,12 +36,8 @@ export const sumBlocks = (type, now) =>
 export const solvedTotal = () => S.blocks.reduce((sum, b) => sum + (b.solved || 0), 0);
 export const doneTotal = () => S.blocks.reduce((sum, b) => sum + (b.done || 0), 0);
 
-/** " · +5 min" after the first extra 5 minutes in a round, " · +5 ×3" after the third.
- *  Non-breaking spaces keep "+5 ×3" together if the label wraps. */
-export const extLabel = () =>
-  S.ext ? ` · +${EXTRA_MIN}${S.ext > 1 ? ` ×${S.ext}` : " min"}` : "";
+/** " · +5 min" / " · +5 ×3" for the current round, or "" */
+export const extLabel = () => t("ext", { count: S.ext, min: EXTRA_MIN });
 
 /** "3 problems · 2 solved", plus " · 1 with solution" where there's room */
-export const tally = (done, solved, withSolution) =>
-  `${done} ${done === 1 ? "problem" : "problems"} · ${solved} solved` +
-  (withSolution ? ` · ${done - solved} with solution` : "");
+export const tally = (done, solved, withSolution) => t("tally", { done, solved, withSolution });

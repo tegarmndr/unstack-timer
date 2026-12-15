@@ -97,6 +97,7 @@ js/theme.js       System / Light / Dark
 js/config.js      defaults: round names and lengths, extra time, storage keys
 js/format.js      time formatting helpers
 js/help.js        the hint under the buttons and the How it works guide
+js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 scripts/          commit checks, and the build that versions asset URLs for GitHub Pages
 ```

@@ -2,6 +2,7 @@
 
 import { APP_URL } from "./config.js";
 import { $ } from "./format.js";
+import { locale, t } from "./i18n.js";
 import { S, doneTotal, solvedTotal, sumBlocks } from "./state.js";
 
 const CARD = { width: 1080, height: 1350, pad: 88 };
@@ -21,31 +22,18 @@ function sessionStats(now = Date.now()) {
   };
 }
 
-/** 7500000 → "2h 05m", 2700000 → "45m" (at least "1m") */
+/** 7500000 → "2h 05m", 2700000 → "45m" (at least one minute) */
 function duration(ms) {
   const mins = Math.max(1, Math.round(ms / 60000));
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+  return t("share.duration", { h: Math.floor(mins / 60), m: mins % 60 });
 }
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-/** Something to be proud of, whatever the result. */
-function headline(s) {
-  if (!s.done) return "Put in the practice today";
-  if (s.solved === s.done) return s.done === 1 ? "Solved it on my own" : `${s.done} for ${s.done}, all solved on my own`;
-  if (s.solved > 0) return `Solved ${s.solved} of ${s.done} problems on my own`;
-  return s.done === 1
-    ? "Worked through a problem and learned from the solution"
-    : `Worked through ${s.done} problems and learned every solution`;
-}
+const headline = (s) => t("share.headline", { done: s.done, solved: s.solved, duration: duration(s.work) });
 
 
 function shareText(s) {
-  const parts = [`${duration(s.work)} of focused practice`];
-  if (s.done) parts.push(plural(s.done, "problem"), `${s.solved} solved on my own`);
-  return `Today on Unstuck${s.topic ? ` (${s.topic})` : ""}: ${parts.join(" · ")} 💪\n${APP_URL}`;
+  const text = t("share.text", { topic: s.topic, duration: duration(s.work), done: s.done, solved: s.solved });
+  return `${text}\n${APP_URL}`;
 }
 
 /** The page's current colours, resolved for the active theme. */
@@ -115,7 +103,7 @@ async function drawCard(s) {
   ctx.fillStyle = p.muted;
   ctx.font = `500 34px ${SANS}`;
   ctx.textAlign = "right";
-  const date = new Date(s.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const date = new Date(s.date).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
   ctx.fillText(date, W - pad, pad + 44);
   ctx.textAlign = "left";
 
@@ -144,7 +132,7 @@ async function drawCard(s) {
   ctx.fillText(duration(s.work), pad, y + 130);
   ctx.fillStyle = p.muted;
   ctx.font = `500 38px ${SANS}`;
-  ctx.fillText("of focused practice", pad, y + 196);
+  ctx.fillText(t("share.focused"), pad, y + 196);
   y += 210;
 
   if (s.done) {
@@ -152,9 +140,9 @@ async function drawCard(s) {
     const gap = 24;
     const boxW = (inner - gap * 2) / 3;
     const items = [
-      ["Problems", s.done],
-      ["Solved", s.solved],
-      ["With solution", s.withSolution],
+      [t("log.problems"), s.done],
+      [t("log.solved"), s.solved],
+      [t("log.withSolution"), s.withSolution],
     ];
     items.forEach(([label, value], i) => {
       const x = pad + i * (boxW + gap);
@@ -178,7 +166,7 @@ async function drawCard(s) {
   if (s.topic) {
     y += GAP;
     ctx.font = `600 34px ${SANS}`;
-    const label = `Topic · ${s.topic}`;
+    const label = t("share.topicPill", { topic: s.topic });
     const w = Math.min(inner, ctx.measureText(label).width + 64);
     ctx.fillStyle = withAlpha(p.accent, 0.14);
     ctx.strokeStyle = withAlpha(p.accent, 0.6);
@@ -197,7 +185,7 @@ async function drawCard(s) {
   ctx.fillRect(pad, H - pad - 96, inner, 2);
   ctx.fillStyle = p.muted;
   ctx.font = `500 30px ${SANS}`;
-  ctx.fillText("Try first. Get a hint when stuck.", pad, H - pad - 30);
+  ctx.fillText(t("tagline"), pad, H - pad - 30);
   ctx.textAlign = "right";
   ctx.fillStyle = p.accent;
   ctx.fillText(APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), W - pad, H - pad - 30);
@@ -224,7 +212,7 @@ export const shareActions = {
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text });
       else await navigator.share({ text });
     } catch (e) {
-      if (e.name !== "AbortError") status("Sharing isn't available here. Try Download image or Copy text.");
+      if (e.name !== "AbortError") status(t("share.shareFailed"));
     }
   },
   async downloadCard() {
@@ -232,14 +220,14 @@ export const shareActions = {
     const url = URL.createObjectURL(await drawCard(s));
     Object.assign(document.createElement("a"), { href: url, download: fileName(s) }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status("Image saved.");
+    status(t("share.saved"));
   },
   async copyShareText() {
     try {
       await navigator.clipboard.writeText(shareText(sessionStats()));
-      status("Copied. Paste it anywhere.");
+      status(t("share.copied"));
     } catch (e) {
-      status("Couldn't copy here. Try Download image instead.");
+      status(t("share.copyFailed"));
     }
   },
 };
