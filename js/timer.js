@@ -123,8 +123,9 @@ export const actions = {
   toggleMini,
   toggleHelp() {
     ui.helpOpen = !ui.helpOpen;
-    if (!ui.helpOpen) markHelpSeen();
+    markHelpSeen(); // opening it from the link also counts as seeing what's new
   },
+
   closeHelp() {
     ui.helpOpen = false;
     markHelpSeen();
