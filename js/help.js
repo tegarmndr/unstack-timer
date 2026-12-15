@@ -6,18 +6,28 @@ import { $ } from "./format.js";
 import { roundMin } from "./rounds.js";
 import { S } from "./state.js";
 
-/** True until the visitor has closed the guide once; then it stays closed on later visits. */
-export function isFirstVisit() {
+// Bump when the guide gains something returning visitors should notice; the link then shows "New".
+// 1: first guide. 2: sharing a session.
+const HELP_VERSION = 2;
+
+/** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
+function seenVersion() {
   try {
-    return localStorage.getItem(STORAGE_KEYS.helpSeen) === null;
+    return Number(localStorage.getItem(STORAGE_KEYS.helpSeen)) || 0;
   } catch (e) {
-    return false;
+    return HELP_VERSION; // no storage: don't nag
   }
 }
 
+/** True until the visitor has closed the guide once; then it stays closed on later visits. */
+export const isFirstVisit = () => seenVersion() === 0;
+
+/** Returning visitor who hasn't seen what's new in the guide. */
+export const hasNewInGuide = () => seenVersion() > 0 && seenVersion() < HELP_VERSION;
+
 export function markHelpSeen() {
   try {
-    localStorage.setItem(STORAGE_KEYS.helpSeen, "1");
+    localStorage.setItem(STORAGE_KEYS.helpSeen, String(HELP_VERSION));
   } catch (e) {}
 }
 
@@ -44,7 +54,7 @@ function guideText() {
     case "rest":
       return "Take a break; your work time is paused. Press Back to work when you're ready.";
     case "done":
-      return "Session complete. Look back at how it went, then press Done to clear it and start fresh.";
+      return "Nice work. Share it from the summary below if you like, then press Done to start fresh.";
   }
   return "";
 }
@@ -99,6 +109,8 @@ function helpHtml() {
         until you could explain it, then press <b>Finish problem</b>. Every problem ends with an
         answer, and you move on.</li>
       <li><b>Rest</b> between problems. <b>Log</b> shows how your session went.</li>
+      <li><b>End session</b> when you're done. You'll see a summary you can <b>share</b> as an image or
+        as text, to show what you got through.</li>
     </ol>
     </section>
 
@@ -143,6 +155,7 @@ export function renderGuide() {
 
 export function renderHelp(open) {
   $("help").hidden = !open;
+  $("helpNew").hidden = open || !hasNewInGuide();
   $("helpBtn").setAttribute("aria-expanded", String(open));
   if (open) $("helpBody").innerHTML = helpHtml();
 }
