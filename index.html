@@ -127,7 +127,10 @@
   .summary-head{display:flex;justify-content:space-between;align-items:baseline}
   .summary h2,.settings h2{margin:0;font-size:15px;font-weight:600}
   .muted{font-size:12px;color:var(--muted)}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  /* Two rows: times (2 wide boxes) on top, problem counts (3 boxes) below */
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .stats .stat{grid-column:span 2}
+  .stats .stat.time{grid-column:span 3}
   .stat{background:var(--stat);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
   .stat span:first-child{font-size:11px;color:var(--muted)}
   .stat span:last-child{font-size:15px;font-weight:500}
@@ -202,10 +205,11 @@
       <span class="muted" id="startedAt"></span>
     </div>
     <div class="stats">
-      <div class="stat"><span>Work time</span><span class="mono" id="workTime">00:00:00</span></div>
-      <div class="stat"><span>Rest time</span><span class="mono" id="restTime">00:00:00</span></div>
+      <div class="stat time"><span>Work time</span><span class="mono" id="workTime">00:00:00</span></div>
+      <div class="stat time"><span>Rest time</span><span class="mono" id="restTime">00:00:00</span></div>
       <div class="stat"><span>Problems</span><span class="mono" id="problemCount">0</span></div>
       <div class="stat"><span>Solved</span><span class="mono" id="solvedCount">0</span></div>
+      <div class="stat"><span>With solution</span><span class="mono" id="withSolutionCount">0</span></div>
     </div>
     <div id="rows"></div>
   </section>
@@ -304,7 +308,9 @@
   const sumBlocks = (type, now) => S.blocks.filter(b => b.type === type).reduce((a, b) => a + ((b.end ?? now) - b.start), 0);
   const solvedTotal = () => S.blocks.reduce((a, b) => a + (b.solved || 0), 0);
   const doneTotal = () => S.blocks.reduce((a, b) => a + (b.done || 0), 0);
-  const tally = (done, solved) => `${done} ${done === 1 ? "problem" : "problems"} · ${solved} solved`;
+  // "3 problems · 2 solved", plus "· 1 with solution" where there's room (the log rows)
+  const tally = (done, solved, withSolution) =>
+    `${done} ${done === 1 ? "problem" : "problems"} · ${solved} solved${withSolution ? ` · ${done - solved} with solution` : ""}`;
 
   // ---------- Alarm sound (scheduled on the audio clock so it fires on time in a background tab) ----------
   let actx = null, alarmBus = null;
@@ -667,12 +673,13 @@
     $("restTime").textContent = hms(sumBlocks("rest", now));
     $("problemCount").textContent = doneTotal();
     $("solvedCount").textContent = solvedTotal();
+    $("withSolutionCount").textContent = doneTotal() - solvedTotal();
     let w = 0, r = 0;
     $("rows").innerHTML = S.blocks.map(b => {
       const isRest = b.type === "rest";
       const label = isRest ? `Rest ${++r}` : `Work ${++w}`;
       const range = `${hm(b.start)} – ${b.end ? hm(b.end) : "now"}`;
-      const note = isRest ? (b.end === null ? "now" : "") : tally(b.done, b.solved);
+      const note = isRest ? (b.end === null ? "now" : "") : tally(b.done, b.solved, true);
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
         <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span></div></div>`;
