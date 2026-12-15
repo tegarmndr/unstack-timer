@@ -683,6 +683,21 @@ button:focus-visible {
   font-weight: 600;
 }
 
+/* Before a session there's nothing to show yet: just a short note */
+.log-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.summary:not(.empty) .log-empty,
+.summary.empty .stats,
+.summary.empty #rows,
+.summary.empty .share,
+.summary.empty #startedAt {
+  display: none;
+}
+
 /* Two rows: work and rest time on top, the three problem counts below */
 .stats {
   display: grid;
