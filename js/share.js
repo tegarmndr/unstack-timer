@@ -1,5 +1,6 @@
 // Share a session as an image card or as text. Everything is drawn in the browser; nothing is uploaded.
 
+import { APP_URL } from "./config.js";
 import { $ } from "./format.js";
 import { S, doneTotal, solvedTotal, sumBlocks } from "./state.js";
 
@@ -40,12 +41,11 @@ function headline(s) {
     : `Worked through ${s.done} problems and learned every solution`;
 }
 
-const appUrl = () => location.origin + location.pathname.replace(/index\.html$/, "");
 
 function shareText(s) {
   const parts = [`${duration(s.work)} of focused practice`];
   if (s.done) parts.push(plural(s.done, "problem"), `${s.solved} solved on my own`);
-  return `Today on Unstuck${s.topic ? ` (${s.topic})` : ""}: ${parts.join(" · ")} 💪\n${appUrl()}`;
+  return `Today on Unstuck${s.topic ? ` (${s.topic})` : ""}: ${parts.join(" · ")} 💪\n${APP_URL}`;
 }
 
 /** The page's current colours, resolved for the active theme. */
@@ -200,7 +200,7 @@ async function drawCard(s) {
   ctx.fillText("Try first. Get a hint when stuck.", pad, H - pad - 30);
   ctx.textAlign = "right";
   ctx.fillStyle = p.accent;
-  ctx.fillText(appUrl().replace(/^https?:\/\//, "").replace(/\/$/, ""), W - pad, H - pad - 30);
+  ctx.fillText(APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), W - pad, H - pad - 30);
 
   return new Promise((resolve) => c.toBlob(resolve, "image/png"));
 }
