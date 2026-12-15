@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Rejects commits whose message isn't a Conventional Commit (https://www.conventionalcommits.org/en/v1.0.0/).
+# Enable once per clone:  git config core.hooksPath .githooks
+set -euo pipefail
+
+# The message as git will store it: drop the `git commit -v` diff and comment lines.
+msg="$(sed '/^# -\{24\} >8 -\{24\}$/,$d' "$1" | grep -v '^#' || true)"
+subject="${msg%%$'\n'*}"
+
+# Let git's own generated messages through (merges, reverts, autosquash fixups).
+case "$subject" in
+  "Merge "*|"Revert \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+
+exec "$(git rev-parse --show-toplevel)/scripts/check-commit-msg.sh" "$msg"

@@ -1,0 +1,112 @@
+# Contributing
+
+## Workflow
+
+`main` is protected. Every change goes through a pull request:
+
+1. Branch off `main`: `git switch -c feat/short-name`
+2. Commit using [Conventional Commits](#commit-messages).
+3. Push and open a PR. Fill in the template.
+4. Keep it to [one scope](#one-pr-one-scope). Wait for the **conventional-commits** check to pass, and resolve any review threads.
+5. **Squash and merge.** The PR title becomes the single commit on `main`.
+
+Direct pushes, force pushes and deleting `main` are blocked for everyone, admins included.
+
+## One PR, one scope
+
+Each PR covers **one context**: one scope, one reason to change. If you're tempted to write "and" in
+the PR title, it's probably two PRs.
+
+- The PR title and all its commits may use **at most one scope**. CI fails the PR otherwise.
+- Different **types** on the same scope are fine: `feat(mini)` + `test(mini)` + `docs(mini)`.
+- Commits **without** a scope are allowed (e.g. a `docs:` touch-up), but if the commits have a scope,
+  the PR title must name it too.
+- Unrelated fixes you notice along the way go in their own PR, even if they're one line.
+- If one change depends on another, open them as **stacked PRs**: the second branch starts from the first,
+  and its PR targets the first branch until that one is merged.
+
+Scopes we use:
+
+| Scope   | Covers                                                    |
+| ------- | --------------------------------------------------------- |
+| `timer` | Rounds, countdown, alarm, session and rest logic          |
+| `mini`  | The picture-in-picture mini timer                         |
+| `ui`    | Main page layout, styles, favicon, tab title              |
+| `theme` | Light / dark / system theme                               |
+| `a11y`  | Accessibility                                             |
+| `repo`  | Repo rules, CI, templates, contributing docs              |
+
+Add a new scope here when a new part of the app appears, rather than stretching an existing one.
+
+## Commit messages
+
+We follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<type>[optional scope][!]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+| Type       | Use for                                           |
+| ---------- | ------------------------------------------------- |
+| `feat`     | A new feature (required by the spec for features) |
+| `fix`      | A bug fix (required by the spec for bug fixes)    |
+| `refactor` | Code change with no behaviour change              |
+| `perf`     | Faster or lighter, same behaviour                 |
+| `style`    | Formatting or visual polish only                  |
+| `docs`     | Documentation only                                |
+| `test`     | Adding or fixing tests                            |
+| `build`    | Build tooling or dependencies                     |
+| `ci`       | GitHub Actions and other CI config                |
+| `chore`    | Repo housekeeping that fits nothing above         |
+| `revert`   | Reverting an earlier commit (add a `Refs:` footer) |
+
+`feat` and `fix` come from the spec. The other types are the set the spec recommends (commitlint's
+config-conventional). The check only accepts the types in this table.
+
+Rules (checked by CI and the local hook):
+
+- **Type** first, then an optional **scope** in parentheses: a noun for a part of the app, with no spaces,
+  from the [scope list](#one-pr-one-scope).
+- Then `: ` (colon and space) and a short **description**.
+- A **body** or **footers** start after **one blank line**.
+- **Breaking change:** add `!` before the colon, or a footer `BREAKING CHANGE: <description>`, or both.
+  The footer token must be uppercase (`BREAKING-CHANGE` also works).
+- Footers use git-trailer style: `Token: value` or `Token #value`, with `-` instead of spaces
+  (`Reviewed-by: Name`, `Refs: #12`).
+
+House style (not enforced, keep it consistent):
+
+- Lowercase type and scope, imperative description with no full stop: "add", not "added".
+- Keep the first line short, around 72 characters, so it isn't cut off in GitHub and `git log --oneline`.
+
+Examples:
+
+```
+feat(mini): reopen mini timer on first interaction
+fix(timer): stop the alarm when a problem is solved
+style(mini): pin header to the top and actions to the bottom
+docs: add contributing guide
+```
+
+```
+feat(timer)!: change round lengths to 10/10/5 minutes
+
+Shorter last round, based on how long hints actually take.
+
+BREAKING CHANGE: saved sessions from older versions show the old round lengths.
+Refs: #12
+```
+
+## Local check (recommended)
+
+Enable the commit-msg hook once per clone, so bad messages are caught before you push:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR.
