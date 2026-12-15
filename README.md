@@ -66,7 +66,27 @@ The Inter and JetBrains Mono fonts are loaded from Google Fonts.
 
 ## Running locally
 
-The whole app is one file, `index.html`, with no build step and no dependencies.
+Plain HTML, CSS and JavaScript modules, with no build step and no dependencies:
+
+```
+index.html        markup
+css/tokens.css    colours and fonts
+css/app.css       the main page
+css/mini.css      the mini timer window
+js/main.js        entry point: wires up clicks and starts the clock
+js/state.js       the session: work and rest blocks, counts
+js/timer.js       what each button does; rounds starting and ending
+js/render.js      draws the page and the mini timer from the state
+js/rounds.js      round durations and their panel
+js/mini.js        the picture-in-picture mini timer
+js/alarm.js       alarm sound and notifications
+js/theme.js       System / Light / Dark
+js/config.js      defaults: round names and lengths, extra time, storage keys
+js/format.js      time formatting helpers
+js/icons.js       button icons
+```
+
+It uses JavaScript modules, so it has to be served over HTTP rather than opened as a file.
 
 ```sh
 git clone https://github.com/tegarmndr/unstuck.git
