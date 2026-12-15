@@ -45,6 +45,17 @@ header {
   gap: 12px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  display: block;
+  flex: none;
+}
+
 h1 {
   margin: 0;
   font-size: 18px;
