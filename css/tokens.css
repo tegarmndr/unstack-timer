@@ -40,6 +40,73 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
+/* Colour palettes, picked in Settings. Violet above is the default; each palette retints the
+   accent and the neutrals, and moves a state colour if it would clash with its accent. */
+
+html[data-palette="rose"] {
+  --accent: light-dark(#db2777, #f472b6);
+  --on-accent: light-dark(#ffffff, #2a0716);
+  --bg: light-dark(#fbf6f8, #140c11);
+  --alarm-bg: light-dark(#ffe2dc, #3b1414);
+  --surface: light-dark(#ffffff, #1d1219);
+  --surface-sunken: light-dark(#f8eff3, #180f15);
+  --line: light-dark(#efdbe4, #33202b);
+  --hover: light-dark(#f6e6ee, #2a1823);
+  --chip: light-dark(#f6e6ee, #2a1823);
+  --chip-text: light-dark(#5c3348, #e9cfdc);
+  --text: light-dark(#2a1220, #f7eaf0);
+  --muted: light-dark(#7d5a6b, #a8899a);
+  /* time's up turns a true red so it doesn't look like the pink accent */
+  --danger: light-dark(#b91c1c, #ff5c4d);
+}
+
+html[data-palette="peach"] {
+  --accent: light-dark(#c2410c, #ffa07a);
+  --on-accent: light-dark(#ffffff, #2a1105);
+  --bg: light-dark(#fcf8f5, #15100d);
+  --alarm-bg: light-dark(#ffe0e0, #3b1414);
+  --surface: light-dark(#ffffff, #1f1712);
+  --surface-sunken: light-dark(#f9f1eb, #19130f);
+  --line: light-dark(#f0e0d4, #352820);
+  --hover: light-dark(#f7ebe2, #2b2019);
+  --chip: light-dark(#f7ebe2, #2b2019);
+  --chip-text: light-dark(#5e4232, #ead6c8);
+  --text: light-dark(#2b1a10, #f8eee6);
+  --muted: light-dark(#7f6555, #ab9483);
+}
+
+html[data-palette="teal"] {
+  --accent: light-dark(#0f766e, #2dd4bf);
+  --on-accent: light-dark(#ffffff, #032421);
+  --bg: light-dark(#f3f8f8, #0a1418);
+  --alarm-bg: light-dark(#ffe1e7, #3a1220);
+  --surface: light-dark(#ffffff, #0f1d22);
+  --surface-sunken: light-dark(#eef5f5, #0c181c);
+  --line: light-dark(#d6e5e6, #1d3138);
+  --hover: light-dark(#e4f0f0, #15282e);
+  --chip: light-dark(#e4f0f0, #15282e);
+  --chip-text: light-dark(#2f4a4f, #bcd6da);
+  --text: light-dark(#0f2226, #e6f4f5);
+  --muted: light-dark(#557277, #7f9da3);
+  /* resting turns violet so it doesn't look like the teal accent */
+  --rest: light-dark(#5f4bc4, #a99bff);
+}
+
+html[data-palette="sky"] {
+  --accent: light-dark(#2563eb, #60a5fa);
+  --on-accent: light-dark(#ffffff, #06101f);
+  --bg: light-dark(#f4f7fb, #0b1018);
+  --alarm-bg: light-dark(#ffe0e8, #3a1124);
+  --surface: light-dark(#ffffff, #111825);
+  --surface-sunken: light-dark(#eef3f9, #0e1420);
+  --line: light-dark(#dbe4ef, #1f2a3b);
+  --hover: light-dark(#e8eef7, #182234);
+  --chip: light-dark(#e8eef7, #182234);
+  --chip-text: light-dark(#33445c, #c8d4e6);
+  --text: light-dark(#121a26, #e8eef7);
+  --muted: light-dark(#56657a, #8896ab);
+}
+
 html[data-theme="light"] {
   color-scheme: light;
 }
