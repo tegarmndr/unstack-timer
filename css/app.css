@@ -122,6 +122,21 @@ button.link:active {
   color: var(--muted);
 }
 
+.help h3 {
+  margin: 4px 0 -4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.help .note {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: 13px;
+}
+
 .help .steps {
   display: flex;
   flex-direction: column;
