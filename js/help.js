@@ -50,12 +50,15 @@ function guideText() {
 function helpHtml() {
   const [r1, r2, r3] = roundMin;
   return `
-    <p class="lead"><b>Unstuck is a timer for practice problems.</b> It makes you try each problem on
+    <section class="sec">
+      <p class="lead"><b>Unstuck is a timer for practice problems.</b> It makes you try each problem on
       your own first, then lets you get help one step at a time, so you neither give up too early nor
       stay stuck for an hour.</p>
     <p>A <b>problem</b> is any single exercise you solve to learn: a coding challenge, a maths question,
       a physics exercise, a grammar drill.</p>
+    </section>
 
+    <section class="sec">
     <h3>Hints come from your problem, not from Unstuck</h3>
     <p>Unstuck only tells you <i>when</i> to look. You take the hint from wherever the problem comes
       from: the book, the course, the website, or a friend.</p>
@@ -79,7 +82,9 @@ function helpHtml() {
         </tr>
       </tbody>
     </table>
+    </section>
 
+    <section class="sec">
     <h3>How a problem goes</h3>
     <ol class="steps">
       <li><b>Start session</b> when you sit down to practise. Your work time starts counting.</li>
@@ -93,7 +98,9 @@ function helpHtml() {
         answer, and you move on.</li>
       <li><b>Rest</b> between problems. <b>Log</b> shows how your session went.</li>
     </ol>
+    </section>
 
+    <div class="folds">
     <details>
       <summary>Before you start</summary>
       <ul class="tips">
@@ -122,7 +129,8 @@ function helpHtml() {
         <li><b>Rounds</b> changes the length of each round.</li>
         <li>Everything stays in this browser tab. Closing or refreshing it ends the session.</li>
       </ul>
-    </details>`;
+    </details>
+    </div>`;
 }
 
 export function renderGuide() {

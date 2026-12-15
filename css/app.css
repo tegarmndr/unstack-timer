@@ -106,9 +106,7 @@ button.link:active {
 .help {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 1.5;
+  gap: 16px;
 }
 
 .help h2 {
@@ -117,55 +115,64 @@ button.link:active {
   font-weight: 600;
 }
 
-.help p {
+/* Sections are spaced apart; lines inside a section sit closer together */
+.help-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.help-body .sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.help-body h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.help-body p {
   margin: 0;
   color: var(--muted);
 }
 
-.help h3 {
-  margin: 4px 0 -4px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.help .note {
-  padding: 10px 12px;
-  border-left: 3px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface-sunken);
-  color: var(--text);
-  font-size: 13px;
-}
-
-.help .lead {
+.help-body .lead {
   color: var(--text);
 }
 
 .help .hints {
   width: 100%;
+  margin-top: 2px;
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
   font-size: 12.5px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .help .hints th,
 .help .hints td {
-  padding: 8px 10px;
+  padding: 10px 12px;
   border-top: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 .help .hints thead th {
+  padding-block: 8px;
   border-top: 0;
   background: var(--surface-sunken);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -177,6 +184,7 @@ button.link:active {
 
 .help .hints tbody th b {
   display: block;
+  margin-bottom: 2px;
   color: var(--accent);
 }
 
@@ -185,27 +193,16 @@ button.link:active {
   color: var(--muted);
 }
 
-.help details {
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-}
-
-.help summary {
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.help details .tips {
-  margin-top: 8px;
-}
-
 .help .steps {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
-  padding-left: 20px;
+  padding-left: 22px;
+}
+
+.help .steps li {
+  padding-left: 2px;
 }
 
 .help .steps li::marker {
@@ -213,12 +210,32 @@ button.link:active {
   font-weight: 700;
 }
 
+/* Reference sections, folded */
+.help .folds {
+  border-bottom: 1px solid var(--line);
+}
+
+.help details {
+  border-top: 1px solid var(--line);
+}
+
+.help summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .help .tips {
-  margin: 0;
-  padding: 10px 12px 10px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 12px 14px 12px 30px;
   border-radius: 10px;
   background: var(--surface-sunken);
   font-size: 13px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
