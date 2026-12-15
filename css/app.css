@@ -79,7 +79,7 @@ h1 {
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--card);
+  background: var(--surface);
 }
 
 .main {
@@ -163,14 +163,14 @@ h1 {
 }
 
 .pip.cur {
-  border-color: var(--warn);
+  border-color: var(--hint);
   color: var(--text);
 }
 
 .pip.done {
-  border-color: var(--warn);
-  background: var(--warn);
-  color: var(--on-warn);
+  border-color: var(--hint);
+  background: var(--hint);
+  color: var(--on-hint);
 }
 
 /* Buttons */
@@ -211,7 +211,7 @@ button:active {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -221,21 +221,21 @@ button:focus-visible {
 }
 
 .b-primary {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: var(--on-blue);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .b-warn {
-  border-color: var(--warn);
-  background: var(--warn);
-  color: var(--on-warn);
+  border-color: var(--hint);
+  background: var(--hint);
+  color: var(--on-hint);
 }
 
 .b-ok {
-  border-color: var(--green);
-  background: var(--green);
-  color: var(--on-green);
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--on-success);
 }
 
 .b-primary:hover,
@@ -262,7 +262,7 @@ button:focus-visible {
 
 .b-quiet:hover {
   background: var(--hover);
-  color: var(--red);
+  color: var(--danger);
 }
 
 /* Bottom bar: tool chips on the left, icon-only theme switcher on the right */
@@ -294,7 +294,7 @@ button:focus-visible {
 
 .chip[aria-expanded="true"],
 .mini button[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 1px var(--blue);
+  box-shadow: inset 0 0 0 1px var(--accent);
   color: var(--text);
   font-weight: 600;
 }
@@ -359,18 +359,18 @@ button:focus-visible {
   padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--stat);
+  background: var(--surface-sunken);
   color: var(--text);
   font: 500 16px var(--mono);
 }
 
 .field input:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
 .field input[aria-invalid="true"] {
-  border-color: var(--red);
+  border-color: var(--danger);
 }
 
 .settings-foot {
@@ -439,7 +439,7 @@ button:focus-visible {
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--stat);
+  background: var(--surface-sunken);
 }
 
 .stat span:first-child {
@@ -478,29 +478,29 @@ button:focus-visible {
 
 .row.rest .label,
 .row.rest .dur {
-  color: var(--purple);
+  color: var(--rest);
 }
 
 /* State colours */
 
 body[data-state="running"] {
-  --ring: var(--blue);
+  --ring: var(--accent);
 }
 
 body[data-state="running"].lastmin {
-  --ring: var(--amber);
+  --ring: var(--warning);
 }
 
 body[data-state="timesup"] {
-  --ring: var(--red);
+  --ring: var(--danger);
 }
 
 body[data-state="timesup"] .main {
-  border-color: var(--red);
+  border-color: var(--danger);
 }
 
 body[data-state="rest"] {
-  --ring: var(--purple);
+  --ring: var(--rest);
 }
 
 body.alarm {

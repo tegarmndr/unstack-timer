@@ -7,8 +7,8 @@
 
   --bg: light-dark(#f5f6f8, #0f1115);
   --alarm-bg: light-dark(#ffe0e0, #3a1215);
-  --card: light-dark(#ffffff, #171a21);
-  --stat: light-dark(#f5f6f8, #11141a);
+  --surface: light-dark(#ffffff, #171a21);
+  --surface-sunken: light-dark(#f5f6f8, #11141a);
   --line: light-dark(#dde1e8, #262b36);
   --hover: light-dark(#eef0f4, #1f2430);
   --chip: light-dark(#eef0f4, #1f2430);
@@ -17,17 +17,17 @@
   --text: light-dark(#14161b, #e6e8ee);
   --muted: light-dark(#5b6375, #8b93a7);
 
-  --blue: light-dark(#2f6fe0, #5b9dff);
-  --on-blue: light-dark(#ffffff, #06101f);
-  --amber: light-dark(#9a6700, #f2b84b);
-  --red: light-dark(#c62828, #ff5c5c);
-  --purple: light-dark(#5f4bc4, #a99bff);
+  --accent: light-dark(#2f6fe0, #5b9dff);
+  --on-accent: light-dark(#ffffff, #06101f);
+  --warning: light-dark(#9a6700, #f2b84b);
+  --danger: light-dark(#c62828, #ff5c5c);
+  --rest: light-dark(#5f4bc4, #a99bff);
 
   /* The same in both themes: filled buttons and pills keep their colour */
-  --green: #3ecf8e;
-  --on-green: #03140c;
-  --warn: #f2b84b;
-  --on-warn: #1a1300;
+  --success: #3ecf8e;
+  --on-success: #03140c;
+  --hint: #f2b84b;
+  --on-hint: #1a1300;
 
   --ring: var(--muted);
 

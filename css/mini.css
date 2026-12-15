@@ -128,37 +128,37 @@ button {
 }
 
 .b-primary {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: var(--on-blue);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .b-warn {
-  border-color: var(--warn);
-  background: var(--warn);
-  color: var(--on-warn);
+  border-color: var(--hint);
+  background: var(--hint);
+  color: var(--on-hint);
 }
 
 .b-ok {
-  border-color: var(--green);
-  background: var(--green);
-  color: var(--on-green);
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--on-success);
 }
 
 body[data-state="running"] {
-  --ring: var(--blue);
+  --ring: var(--accent);
 }
 
 body[data-state="running"].lastmin {
-  --ring: var(--amber);
+  --ring: var(--warning);
 }
 
 body[data-state="timesup"] {
-  --ring: var(--red);
+  --ring: var(--danger);
 }
 
 body[data-state="rest"] {
-  --ring: var(--purple);
+  --ring: var(--rest);
 }
 
 body.alarm {
