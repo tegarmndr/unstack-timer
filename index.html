@@ -199,6 +199,10 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
     Rounds
   </button>
+  <button type="button" class="chip" data-action="toggleLog" id="logBtn" aria-expanded="false" aria-controls="summary" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+    Log
+  </button>
   <div class="mini" id="miniWrap" hidden>
     <button type="button" data-action="toggleMini">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1"/></svg>
@@ -268,6 +272,8 @@
     const el = e.target.closest("[data-round]"); if (!el) return;
     el.value = roundMin[+el.dataset.round]; el.setAttribute("aria-invalid", "false"); render();
   }
+
+  let logOpen = false;   // session log (summary card): opened with the Log button, or by resting
 
   // ---------- State ----------
   // state: idle | ready | running | timesup | rest
@@ -472,18 +478,22 @@
       openBlock().end = now;
       S.blocks.push({ type: "rest", start: now, end: null });
       S.state = "rest";
+      logOpen = true;              // the log opens by itself while resting, as before
     },
     backToWork() {
       const now = Date.now();
       openBlock().end = now;
       S.blocks.push({ type: "work", start: now, end: null, solved: 0 });
       S.state = "ready";
+      logOpen = false;
     },
     endSession() {
       if (!confirm("End this session? The timer will stop.")) return;
       silence(); clearTimeout(S.timer); closeMini();
       S.blocks = []; S.round = 0; S.state = "idle";
+      logOpen = false;
     },
+    toggleLog() { logOpen = !logOpen; },
     toggleMini() { mini ? closeMini() : openMini(); },
   };
 
@@ -529,8 +539,11 @@
       return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${n} · ${name}${cur && S.ext ? " · +5" : ""}</span>`;
     }).join("");
 
-    // Session summary (shown while resting)
-    $("summary").hidden = S.state !== "rest";
+    // Session log (Log button; opens by itself while resting)
+    const showLog = logOpen && S.state !== "idle";
+    $("summary").hidden = !showLog;
+    $("logBtn").hidden = S.state === "idle";
+    $("logBtn").setAttribute("aria-expanded", String(showLog));
     $("miniWrap").hidden = !MINI_OK || S.state === "idle";
     $("miniLabel").textContent = mini ? "Mini timer: on" : "Mini timer: off";
 
@@ -599,7 +612,7 @@
                    : S.state === "timesup" ? "⏰ Time's up · Unstuck"
                    : S.state === "rest" ? `Resting · ${cd} · Unstuck` : "Unstuck";
 
-    if (S.state === "rest") renderSummary(now);
+    if (logOpen && S.state !== "idle") renderSummary(now);
 
     if (mini) {
       const d = mini.document;
