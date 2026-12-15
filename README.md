@@ -71,7 +71,7 @@ There's no account, server or database. Only these are stored, in your own brows
 | --- | --- | --- |
 | `unstuck-theme` | Theme choice | Only if you pick Light or Dark |
 | `unstuck-rounds` | Round 1–3 durations | Only if they differ from the defaults |
-| `unstuck-help-seen` | That you've closed the How it works guide | After you close it once |
+| `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
 
 The Inter and JetBrains Mono fonts are loaded from Google Fonts.
 
