@@ -105,6 +105,24 @@
       <div class="stat"><span>With solution</span><span class="mono" id="withSolutionCount">0</span></div>
     </div>
     <div id="rows"></div>
+    <div class="share">
+      <label class="share-topic" for="shareTopic">
+        <span>What did you practise? <em>Optional, shown on the image</em></span>
+        <input type="text" id="shareTopic" maxlength="40" placeholder="e.g. Dynamic programming" autocomplete="off">
+      </label>
+      <div class="share-actions">
+        <button type="button" class="b-primary" data-action="shareSession" id="shareBtn">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share
+        </button>
+        <button type="button" class="b-ghost" data-action="downloadCard">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download image
+        </button>
+        <button type="button" class="b-ghost" data-action="copyShareText">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg>Copy text
+        </button>
+      </div>
+      <span class="muted" id="shareStatus" aria-live="polite"></span>
+    </div>
   </section>
 
   <div class="bottom">
