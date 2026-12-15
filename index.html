@@ -20,6 +20,7 @@
     if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
     const p = localStorage.getItem("unstuck-palette");
     if (["rose", "peach", "teal", "sky"].includes(p)) document.documentElement.dataset.palette = p;
+    if (localStorage.getItem("unstuck-lang") === "id") document.documentElement.lang = "id";
   } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,6 +116,15 @@
         <button type="button" data-palette-choice="peach" aria-pressed="false"><span class="swatch" style="--swatch: #ffa07a"></span><span data-i18n="palette.peach">Peach</span></button>
         <button type="button" data-palette-choice="teal" aria-pressed="false"><span class="swatch" style="--swatch: #2dd4bf"></span><span data-i18n="palette.teal">Teal</span></button>
         <button type="button" data-palette-choice="sky" aria-pressed="false"><span class="swatch" style="--swatch: #60a5fa"></span><span data-i18n="palette.sky">Sky</span></button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="group-head">
+        <h3 id="langTitle" data-i18n="settings.language">Language</h3>
+      </div>
+      <div class="theme" role="group" aria-labelledby="langTitle">
+        <button type="button" data-lang-choice="en" aria-pressed="true" lang="en">English</button>
+        <button type="button" data-lang-choice="id" aria-pressed="false" lang="id">Bahasa Indonesia</button>
       </div>
     </div>
   </section>

@@ -5,12 +5,18 @@
 import { EXTRA_MIN } from "./config.js";
 import { $, clamp01, hm, hms, mmss, tzName, tzOffset } from "./format.js";
 import { renderGuide, renderHelp } from "./help.js";
-import { locale, roundName, t } from "./i18n.js";
+import { roundName, t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
 import { S, doneTotal, extLabel, openBlock, solvedTotal, sumBlocks, tally, ui } from "./state.js";
 import { timesUp } from "./timer.js";
+
+/** 24-hour "16:54:47" in every language (some locales would use dots). */
+function clockTime(ts) {
+  const d = new Date(ts);
+  return [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, "0")).join(":");
+}
 
 const RING_LENGTH = 691.15; // 2πr for the ring's r = 110
 
@@ -131,7 +137,7 @@ function timerView(now) {
 
 export function tick() {
   const now = Date.now();
-  $("clock").textContent = new Date(now).toLocaleTimeString(locale(), { hour12: false });
+  $("clock").textContent = clockTime(now);
   $("tz").textContent = `${tzName} · ${tzOffset()}`;
 
   const work = sumBlocks("work", now);
