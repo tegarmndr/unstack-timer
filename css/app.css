@@ -163,14 +163,14 @@ h1 {
 }
 
 .pip.cur {
-  border-color: #f2b84b;
+  border-color: var(--warn);
   color: var(--text);
 }
 
 .pip.done {
-  border-color: #f2b84b;
-  background: #f2b84b;
-  color: #1a1300;
+  border-color: var(--warn);
+  background: var(--warn);
+  color: var(--on-warn);
 }
 
 /* Buttons */
@@ -227,15 +227,15 @@ button:focus-visible {
 }
 
 .b-warn {
-  border-color: #f2b84b;
-  background: #f2b84b;
-  color: #1a1300;
+  border-color: var(--warn);
+  background: var(--warn);
+  color: var(--on-warn);
 }
 
 .b-ok {
   border-color: var(--green);
   background: var(--green);
-  color: #03140c;
+  color: var(--on-green);
 }
 
 .b-primary:hover,
