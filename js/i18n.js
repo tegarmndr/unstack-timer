@@ -81,7 +81,7 @@ const en = {
 
   // Bottom bar
   "bar.settings": "Settings",
-  "bar.log": "Log",
+  "bar.log": "History",
   "bar.mini": "Mini timer",
 
   // Settings
@@ -199,7 +199,7 @@ const en = {
     "Close to the answer? <b>Think {min} more min</b>, as often as you need. Each extra {min} minutes is counted, so you can see when you're really stuck.",
   "help.step5":
     "Press <b>Solved</b> as soon as you crack it. If round 3 runs out, study the <b>solution</b> until you could explain it, then press <b>Finish problem</b>. Every problem ends with an answer, and you move on.",
-  "help.step6": "<b>Rest</b> between problems. <b>Log</b> shows how your session went.",
+  "help.step6": "<b>Rest</b> between problems. <b>History</b> shows how your session went.",
   "help.step7":
     "<b>End session</b> when you're done. You'll see a summary you can <b>share</b> as an image or as text, to show what you got through.",
   "help.beforeTitle": "Before you start",
@@ -207,7 +207,7 @@ const en = {
     "<b>Turn your sound on.</b> When time is up, an alarm beeps for about 30 seconds and the page flashes.",
   "help.notifications":
     'When you press Start session, your browser asks to <b>show notifications</b>. Allow it, so "Time\'s up" reaches you while you\'re in another tab or app.',
-  "help.logTitle": "Reading the log",
+  "help.logTitle": "Reading your history",
   "help.logProblems": "<b>Problems</b>: every problem you finished.",
   "help.logSolved": "<b>Solved</b>: you cracked it yourself. Using hints still counts.",
   "help.logWithSolution": "<b>With solution</b>: you needed the full solution. Worth trying again another day.",
