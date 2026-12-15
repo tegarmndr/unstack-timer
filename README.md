@@ -2,7 +2,15 @@
 
 **Try first. Get a hint when stuck.**
 
-Unstuck is a personal timer for coding practice. It makes sure you give a problem a real attempt first, then hands you help step by step right when you get stuck, so every study session keeps moving.
+Unstuck is a personal timer for practice problems: coding challenges, maths, physics, language drills, anything you learn by solving exercises. It makes sure you give each problem a real attempt first, then tells you when to take a hint, step by step, so every study session keeps moving.
+
+Unstuck doesn't provide hints or answers itself. You take them from wherever the problem comes from:
+
+| | In general | In coding |
+| --- | --- | --- |
+| **Small hint**: a nudge | The hint at the back of the book, a friend's tip | The problem's first hint, its topic tag, one example worked by hand |
+| **Bigger hint**: the approach, not the answer | The first steps of a worked example | The editorial's idea or pseudocode, without the code |
+| **Solution**: the full answer | The answer key | The editorial's code or an accepted solution |
 
 **Open it:** [tegarmndr.github.io/unstuck](https://tegarmndr.github.io/unstuck/)
 
