@@ -41,6 +41,7 @@ The principles behind it:
 
 ## Features
 
+- **Guidance built in.** A line under the buttons always says what to do next, and **How it works** (next to the tagline) explains the whole flow. It opens by itself on the first visit.
 - **An alarm that still rings in another tab.** The alarm sound is scheduled when the round starts, so it fires on time even when the tab isn't in front. If you allow notifications, you also get a "Time's up" notification.
 - **A mini timer** that stays on top of other apps, with its own action buttons. It opens automatically on **Start problem**. If you close its window with the X, click anywhere on the Unstuck page to bring it back. To turn it off, use the **Mini timer** button on the page.
 - **Adjustable round durations** through the **Rounds** button (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.
@@ -55,12 +56,13 @@ The principles behind it:
 
 ## Privacy
 
-There's no account, server or database. Only two settings are stored, in your own browser's `localStorage`:
+There's no account, server or database. Only these are stored, in your own browser's `localStorage`:
 
 | Key | Contents | When it's stored |
 | --- | --- | --- |
 | `unstuck-theme` | Theme choice | Only if you pick Light or Dark |
 | `unstuck-rounds` | Round 1–3 durations | Only if they differ from the defaults |
+| `unstuck-help-seen` | That you've closed the How it works guide | After you close it once |
 
 The Inter and JetBrains Mono fonts are loaded from Google Fonts.
 
@@ -84,6 +86,7 @@ js/alarm.js       alarm sound and notifications
 js/theme.js       System / Light / Dark
 js/config.js      defaults: round names and lengths, extra time, storage keys
 js/format.js      time formatting helpers
+js/help.js        the hint under the buttons and the How it works guide
 js/icons.js       button icons
 ```
 
