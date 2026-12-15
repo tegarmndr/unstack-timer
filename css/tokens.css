@@ -25,6 +25,7 @@
   --warning: light-dark(#9a6700, #ffcf5c);
   --danger: light-dark(#c81e4a, #ff6b8b);
   --rest: light-dark(#0f8f86, #4fd1c5);
+  --complete: light-dark(#0e9f62, #3ee09a);
 
   /* The same in both themes: filled buttons and pills keep their colour */
   --success: #3ee09a;

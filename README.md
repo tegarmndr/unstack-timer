@@ -45,7 +45,7 @@ The principles behind it:
    - **Solved** when you've cracked it. This button is also there while a round is running.
 4. After round 3 runs out, read the solution and press **Finish problem**.
 5. **Rest** to take a break between problems. Work time pauses while you rest, and the session log opens by itself.
-6. **End session** when you're done for the day.
+6. **End session** when you're done for the day. You'll see a summary of the session; **Done** clears it.
 
 ## Features
 

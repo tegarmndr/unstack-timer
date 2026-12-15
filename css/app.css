@@ -754,6 +754,10 @@ body[data-state="timesup"] .main {
   border-color: var(--danger);
 }
 
+body[data-state="done"] {
+  --ring: var(--complete);
+}
+
 body[data-state="rest"] {
   --ring: var(--rest);
 }
