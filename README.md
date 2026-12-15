@@ -1,16 +1,16 @@
 # Unstuck
 
-**Try first. Get a hint when stuck.**
+**Try first. Then peek at your own hints.**
 
-Unstuck is a personal timer for practice problems: coding challenges, maths, physics, language drills, anything you learn by solving exercises. It makes sure you give each problem a real attempt first, then tells you when to take a hint, step by step, so every study session keeps moving.
+Unstuck is a personal timer for practice problems: coding challenges, maths, physics, language drills, anything you learn by solving exercises. It makes sure you give each problem a real attempt first, then tells you when to look at the problem's own hints, step by step, so every study session keeps moving.
 
-Unstuck doesn't provide hints or answers itself. You take them from wherever the problem comes from:
+**Unstuck doesn't give hints or answers.** It isn't an AI helper; it only keeps time. You look at the hints wherever the problem comes from, a little more each round:
 
 | | In general | In coding |
 | --- | --- | --- |
-| **Small hint**: a nudge | The hint at the back of the book, a friend's tip | The problem's first hint, its topic tag, one example worked by hand |
-| **Bigger hint**: the approach, not the answer | The first steps of a worked example | The editorial's idea or pseudocode, without the code |
-| **Solution**: the full answer | The answer key | The editorial's code or an accepted solution |
+| **Hint** (round 2): a nudge | The hint at the back of the book, a friend's tip | The problem's first hint, its topic tag, one example worked by hand |
+| **Approach** (round 3): how to solve it, not the answer | The first steps of a worked example | The editorial's idea or pseudocode, without the code |
+| **Solution** (after round 3): the full answer | The answer key | The editorial's code or an accepted solution |
 
 **Open it:** [tegarmndr.github.io/unstuck](https://tegarmndr.github.io/unstuck/)
 
@@ -36,14 +36,14 @@ The principles behind it:
    | Round | Name | Default | What you do |
    | --- | --- | --- | --- |
    | 1 | On your own | 10 min | Work on it without help |
-   | 2 | Small hint | 5 min | Look at a small hint, then keep going |
-   | 3 | Bigger hint | 5 min | Look at a bigger hint |
+   | 2 | Peek at a hint | 5 min | Look at a hint from the problem's source, then keep going |
+   | 3 | Peek at the approach | 5 min | Look up the approach in the problem's source, not the full answer |
 
 3. When time is up, the alarm rings and you choose:
-   - **Get a small hint / Get a bigger hint** to move on to the next round.
+   - **Peek at a hint / Peek at the approach** to move on to the next round.
    - **Think 5 more min** if you feel close to the answer, as often as you need. Each use is counted on the round label (`+5 ×3`) and in the log, so you can see when you're stuck.
    - **Solved** when you've cracked it. This button is also there while a round is running.
-4. After round 3 runs out, read the solution and press **Finish problem**.
+4. After round 3 runs out, open the solution from the problem's source, study it, and press **Finish problem**.
 5. **Rest** to take a break between problems. Work time pauses while you rest, and the session log opens by itself.
 6. **End session** when you're done for the day. You'll see a summary of the session; **Done** clears it.
 
