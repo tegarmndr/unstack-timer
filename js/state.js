@@ -1,7 +1,8 @@
 import { EXTRA_MIN } from "./config.js";
 
 /**
- * The session. `state` is one of: idle | ready | running | timesup | rest.
+ * The session. `state` is one of: idle | ready | running | timesup | rest | done.
+ * done = the session has ended and its summary is showing, until the user presses Done.
  * A session is a list of work and rest blocks; work blocks count the problems done in them.
  */
 export const S = {

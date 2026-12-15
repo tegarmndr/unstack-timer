@@ -92,13 +92,20 @@ export const actions = {
     S.state = "ready";
     ui.logOpen = false;
   },
+  /** Stops the clock and shows the summary; the session is only cleared by Done. */
   endSession() {
-    if (!confirm("End this session? The timer will stop.")) return;
+    if (!confirm("End this session? You'll see a summary of it next.")) return;
     silence();
     clearTimeout(S.timer);
     closeMini();
-    S.blocks = [];
+    openBlock().end ??= Date.now();
     S.round = 0;
+    S.state = "done";
+    ui.logOpen = true;
+  },
+  finishSession() {
+    S.blocks = [];
+    S.problemNo = 0;
     S.state = "idle";
     ui.logOpen = false;
   },
