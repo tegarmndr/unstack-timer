@@ -4,8 +4,11 @@ import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput } from "./rounds.js";
 import { S, ui } from "./state.js";
+import { initShare, shareActions } from "./share.js";
 import { setTheme, theme } from "./theme.js";
 import { actions, onTimerChange } from "./timer.js";
+
+const allActions = { ...actions, ...shareActions };
 
 /** One click handler for the page and the mini timer: theme buttons, then data-action buttons. */
 function onClick(e) {
@@ -15,7 +18,7 @@ function onClick(e) {
     return;
   }
   const button = e.target.closest("[data-action]");
-  const action = button && actions[button.dataset.action];
+  const action = button && allActions[button.dataset.action];
   if (!action) return;
   action();
   render();
@@ -38,6 +41,7 @@ onTimerChange(render);
 // First visit: open the guide once, so someone who only got the link knows what to do.
 ui.helpOpen = isFirstVisit();
 
+initShare();
 setTheme(theme);
 setInterval(tick, 250);
 render();

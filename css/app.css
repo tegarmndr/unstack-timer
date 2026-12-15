@@ -672,6 +672,64 @@ button:focus-visible {
   color: var(--rest);
 }
 
+/* Share, at the bottom of the session log */
+
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.share-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.share-topic em {
+  margin-left: 4px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.share-topic input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  color: var(--text);
+  font: 400 15px var(--sans);
+}
+
+.share-topic input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-actions button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.share .muted:empty {
+  display: none;
+}
+
 /* State colours */
 
 /* Before a round the ring is only a soft brand tint; its label stays a readable grey */

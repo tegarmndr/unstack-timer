@@ -34,6 +34,7 @@ Scopes we use:
 | `ui`    | Main page layout, styles, favicon, tab title              |
 | `theme` | Light / dark / system theme                               |
 | `a11y`  | Accessibility                                             |
+| `share` | Sharing a session as an image or text                     |
 | `repo`  | Repo rules, CI, templates, contributing docs              |
 
 Add a new scope here when a new part of the app appears, rather than stretching an existing one.

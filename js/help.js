@@ -129,6 +129,8 @@ function helpHtml() {
         <li><b>On a phone</b>, the alarm may not sound while the screen is locked or you're in another
           app. A computer works best.</li>
         <li><b>Rounds</b> changes the length of each round.</li>
+        <li><b>Share</b> a session from its summary, as an image or as text. The image is made in your
+          browser; nothing is uploaded.</li>
         <li>Everything stays in this browser tab. Closing or refreshing it ends the session.</li>
       </ul>
     </details>
