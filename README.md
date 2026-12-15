@@ -70,6 +70,7 @@ Plain HTML, CSS and JavaScript modules, with no build step and no dependencies:
 
 ```
 index.html        markup
+favicon.svg       the logo: tab icon, page header and mini timer
 css/tokens.css    colours and fonts
 css/app.css       the main page
 css/mini.css      the mini timer window
