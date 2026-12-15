@@ -90,7 +90,7 @@ export function render() {
 
 /** Countdown text, label under it, ring fill (0–1) and the label above the ring, for the current state. */
 function timerView(now) {
-  const name = roundName(S.round - 1);
+  const name = S.round ? roundName(S.round - 1) : ""; // no round before the first problem
   const problem = t("top.problem", { problem: S.problemNo, round: S.round });
   switch (S.state) {
     case "idle":
@@ -166,7 +166,7 @@ export function tick() {
 
 function tickMini(v, work) {
   const d = mini.document;
-  const name = roundName(S.round - 1);
+  const name = S.round ? roundName(S.round - 1) : ""; // no round before the first problem
   d.getElementById("mSession").textContent =
     S.state === "idle" ? "" : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
   d.getElementById("mCd").textContent = v.cd;
