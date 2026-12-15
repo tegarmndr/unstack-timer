@@ -1,0 +1,534 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  transition: background 0.3s, color 0.3s;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.tagline {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.clock {
+  text-align: right;
+}
+
+.clock .time {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.clock .tz {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Timer card */
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.topline {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topline strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ring {
+  position: relative;
+  width: 248px;
+  height: 248px;
+}
+
+.ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring .track {
+  stroke: var(--line);
+}
+
+.ring .fg {
+  stroke: var(--ring);
+  transition: stroke 0.3s;
+}
+
+.ring .center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.countdown {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.phase {
+  max-width: 180px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--ring);
+}
+
+.pips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pip {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pip.cur {
+  border-color: #f2b84b;
+  color: var(--text);
+}
+
+.pip.done {
+  border-color: #f2b84b;
+  background: #f2b84b;
+  color: #1a1300;
+}
+
+/* Buttons */
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* A secondary action on its own line under the main ones (End session) */
+.actions .sub {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: 600 15px var(--sans);
+  cursor: pointer;
+  transition: transform 0.05s, filter 0.15s, background 0.15s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.ico {
+  flex: none;
+  display: block;
+}
+
+.b-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.b-warn {
+  border-color: #f2b84b;
+  background: #f2b84b;
+  color: #1a1300;
+}
+
+.b-ok {
+  border-color: var(--green);
+  background: var(--green);
+  color: #03140c;
+}
+
+.b-primary:hover,
+.b-warn:hover,
+.b-ok:hover {
+  filter: brightness(1.08);
+}
+
+.b-ghost {
+  font-weight: 500;
+}
+
+.b-ghost:hover {
+  background: var(--hover);
+}
+
+.b-quiet {
+  min-height: 44px;
+  padding: 0 14px;
+  border-color: transparent;
+  font: 500 13px var(--sans);
+  color: var(--muted);
+}
+
+.b-quiet:hover {
+  background: var(--hover);
+  color: var(--red);
+}
+
+/* Bottom bar: tool chips on the left, icon-only theme switcher on the right */
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini {
+  display: flex;
+  justify-content: center;
+}
+
+.mini button,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--chip-text);
+  font: 500 13px var(--sans);
+}
+
+.chip[aria-expanded="true"],
+.mini button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--blue);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.theme {
+  display: inline-flex;
+  margin-left: auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.theme button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+}
+
+.theme button[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Round durations panel */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field .fname {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field .fsub {
+  margin-top: -4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--stat);
+  color: var(--text);
+  font: 500 16px var(--mono);
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.settings-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-foot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: 500 13px var(--sans);
+}
+
+.settings-foot button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Session log */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.summary h2,
+.settings h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Two rows: work and rest time on top, the three problem counts below */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stats .stat {
+  grid-column: span 2;
+}
+
+.stats .stat.time {
+  grid-column: span 3;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--stat);
+}
+
+.stat span:first-child {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat span:last-child {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row > div:last-child {
+  align-items: flex-end;
+}
+
+.row .label {
+  font-weight: 600;
+}
+
+.row.rest .label,
+.row.rest .dur {
+  color: var(--purple);
+}
+
+/* State colours */
+
+body[data-state="running"] {
+  --ring: var(--blue);
+}
+
+body[data-state="running"].lastmin {
+  --ring: var(--amber);
+}
+
+body[data-state="timesup"] {
+  --ring: var(--red);
+}
+
+body[data-state="timesup"] .main {
+  border-color: var(--red);
+}
+
+body[data-state="rest"] {
+  --ring: var(--purple);
+}
+
+body.alarm {
+  animation: flash 1s steps(2, start) infinite;
+}
+
+@keyframes flash {
+  0% {
+    background: var(--bg);
+  }
+  50% {
+    background: var(--alarm-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.alarm {
+    animation: none;
+    background: var(--alarm-bg);
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 24px 16px;
+  }
+
+  .countdown {
+    font-size: 48px;
+  }
+}

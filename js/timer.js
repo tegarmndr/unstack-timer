@@ -1,0 +1,116 @@
+// What each button does, and how rounds start and end.
+
+import { EXTRA_MIN } from "./config.js";
+import { notify, requestNotifications, scheduleAlarm, stopAlarm, unlockAudio } from "./alarm.js";
+import { closeMini, mini, openMini, toggleMini } from "./mini.js";
+import { renderFields, resetRounds, roundMin } from "./rounds.js";
+import { S, openBlock, restBlock, ui, workBlock } from "./state.js";
+import { $ } from "./format.js";
+
+let onChange = () => {};
+/** Called when the timer changes on its own (time's up), so the page can re-render. */
+export const onTimerChange = (fn) => (onChange = fn);
+
+function startRound(minutes) {
+  S.roundTotal = minutes * 60000;
+  S.endAt = Date.now() + S.roundTotal;
+  S.state = "running";
+  clearTimeout(S.timer);
+  S.timer = setTimeout(timesUp, S.roundTotal);
+  scheduleAlarm(S.roundTotal / 1000);
+}
+
+export function timesUp() {
+  if (S.state !== "running") return;
+  S.state = "timesup";
+  document.body.classList.add("alarm");
+  unlockAudio();
+  notify(S.round < 3 ? `Round ${S.round} is over.` : "Out of rounds. Look at the solution.");
+  onChange();
+}
+
+function silence() {
+  stopAlarm();
+  document.body.classList.remove("alarm");
+}
+
+function endProblem(solved) {
+  silence();
+  clearTimeout(S.timer);
+  openBlock().done++; // "Finish problem" (read the solution) still counts as a problem done
+  if (solved) openBlock().solved++;
+  S.round = 0;
+  S.ext = 0;
+  S.state = "ready";
+}
+
+function switchBlock(block) {
+  const now = Date.now();
+  openBlock().end = now;
+  S.blocks.push(block(now));
+}
+
+/** Keyed by the buttons' data-action. The page re-renders after each one. */
+export const actions = {
+  startSession() {
+    unlockAudio();
+    requestNotifications();
+    S.blocks = [workBlock(Date.now())];
+    S.problemNo = 0;
+    S.state = "ready";
+  },
+  startProblem() {
+    unlockAudio();
+    if (!mini) openMini(); // has to happen inside the click
+    S.problemNo++;
+    S.round = 1;
+    S.ext = 0;
+    startRound(roundMin[0]);
+  },
+  nextHint() {
+    silence();
+    S.round++;
+    S.ext = 0;
+    startRound(roundMin[S.round - 1]);
+  },
+  extend() {
+    silence();
+    S.ext++;
+    openBlock().extraMin += EXTRA_MIN;
+    startRound(EXTRA_MIN);
+  },
+  solved: () => endProblem(true),
+  finish: () => endProblem(false),
+  rest() {
+    switchBlock(restBlock);
+    S.state = "rest";
+    ui.logOpen = true; // the log opens by itself while resting
+  },
+  backToWork() {
+    switchBlock(workBlock);
+    S.state = "ready";
+    ui.logOpen = false;
+  },
+  endSession() {
+    if (!confirm("End this session? The timer will stop.")) return;
+    silence();
+    clearTimeout(S.timer);
+    closeMini();
+    S.blocks = [];
+    S.round = 0;
+    S.state = "idle";
+    ui.logOpen = false;
+  },
+  toggleSettings() {
+    ui.settingsOpen = !ui.settingsOpen;
+    if (ui.settingsOpen) {
+      renderFields();
+      setTimeout(() => $("r1").focus()); // once the panel is shown
+    }
+  },
+  resetRounds,
+  toggleLog() {
+    ui.logOpen = !ui.logOpen;
+  },
+  toggleMini,
+};
