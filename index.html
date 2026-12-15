@@ -74,7 +74,8 @@
   .pip.done{border-color:#f2b84b;background:#f2b84b;color:#1a1300}
 
   .actions{width:100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  button{font:600 15px var(--sans);min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);
+  button{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+         font:600 15px var(--sans);min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);
          background:transparent;color:var(--text);cursor:pointer;transition:transform .05s,filter .15s,background .15s}
   button:active{transform:scale(.97)}
   button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -82,6 +83,7 @@
   .b-warn{background:#f2b84b;border-color:#f2b84b;color:#1a1300}
   .b-ok{background:var(--green);border-color:var(--green);color:#03140c}
   .b-ghost{font-weight:500}
+  .ico{flex:none;display:block}
   .b-ghost:hover{background:var(--hover)}
   .b-primary:hover,.b-warn:hover,.b-ok:hover{filter:brightness(1.08)}
 
@@ -90,7 +92,7 @@
                background:var(--chip);color:var(--chip-text);font:500 13px var(--sans)}
   .bottom{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
   .theme{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .theme button{min-height:44px;padding:0 12px;border:0;border-radius:0;font:500 13px var(--sans);color:var(--muted)}
+  .theme button{gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:0;font:500 13px var(--sans);color:var(--muted)}
   .theme button[aria-pressed="true"]{background:var(--chip);color:var(--text);font-weight:600}
 
   .chip[aria-expanded="true"]{color:var(--text);font-weight:600}
@@ -210,9 +212,9 @@
     </button>
   </div>
   <div class="theme" role="group" aria-label="Theme">
-    <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
-    <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-    <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>System</button>
+    <button type="button" data-theme-choice="light" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>Dark</button>
   </div>
   </div>
 </div>
@@ -498,23 +500,37 @@
   };
 
   // ---------- Render (structure; numbers update in tick) ----------
-  const btn = (action, label, kind) => `<button type="button" class="b-${kind}" data-action="${action}">${label}</button>`;
+  // Icons for the main page's buttons (16px, stroke = currentColor). The mini timer leaves them out to save width.
+  const ICONS = {
+    play:   '<path d="M7 4.5v15l12-7.5Z"/>',
+    coffee: '<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M7 2v3M11 2v3"/>',
+    stop:   '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+    check:  '<path d="M20 6 9 17l-5-5"/>',
+    bulb:   '<path d="M9 18h6M10 22h4"/><path d="M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.7-1.5 1.6-1.5 2.5h-4c0-.9-.7-1.8-1.5-2.5Z"/>',
+    clock:  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    flag:   '<path d="M5 22V4"/><path d="M5 4h12l-2 4.5L17 13H5"/>',
+    work:   '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  };
+  const icon = name => `<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+  const btn = (action, label, kind, ico) =>
+    `<button type="button" class="b-${kind}" data-action="${action}">${ico ? icon(ico) : ""}${label}</button>`;
 
   function buttonsFor(compact) {
+    const b = (action, label, kind, ico) => btn(action, label, kind, compact ? "" : ico);   // no icons in the mini timer
     switch (S.state) {
-      case "idle": return compact ? "" : btn("startSession", "Start session", "primary");
-      case "ready": return compact ? btn("startProblem", "Start problem", "primary")
-        : btn("startProblem", "Start problem", "primary") + btn("rest", "Rest", "ghost") + btn("endSession", "End session", "ghost");
-      case "running": return btn("solved", "Solved", "ok");
+      case "idle": return compact ? "" : b("startSession", "Start session", "primary", "play");
+      case "ready": return compact ? b("startProblem", "Start problem", "primary")
+        : b("startProblem", "Start problem", "primary", "play") + b("rest", "Rest", "ghost", "coffee") + b("endSession", "End session", "ghost", "stop");
+      case "running": return b("solved", "Solved", "ok", "check");
       case "timesup": {
-        const more = S.extUsed ? "" : btn("extend", compact ? "+5 min" : `Think ${EXTRA_MIN} more min`, "ghost");
+        const more = S.extUsed ? "" : b("extend", compact ? "+5 min" : `Think ${EXTRA_MIN} more min`, "ghost", "clock");
         if (S.round < 3) {
           const hint = compact ? "Get hint" : (S.round === 1 ? "Get a small hint" : "Get a bigger hint");
-          return btn("nextHint", hint, "warn") + more + btn("solved", "Solved", "ok");
+          return b("nextHint", hint, "warn", "bulb") + more + b("solved", "Solved", "ok", "check");
         }
-        return more + btn("finish", "Finish problem", "primary");
+        return more + b("finish", "Finish problem", "primary", "flag");
       }
-      case "rest": return btn("backToWork", "Back to work", "primary");
+      case "rest": return b("backToWork", "Back to work", "primary", "work");
     }
     return "";
   }
