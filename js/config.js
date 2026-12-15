@@ -10,4 +10,5 @@ export const STORAGE_KEYS = {
   rounds: "unstuck-rounds",
   helpSeen: "unstuck-help-seen",
   palette: "unstuck-palette",
+  lang: "unstuck-lang",
 };

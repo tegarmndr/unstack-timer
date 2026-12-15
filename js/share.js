@@ -183,12 +183,20 @@ async function drawCard(s) {
   // Footer
   ctx.fillStyle = p.line;
   ctx.fillRect(pad, H - pad - 96, inner, 2);
-  ctx.fillStyle = p.muted;
   ctx.font = `500 30px ${SANS}`;
-  ctx.fillText(t("tagline"), pad, H - pad - 30);
-  ctx.textAlign = "right";
+  const tagline = t("tagline");
+  const address = APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const oneLine = ctx.measureText(tagline).width + ctx.measureText(address).width + 40 <= inner;
+  ctx.fillStyle = p.muted;
+  ctx.fillText(tagline, pad, oneLine ? H - pad - 30 : H - pad - 46);
   ctx.fillStyle = p.accent;
-  ctx.fillText(APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), W - pad, H - pad - 30);
+  if (oneLine) {
+    ctx.textAlign = "right";
+    ctx.fillText(address, W - pad, H - pad - 30);
+  } else {
+    // A longer tagline (some languages) gets its own line, with the address under it
+    ctx.fillText(address, pad, H - pad - 2);
+  }
 
   return new Promise((resolve) => c.toBlob(resolve, "image/png"));
 }

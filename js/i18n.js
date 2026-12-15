@@ -5,6 +5,8 @@
 // are our own strings, never user input. Static text in index.html carries data-i18n="key" (text) or
 // data-i18n-attr="attr:key;attr:key" (attributes) and is filled in by applyStatic().
 
+import { STORAGE_KEYS } from "./config.js";
+
 const en = {
   locale: "en-GB",
 
@@ -102,6 +104,7 @@ const en = {
   "palette.peach": "Peach",
   "palette.teal": "Teal",
   "palette.sky": "Sky",
+  "settings.language": "Language",
 
   // Session log
   "log.title": "Session summary",
@@ -214,16 +217,238 @@ const en = {
   "help.knowPhone":
     "<b>On a phone</b>, the alarm may not sound while the screen is locked or you're in another app. A computer works best.",
   "help.knowSettings":
-    "<b>Settings</b> changes the length of each round, the theme and the colour: violet, rose, peach, teal or sky. Your share card uses the colour you pick.",
+    "<b>Settings</b> changes the length of each round, the theme, the colour (violet, rose, peach, teal or sky) and the language. Your share card uses the colour and language you pick.",
   "help.knowShare":
     "<b>Share</b> a session from its summary, as an image or as text. The image is made in your browser; nothing is uploaded.",
   "help.knowTab": "Everything stays in this browser tab. Closing or refreshing it ends the session.",
 };
 
-export const STRINGS = { en };
+const id = {
+  locale: "id-ID",
 
-let lang = "en";
+  "round.1": "Sendiri",
+  "round.2": "Petunjuk kecil",
+  "round.3": "Petunjuk besar",
+
+  tagline: "Coba dulu. Ambil petunjuk saat buntu.",
+  "help.link": "Cara pakai",
+  "help.new": "Baru",
+  "help.title": "Cara pakai",
+  "help.gotIt": "Mengerti",
+
+  "top.session": "Sesi",
+  "top.paused": " · dijeda",
+  "top.noProblem": "Belum ada soal",
+  "top.problem": "Soal {problem} · Ronde {round}/3",
+  "top.resting": "Istirahat",
+  "phase.notStarted": "Belum mulai",
+  "phase.ready": "Siap untuk soal berikutnya",
+  "phase.round": "Ronde {round} · {name}{ext}",
+  "phase.timesUp": "Waktu habis",
+  "phase.outOfRounds": "Ronde habis · lihat solusinya",
+  "phase.resting": "Istirahat",
+  "phase.complete": "Sesi selesai",
+  pip: "{n} · {name}{ext}",
+  ext: ({ count, min }) => (count ? ` · +${min}${count > 1 ? ` ×${count}` : " mnt"}` : ""),
+  tally: ({ done, solved, withSolution }) =>
+    `${done} soal · ${solved} berhasil` + (withSolution ? ` · ${done - solved} dengan solusi` : ""),
+
+  "btn.startSession": "Mulai sesi",
+  "btn.startProblem": "Mulai soal",
+  "btn.rest": "Istirahat",
+  "btn.endSession": "Akhiri sesi",
+  "btn.solved": "Berhasil",
+  "btn.thinkMore": "Pikir {min} menit lagi",
+  "btn.thinkMoreShort": "+{min} mnt",
+  "btn.smallHint": "Ambil petunjuk kecil",
+  "btn.biggerHint": "Ambil petunjuk besar",
+  "btn.hintShort": "Petunjuk",
+  "btn.finish": "Selesaikan soal",
+  "btn.backToWork": "Kembali kerja",
+  "btn.done": "Selesai",
+  "confirm.endSession": "Akhiri sesi ini? Setelah ini kamu akan melihat ringkasannya.",
+
+  "title.idle": "Unstuck",
+  "title.running": "{cd} · Ronde {round} · Unstuck",
+  "title.timesUp": "⏰ Waktu habis · Unstuck",
+  "title.rest": "Istirahat · {cd} · Unstuck",
+  "title.done": "Sesi selesai · Unstuck",
+
+  "mini.session": "Sesi {time}{paused}",
+  "mini.round": "Ronde {round}/3 · {name}{ext}",
+  "mini.timesUp": "Ronde {round}/3 · Waktu habis",
+  "mini.outOfRounds": "Ronde {round}/3 · Ronde habis",
+  "mini.resting": "Istirahat",
+
+  "notify.title": "Waktu habis",
+  "notify.roundOver": "Ronde {round} selesai.",
+  "notify.outOfRounds": "Ronde habis. Lihat solusinya.",
+
+  "bar.settings": "Pengaturan",
+  "bar.log": "Log",
+  "bar.mini": "Mini timer",
+
+  "settings.title": "Pengaturan",
+  "settings.rounds": "Durasi ronde",
+  "settings.inMinutes": "dalam menit",
+  "settings.round": "Ronde {n}",
+  "settings.reset": "Kembalikan ke default",
+  "settings.invalid": "Gunakan bilangan bulat dari {min} sampai {max}.",
+  "settings.nextRound": "Perubahan berlaku mulai ronde berikutnya.",
+  "settings.default": "Default: {defaults} menit.",
+  "settings.defaultWas": "Defaultnya {defaults} menit.",
+  "settings.theme": "Tema",
+  "theme.system": "Sistem",
+  "theme.light": "Terang",
+  "theme.dark": "Gelap",
+  "settings.colour": "Warna",
+  "palette.violet": "Violet",
+  "palette.rose": "Mawar",
+  "palette.peach": "Persik",
+  "palette.teal": "Teal",
+  "palette.sky": "Langit",
+  "settings.language": "Bahasa",
+
+  "log.title": "Ringkasan sesi",
+  "log.started": "Mulai {time}",
+  "log.workTime": "Waktu kerja",
+  "log.restTime": "Waktu istirahat",
+  "log.problems": "Soal",
+  "log.solved": "Berhasil",
+  "log.withSolution": "Dengan solusi",
+  "log.work": "Kerja {n}",
+  "log.rest": "Istirahat {n}",
+  "log.now": "sekarang",
+  "log.extra": "+{min} menit tambahan",
+
+  "share.topic": "Apa yang kamu latih?",
+  "share.topicHint": "Opsional, tampil di gambar",
+  "share.topicPlaceholder": "mis. Dynamic programming",
+  "share.share": "Bagikan",
+  "share.download": "Unduh gambar",
+  "share.copy": "Salin teks",
+  "share.saved": "Gambar tersimpan.",
+  "share.copied": "Tersalin. Tempel di mana saja.",
+  "share.copyFailed": "Tidak bisa menyalin di sini. Coba Unduh gambar.",
+  "share.shareFailed": "Berbagi tidak tersedia di sini. Coba Unduh gambar atau Salin teks.",
+  "share.duration": ({ h, m }) => (h ? `${h}j ${String(m).padStart(2, "0")}m` : `${m}m`),
+  "share.focused": "latihan fokus",
+  "share.topicPill": "Topik · {topic}",
+  "share.headline": ({ done, solved }) => {
+    if (!done) return "Tetap berlatih hari ini";
+    if (solved === done) return done === 1 ? "Berhasil memecahkannya sendiri" : `${done} dari ${done}, semua berhasil sendiri`;
+    if (solved > 0) return `Berhasil ${solved} dari ${done} soal sendiri`;
+    return done === 1
+      ? "Mengerjakan satu soal dan belajar dari solusinya"
+      : `Mengerjakan ${done} soal dan belajar dari setiap solusinya`;
+  },
+  "share.text": ({ topic, duration, done, solved }) => {
+    const parts = [`${duration} latihan fokus`];
+    if (done) parts.push(`${done} soal`, `${solved} berhasil sendiri`);
+    return `Hari ini di Unstuck${topic ? ` (${topic})` : ""}: ${parts.join(" · ")} 💪`;
+  },
+
+  "guide.idle": "Tekan Mulai sesi saat kamu siap berlatih. Waktu kerjamu mulai dihitung.",
+  "guide.ready":
+    "Pilih satu soal, lalu tekan Mulai soal: {r1} menit kerjakan sendiri dulu. Butuh jeda? Istirahat menghentikan waktu kerjamu.",
+  "guide.extra": "{min} menit lagi untuk menuntaskan idemu. Tekan Berhasil begitu kamu memecahkannya.",
+  "guide.round1": "Kerjakan tanpa bantuan apa pun. Tekan Berhasil begitu kamu memecahkannya.",
+  "guide.round2":
+    "Ambil petunjuk kecil: sebuah dorongan, seperti petunjuk pertama dari soalnya atau topiknya. Lalu lanjutkan sendiri.",
+  "guide.round3":
+    "Ambil petunjuk besar: pendekatannya, tanpa jawaban lengkap. Lalu lanjutkan. Tekan Berhasil saat kamu memecahkannya.",
+  "guide.timesUp1":
+    "Masih buntu? Ambil petunjuk kecil untuk ronde berikutnya ({mins} menit). Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
+  "guide.timesUp2":
+    "Masih buntu? Ambil petunjuk besar untuk ronde berikutnya ({mins} menit). Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
+  "guide.outOfRounds":
+    "Ronde habis. Pelajari solusinya sampai kamu bisa menjelaskannya, lalu tekan Selesaikan soal. Hampir dapat? Pikir {min} menit lagi.",
+  "guide.rest": "Istirahat dulu; waktu kerjamu dijeda. Tekan Kembali kerja saat kamu siap.",
+  "guide.done": "Kerja bagus. Bagikan dari ringkasan di bawah kalau mau, lalu tekan Selesai untuk mulai dari awal.",
+
+  "help.lead":
+    "<b>Unstuck adalah timer untuk latihan soal.</b> Kamu mencoba setiap soal sendiri dulu, lalu mendapat bantuan selangkah demi selangkah, supaya tidak menyerah terlalu cepat dan tidak buntu berjam-jam.",
+  "help.problem":
+    "<b>Soal</b> adalah satu latihan apa pun yang kamu kerjakan untuk belajar: soal coding, soal matematika, soal fisika, latihan tata bahasa.",
+  "help.hintsTitle": "Petunjuk datang dari soalmu, bukan dari Unstuck",
+  "help.hintsIntro":
+    "Unstuck hanya memberi tahu <i>kapan</i> saatnya melihat. Petunjuknya kamu ambil dari sumber soalnya: buku, kursus, situs, atau teman.",
+  "help.colGeneral": "Secara umum",
+  "help.colCoding": "Di coding",
+  "help.smallHint": "Petunjuk kecil",
+  "help.smallHintWhat": "dorongan ke arah yang benar",
+  "help.smallHintGeneral": 'Petunjuk di bagian belakang buku, atau teman yang bilang "coba pikirkan luasnya dulu"',
+  "help.smallHintCoding": 'Petunjuk pertama dari soal, tag topiknya (misalnya "two pointers"), atau satu contoh yang dikerjakan manual',
+  "help.biggerHint": "Petunjuk besar",
+  "help.biggerHintWhat": "pendekatannya, bukan jawabannya",
+  "help.biggerHintGeneral": "Langkah awal dari contoh soal, atau bagian catatanmu yang sesuai",
+  "help.biggerHintCoding": "Ide atau pseudocode dari editorial, tanpa kodenya",
+  "help.solution": "Solusi",
+  "help.solutionWhat": "jawaban lengkapnya",
+  "help.solutionGeneral": "Kunci jawaban atau pembahasan lengkap",
+  "help.solutionCoding": "Kode dari editorial atau solusi yang accepted",
+  "help.stepsTitle": "Alur satu soal",
+  "help.step1": "<b>Mulai sesi</b> saat kamu siap berlatih. Waktu kerjamu mulai dihitung.",
+  "help.step2": "<b>Mulai soal.</b> Ronde 1, <i>sendiri</i>: {r1} menit, hanya kamu dan soalnya.",
+  "help.step3":
+    "Waktu habis dan masih buntu? Ambil <b>petunjuk kecil</b> untuk ronde 2 ({r2} menit). Masih buntu juga? <b>Petunjuk besar</b> untuk ronde 3 ({r3} menit).",
+  "help.step4":
+    "Hampir dapat? <b>Pikir {min} menit lagi</b>, sebanyak yang kamu perlu. Setiap tambahan {min} menit dihitung, jadi kamu bisa melihat kapan kamu benar-benar buntu.",
+  "help.step5":
+    "Tekan <b>Berhasil</b> begitu kamu memecahkannya. Kalau ronde 3 habis, pelajari <b>solusinya</b> sampai kamu bisa menjelaskannya, lalu tekan <b>Selesaikan soal</b>. Setiap soal selesai dengan jawaban, dan kamu lanjut.",
+  "help.step6": "<b>Istirahat</b> di antara soal. <b>Log</b> menunjukkan jalannya sesimu.",
+  "help.step7":
+    "<b>Akhiri sesi</b> setelah selesai. Kamu akan melihat ringkasan yang bisa kamu <b>bagikan</b> sebagai gambar atau teks, untuk menunjukkan apa saja yang sudah kamu kerjakan.",
+  "help.beforeTitle": "Sebelum mulai",
+  "help.sound":
+    "<b>Nyalakan suara.</b> Saat waktu habis, alarm berbunyi sekitar 30 detik dan halaman berkedip.",
+  "help.notifications":
+    'Saat kamu menekan Mulai sesi, browser akan meminta izin untuk <b>menampilkan notifikasi</b>. Izinkan, supaya "Waktu habis" tetap sampai saat kamu di tab atau aplikasi lain.',
+  "help.logTitle": "Membaca log",
+  "help.logProblems": "<b>Soal</b>: semua soal yang kamu selesaikan.",
+  "help.logSolved": "<b>Berhasil</b>: kamu memecahkannya sendiri. Memakai petunjuk tetap dihitung.",
+  "help.logWithSolution": "<b>Dengan solusi</b>: kamu perlu solusi lengkapnya. Layak dicoba lagi di hari lain.",
+  "help.knowTitle": "Perlu diketahui",
+  "help.knowMini":
+    "<b>Mini timer</b> (Chrome dan Edge): jendela kecil yang terbuka saat Mulai soal dan selalu tampil di atas aplikasi lain. Bisa digeser ke mana saja. Kalau kamu menutupnya, klik halaman untuk memunculkannya lagi, atau matikan dengan tombol Mini timer.",
+  "help.knowPhone":
+    "<b>Di HP</b>, alarm bisa tidak berbunyi saat layar terkunci atau kamu sedang di aplikasi lain. Paling enak dipakai di komputer.",
+  "help.knowSettings":
+    "<b>Pengaturan</b> mengubah durasi setiap ronde, tema, warna (violet, mawar, persik, teal, atau langit), dan bahasa. Kartu share memakai warna dan bahasa yang kamu pilih.",
+  "help.knowShare":
+    "<b>Bagikan</b> sesi dari ringkasannya, sebagai gambar atau teks. Gambarnya dibuat di browsermu; tidak ada yang diunggah.",
+  "help.knowTab": "Semuanya tersimpan di tab browser ini. Menutup atau me-refresh tab akan mengakhiri sesi.",
+};
+
+export const STRINGS = { en, id };
+export const LANGUAGES = ["en", "id"];
+
+// English unless "id" was chosen; index.html sets <html lang> from the same key before the page paints.
+const STORAGE_KEY = STORAGE_KEYS.lang;
+let lang = (() => {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "id" ? "id" : "en";
+  } catch (e) {
+    return "en";
+  }
+})();
 export const currentLanguage = () => lang;
+
+const listeners = [];
+/** Called after the language changes, so the page can re-render its dynamic text. */
+export const onLanguageChange = (fn) => listeners.push(fn);
+
+export function setLanguage(next) {
+  lang = LANGUAGES.includes(next) ? next : "en";
+  try {
+    if (lang === "en") localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, lang);
+  } catch (e) {}
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-lang-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langChoice === lang)));
+  applyStatic();
+  listeners.forEach((fn) => fn(lang));
+}
 
 /** The text for `key` in the current language, with {placeholders} filled from `vars`. */
 export function t(key, vars = {}) {

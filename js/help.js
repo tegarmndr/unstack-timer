@@ -8,8 +8,8 @@ import { roundMin } from "./rounds.js";
 import { S } from "./state.js";
 
 // Bump when the guide gains something returning visitors should notice; the link then shows "New".
-// 1: first guide. 2: sharing a session. 3: colour palettes.
-const HELP_VERSION = 3;
+// 1: first guide. 2: sharing a session. 3: colour palettes. 4: Bahasa Indonesia.
+const HELP_VERSION = 4;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {

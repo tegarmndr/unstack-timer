@@ -1,9 +1,9 @@
 import { $ } from "./format.js";
 import { isFirstVisit } from "./help.js";
-import { applyStatic } from "./i18n.js";
+import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
-import { onRoundCommit, onRoundInput } from "./rounds.js";
+import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { S, ui } from "./state.js";
 import { initShare, shareActions } from "./share.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
@@ -11,11 +11,16 @@ import { actions, onTimerChange } from "./timer.js";
 
 const allActions = { ...actions, ...shareActions };
 
-/** One click handler for the page and the mini timer: theme and colour buttons, then data-action buttons. */
+/** One click handler for the page and the mini timer: theme, colour and language buttons, then data-action buttons. */
 function onClick(e) {
   const themeButton = e.target.closest("[data-theme-choice]");
   if (themeButton) {
     setTheme(themeButton.dataset.themeChoice);
+    return;
+  }
+  const langButton = e.target.closest("[data-lang-choice]");
+  if (langButton) {
+    setLanguage(langButton.dataset.langChoice);
     return;
   }
   const paletteButton = e.target.closest("[data-palette-choice]");
@@ -47,7 +52,13 @@ onTimerChange(render);
 // First visit: open the guide once, so someone who only got the link knows what to do.
 ui.helpOpen = isFirstVisit();
 
-applyStatic();
+// Language changes re-draw everything that isn't static: buttons, labels, the guide, round fields.
+onLanguageChange(() => {
+  if (ui.settingsOpen) renderFields();
+  render();
+});
+
+setLanguage(currentLanguage());
 initShare();
 setTheme(theme);
 setPalette(palette);
