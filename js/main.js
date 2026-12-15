@@ -1,0 +1,39 @@
+import { $ } from "./format.js";
+import { configureMini } from "./mini.js";
+import { render, tick } from "./render.js";
+import { onRoundCommit, onRoundInput } from "./rounds.js";
+import { S } from "./state.js";
+import { setTheme, theme } from "./theme.js";
+import { actions, onTimerChange } from "./timer.js";
+
+/** One click handler for the page and the mini timer: theme buttons, then data-action buttons. */
+function onClick(e) {
+  const themeButton = e.target.closest("[data-theme-choice]");
+  if (themeButton) {
+    setTheme(themeButton.dataset.themeChoice);
+    return;
+  }
+  const button = e.target.closest("[data-action]");
+  const action = button && actions[button.dataset.action];
+  if (!action) return;
+  action();
+  render();
+}
+
+document.addEventListener("click", onClick);
+$("fields").addEventListener("input", (e) => onRoundInput(e) && render());
+$("fields").addEventListener("change", (e) => onRoundCommit(e) && render());
+
+// Leaving mid-session would lose it, so ask first.
+window.addEventListener("beforeunload", (e) => {
+  if (S.state === "idle") return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+
+configureMini({ onClick, onChange: render });
+onTimerChange(render);
+
+setTheme(theme);
+setInterval(tick, 250);
+render();
