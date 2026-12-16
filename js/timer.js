@@ -69,7 +69,7 @@ export const actions = {
     S.ext = 0;
     startRound(roundMin[0]);
   },
-  nextHint() {
+  nextRound() {
     silence();
     S.round++;
     S.ext = 0;
