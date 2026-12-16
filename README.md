@@ -49,7 +49,7 @@ The principles behind it:
 
 ## Features
 
-- **Guidance built in.** A line under the buttons always says what to do next, and **How it works** (next to the tagline) explains the whole flow. It opens by itself on the first visit.
+- **Guidance built in.** A line under the buttons always says what to do next, and **How it works** (next to the tagline) explains the whole flow in a dialog over the page. It opens by itself on the first visit, and closes by itself if a round ends while you are reading, so the buttons are in view.
 - **An alarm that still rings in another tab.** The alarm sound is scheduled when the round starts, so it fires on time even when the tab isn't in front. If you allow notifications, you also get a "Time's up" notification.
 - **A mini timer** that stays on top of other apps, with its own action buttons. It opens automatically on **Start problem**. If you close its window with the X, click anywhere on the Unstuck page to bring it back. To turn it off, use the **Mini timer** button on the page.
 - **Adjustable round durations** in **Settings** (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.

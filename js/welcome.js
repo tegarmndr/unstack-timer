@@ -10,8 +10,9 @@ function suggestedLanguage() {
   return preferred.some((l) => /^(id|in)\b/i.test(l)) ? "id" : "en";
 }
 
-export function askLanguageOnFirstVisit() {
-  if (hasChosenLanguage()) return;
+/** Calls `then` once a language is chosen: right away for returning visitors. */
+export function askLanguageOnFirstVisit(then) {
+  if (hasChosenLanguage()) return then();
   const dialog = $("langDialog");
   const suggested = dialog.querySelector(`[data-lang-pick="${suggestedLanguage()}"]`);
   suggested.classList.add("suggested");
@@ -26,6 +27,7 @@ export function askLanguageOnFirstVisit() {
   // ask again; Settings can still change it.
   dialog.addEventListener("close", () => {
     if (!hasChosenLanguage()) setLanguage(currentLanguage());
+    then();
   });
   dialog.showModal();
   suggested.focus();

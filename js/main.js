@@ -1,5 +1,5 @@
 import { $ } from "./format.js";
-import { isFirstVisit } from "./help.js";
+import { initHelp, isFirstVisit } from "./help.js";
 import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
@@ -50,8 +50,10 @@ window.addEventListener("beforeunload", (e) => {
 configureMini({ onClick, onChange: render });
 onTimerChange(render);
 
-// First visit: open the guide once, so someone who only got the link knows what to do.
-ui.helpOpen = isFirstVisit();
+initHelp(() => {
+  allActions.closeHelp();
+  render();
+});
 
 // Language changes re-draw everything that isn't static: buttons, labels, the guide, round fields.
 onLanguageChange(() => {
@@ -61,8 +63,14 @@ onLanguageChange(() => {
 
 setLanguage(currentLanguage(), { remember: false });
 initShare();
-askLanguageOnFirstVisit();
 setTheme(theme);
 setPalette(palette);
 setInterval(tick, 250);
 render();
+
+// First visit: once the language is known, open the guide, so someone who only got the link knows
+// what to do.
+askLanguageOnFirstVisit(() => {
+  ui.helpOpen = isFirstVisit();
+  render();
+});

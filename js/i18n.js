@@ -10,7 +10,7 @@ import { STORAGE_KEYS } from "./config.js";
 const en = {
   locale: "en-GB",
 
-  // Header and guide panel
+  // Header and guide
   tagline: "A practice timer, 3 rounds a problem.",
   "help.link": "How it works",
   "help.new": "New",
@@ -166,7 +166,7 @@ const en = {
   "guide.rest": "Take a break; your work time is paused. Press Back to work when you're ready.",
   "guide.done": "Nice work. Share it from the summary below if you like, then press Done to start fresh.",
 
-  // How it works panel (inline HTML allowed)
+  // How it works dialog (inline HTML allowed)
   "help.lead":
     "<b>Unstuck is a timer for practice problems. It only keeps time: it has no problems, hints or answers of its own.</b> Each problem gets 3 rounds. The first is just you; each one after lets you open a little more of your own materials, so you neither give up too early nor stay stuck for an hour.",
   "help.problem":

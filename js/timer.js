@@ -25,6 +25,7 @@ function startRound(minutes) {
 export function timesUp() {
   if (S.state !== "running") return;
   S.state = "timesup";
+  ui.helpOpen = false; // the guide would cover the buttons to choose from
   document.body.classList.add("alarm");
   unlockAudio();
   notify(S.round < 3 ? t("notify.roundOver", { round: S.round }) : t("notify.outOfRounds"));
@@ -122,11 +123,10 @@ export const actions = {
     ui.logOpen = !ui.logOpen;
   },
   toggleMini,
-  toggleHelp() {
-    ui.helpOpen = !ui.helpOpen;
+  openHelp() {
+    ui.helpOpen = true;
     markHelpSeen(); // opening it from the link also counts as seeing what's new
   },
-
   closeHelp() {
     ui.helpOpen = false;
     markHelpSeen();
