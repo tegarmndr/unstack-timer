@@ -28,14 +28,16 @@ export const ui = {
 export const workBlock = (start) => ({ type: "work", start, end: null, problems: [], extraMin: 0 });
 export const restBlock = (start) => ({ type: "rest", start, end: null });
 
-/** end is null while it's being worked on; round is the last one reached. */
-export const newProblem = (n, start) => ({ n, start, end: null, round: 1, solved: false });
+/** end is null while it's being worked on; round is the last one reached; name is "" until it's given one. */
+export const newProblem = (n, start) => ({ n, name: "", start, end: null, round: 1, solved: false });
 
 export const openBlock = () => S.blocks[S.blocks.length - 1];
 export const openProblem = () => openBlock().problems.at(-1);
 
 export const sumBlocks = (type, now) =>
   S.blocks.filter((b) => b.type === type).reduce((sum, b) => sum + ((b.end ?? now) - b.start), 0);
+
+export const findProblem = (n) => S.blocks.flatMap((b) => b.problems ?? []).find((p) => p.n === n);
 
 /** Problems finished in a block, solved or with the solution. Rest blocks have none. */
 export const doneIn = (block) => (block.problems ?? []).filter((p) => p.end !== null).length;

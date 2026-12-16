@@ -4,7 +4,7 @@ import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
-import { S, ui } from "./state.js";
+import { S, findProblem, ui } from "./state.js";
 import { initShare, shareActions } from "./share.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange } from "./timer.js";
@@ -38,6 +38,15 @@ function onClick(e) {
 document.addEventListener("click", onClick);
 $("fields").addEventListener("input", (e) => onRoundInput(e) && render());
 $("fields").addEventListener("change", (e) => onRoundCommit(e) && render());
+
+// Naming a problem in the history: saved as you type, and Enter finishes.
+$("rows").addEventListener("input", (e) => {
+  const problem = findProblem(Number(e.target.dataset.problem));
+  if (problem) problem.name = e.target.value.trim();
+});
+$("rows").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing && e.target.matches("[data-problem]")) e.target.blur();
+});
 
 // Leaving mid-session would lose it, so ask first.
 window.addEventListener("beforeunload", (e) => {
