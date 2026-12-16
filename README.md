@@ -1,10 +1,10 @@
 # Unstuck
 
-**A practice timer, 3 rounds a problem.**
+**A timer for your own practice problems.**
 
-Unstuck is a personal timer for practice problems: coding challenges, maths, physics, language drills, anything you learn by solving exercises. It makes sure you give each problem a real attempt first, then tells you when you may open a little more of your own materials, step by step, so every study session keeps moving.
+You bring the problem, Unstuck keeps the time. It works for coding challenges, maths, physics, language drills, anything you learn by solving exercises. You work on your problem alone first; when the time is up and you are still stuck, Unstuck tells you when you may open a little more of your own materials, step by step, so every study session keeps moving.
 
-**Unstuck only keeps time.** It isn't an AI helper and has no problems, hints or answers of its own. Everything comes from your own materials, a little more each round:
+**There are no problems, hints or answers inside Unstuck.** It isn't an AI helper; it only keeps time. Everything comes from your own materials, a little more each round:
 
 | | In general | In coding |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ The principles behind it:
 ## How to use it
 
 1. **Start session** to begin tracking your work time.
-2. **Start problem** each time you begin a problem. A problem has 3 rounds:
+2. Take one problem from your book, course or practice site and press **Start timer**. You work on it for up to 3 rounds:
 
    | Round | Default | What you may open |
    | --- | --- | --- |
@@ -51,7 +51,7 @@ The principles behind it:
 
 - **Guidance built in.** A line under the buttons always says what to do next, and **How it works** (next to the tagline) explains the whole flow in a dialog over the page. It opens by itself on the first visit, and closes by itself if a round ends while you are reading, so the buttons are in view.
 - **An alarm that still rings in another tab.** The alarm sound is scheduled when the round starts, so it fires on time even when the tab isn't in front. If you allow notifications, you also get a "Time's up" notification.
-- **A mini timer** that stays on top of other apps, with its own action buttons. It opens automatically on **Start problem**. If you close its window with the X, click anywhere on the Unstuck page to bring it back. To turn it off, use the **Mini timer** button on the page.
+- **A mini timer** that stays on top of other apps, with its own action buttons. It opens automatically on **Start timer**. If you close its window with the X, click anywhere on the Unstuck page to bring it back. To turn it off, use the **Mini timer** button on the page.
 - **Adjustable round durations** in **Settings** (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.
 - **Share your session** from the summary: an image card (1080 × 1350, in your theme) with a headline that fits the result, such as "Solved 4 of 5 problems on my own", plus the work time, the counts and an optional topic; or the same as text. Share uses your device's share sheet where available; Download image and Copy text work everywhere. The card is drawn in your browser and nothing is uploaded.
 - **A session history** through the **History** button (**Riwayat** in Indonesian): total work and rest time, problems solved, and a breakdown of every work and rest block.

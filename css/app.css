@@ -221,6 +221,13 @@ button.link:active {
 }
 
 .help-body .lead {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.help-body .note {
+  font-weight: 600;
   color: var(--text);
 }
 
