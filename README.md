@@ -55,7 +55,7 @@ The principles behind it:
 - **Adjustable round durations** in **Settings** (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.
 - **Share your session** from the summary: an image card (1080 × 1350, in your theme) with a headline that fits the result, such as "Solved 4 of 5 problems on my own", plus the work time, the counts and an optional topic; or the same as text. Share uses your device's share sheet where available; Download image and Copy text work everywhere. The card is drawn in your browser and nothing is uploaded.
 - **A session history** through the **History** button (**Riwayat** in Indonesian): total work and rest time, problems solved, and a breakdown of every work and rest block.
-- **English or Bahasa Indonesia.** The first visit asks which one (suggesting your browser's language), and you can switch any time in **Settings**. The whole app, the guide and the share card follow it.
+- **English or Bahasa Indonesia.** It follows your browser's language until you pick one, at the top of **How it works** or in **Settings**. The whole app, the guide and the share card follow it.
 - **Themes and colours** in **Settings**: System, Light or Dark, and five colour palettes (Violet, Rose, Peach, Teal, Sky). The mini timer and the share card follow your choice.
 
 ## Limitations
@@ -73,7 +73,7 @@ There's no account, server or database. Only these are stored, in your own brows
 | `unstuck-theme` | Theme choice | Only if you pick Light or Dark |
 | `unstuck-rounds` | Round 1–3 durations | Only if they differ from the defaults |
 | `unstuck-palette` | Colour palette | Only if you pick one other than Violet |
-| `unstuck-lang` | Language | Once you pick a language (the first visit asks) |
+| `unstuck-lang` | Language | Only if you pick one; until then it follows your browser |
 | `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
 
 The Inter and JetBrains Mono fonts are loaded from Google Fonts.

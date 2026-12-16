@@ -20,7 +20,6 @@
     if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
     const p = localStorage.getItem("unstuck-palette");
     if (["rose", "peach", "teal", "sky"].includes(p)) document.documentElement.dataset.palette = p;
-    if (localStorage.getItem("unstuck-lang") === "id") document.documentElement.lang = "id";
   } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,24 +177,19 @@
 
 <!-- The guide: opens over the page, so the timer and panels keep their place -->
 <dialog class="help" id="help" aria-labelledby="helpTitle">
-  <h2 id="helpTitle" data-i18n="help.title">How it works</h2>
+  <div class="help-head">
+    <h2 id="helpTitle" data-i18n="help.title">How it works</h2>
+    <!-- Each name is in its own language, so it can be found when the guessed language is wrong -->
+    <div class="theme" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang-choice="en" aria-pressed="true" lang="en">English</button>
+      <button type="button" data-lang-choice="id" aria-pressed="false" lang="id">Indonesia</button>
+    </div>
+    <p class="muted" data-i18n="help.langNote">You can change the language any time in Settings.</p>
+  </div>
   <div class="help-body" id="helpBody" tabindex="0" autofocus></div>
   <div class="help-foot">
     <button type="button" class="b-primary" data-action="closeHelp" data-i18n="help.gotIt">Got it</button>
   </div>
-</dialog>
-
-<dialog class="lang-dialog" id="langDialog" aria-labelledby="langDialogTitle">
-  <img class="dialog-logo" src="favicon.svg" alt="" width="44" height="44">
-  <h2 id="langDialogTitle"><span lang="en">Choose your language</span> <span lang="id">Pilih bahasamu</span></h2>
-  <div class="lang-options">
-    <button type="button" data-lang-pick="en" lang="en"><b>English</b><span class="tag">Suggested</span></button>
-    <button type="button" data-lang-pick="id" lang="id"><b>Bahasa Indonesia</b><span class="tag">Disarankan</span></button>
-  </div>
-  <p class="note">
-    <span lang="en">You can change this later in Settings.</span>
-    <span lang="id">Bisa diubah lagi kapan saja di Pengaturan.</span>
-  </p>
 </dialog>
 
 <script type="module" src="js/main.js"></script>

@@ -6,7 +6,6 @@ import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { S, ui } from "./state.js";
 import { initShare, shareActions } from "./share.js";
-import { askLanguageOnFirstVisit } from "./welcome.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange } from "./timer.js";
 
@@ -55,6 +54,9 @@ initHelp(() => {
   render();
 });
 
+// First visit: open the guide once, so someone who only got the link knows what to do.
+ui.helpOpen = isFirstVisit();
+
 // Language changes re-draw everything that isn't static: buttons, labels, the guide, round fields.
 onLanguageChange(() => {
   if (ui.settingsOpen) renderFields();
@@ -67,10 +69,3 @@ setTheme(theme);
 setPalette(palette);
 setInterval(tick, 250);
 render();
-
-// First visit: once the language is known, open the guide, so someone who only got the link knows
-// what to do.
-askLanguageOnFirstVisit(() => {
-  ui.helpOpen = isFirstVisit();
-  render();
-});
