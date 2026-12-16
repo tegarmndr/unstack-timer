@@ -4,7 +4,8 @@ import { t } from "./i18n.js";
 /**
  * The session. `state` is one of: idle | ready | running | timesup | rest | done.
  * done = the session has ended and its summary is showing, until the user presses Done.
- * A session is a list of work and rest blocks; work blocks count the problems done in them.
+ * A session is a list of work and rest blocks; work blocks list the problems worked on in them.
+ * You can only rest or end the session between problems, so a problem never spans two blocks.
  */
 export const S = {
   state: "idle",
@@ -24,17 +25,24 @@ export const ui = {
   helpOpen: false,
 };
 
-/** done = problems finished, solved or with the solution */
-export const workBlock = (start) => ({ type: "work", start, end: null, done: 0, solved: 0, extraMin: 0 });
+export const workBlock = (start) => ({ type: "work", start, end: null, problems: [], extraMin: 0 });
 export const restBlock = (start) => ({ type: "rest", start, end: null });
 
+/** end is null while it's being worked on; round is the last one reached. */
+export const newProblem = (n, start) => ({ n, start, end: null, round: 1, solved: false });
+
 export const openBlock = () => S.blocks[S.blocks.length - 1];
+export const openProblem = () => openBlock().problems.at(-1);
 
 export const sumBlocks = (type, now) =>
   S.blocks.filter((b) => b.type === type).reduce((sum, b) => sum + ((b.end ?? now) - b.start), 0);
 
-export const solvedTotal = () => S.blocks.reduce((sum, b) => sum + (b.solved || 0), 0);
-export const doneTotal = () => S.blocks.reduce((sum, b) => sum + (b.done || 0), 0);
+/** Problems finished in a block, solved or with the solution. Rest blocks have none. */
+export const doneIn = (block) => (block.problems ?? []).filter((p) => p.end !== null).length;
+export const solvedIn = (block) => (block.problems ?? []).filter((p) => p.solved).length;
+
+export const solvedTotal = () => S.blocks.reduce((sum, b) => sum + solvedIn(b), 0);
+export const doneTotal = () => S.blocks.reduce((sum, b) => sum + doneIn(b), 0);
 
 /** " · +5 min" / " · +5 ×3" for the current round, or "" */
 export const extLabel = () => t("ext", { count: S.ext, min: EXTRA_MIN });

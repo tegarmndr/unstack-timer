@@ -9,7 +9,7 @@ import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
-import { S, doneTotal, extLabel, openBlock, solvedTotal, sumBlocks, tally, ui } from "./state.js";
+import { S, doneIn, doneTotal, extLabel, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
 import { timesUp } from "./timer.js";
 
 /** 24-hour "16:54:47" in every language (some locales would use dots). */
@@ -180,6 +180,16 @@ function tickMini(v, work) {
   d.body.classList.toggle("lastmin", document.body.classList.contains("lastmin"));
 }
 
+/** The problems of a work block, each with how it ended and how long it took. */
+function problemRows(block, now) {
+  if (!block.problems?.length) return "";
+  const rows = block.problems.map((p) => {
+    const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round });
+    return `<li><span>${t("log.problem", { n: p.n })}</span><span class="muted">${result}</span><span class="mono">${hms((p.end ?? now) - p.start)}</span></li>`;
+  });
+  return `<ul class="problems">${rows.join("")}</ul>`;
+}
+
 function renderSummary(now) {
   $("startedAt").textContent = S.blocks.length ? t("log.started", { time: hm(S.blocks[0].start) }) : "";
   $("workTime").textContent = hms(sumBlocks("work", now));
@@ -195,12 +205,12 @@ function renderSummary(now) {
       const isRest = b.type === "rest";
       const label = isRest ? t("log.rest", { n: ++r }) : t("log.work", { n: ++w });
       const range = `${hm(b.start)} – ${b.end ? hm(b.end) : t("log.now")}`;
-      const note = isRest ? (b.end === null ? t("log.now") : "") : tally(b.done, b.solved, true);
+      const note = isRest ? (b.end === null ? t("log.now") : "") : tally(doneIn(b), solvedIn(b), true);
       const extra = b.extraMin ? `<span class="muted">${t("log.extra", { min: b.extraMin })}</span>` : "";
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
         <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span>${extra}</div>
-      </div>`;
+      </div>${problemRows(b, now)}`;
     })
     .join("");
 }
