@@ -57,7 +57,7 @@ const en = {
   "btn.done": "Done",
   "confirm.endSession": "End this session? You'll see a summary of it next.",
   "confirm.finishSession":
-    "Clear this session? Its summary, problem names and times will be gone and can't be brought back. To keep them, cancel, then download the image or copy the text first.",
+    "Clear this session? The summary, problem names and times will be deleted. To keep them, cancel and download the image or copy the text first.",
 
   // Browser tab title
   "title.idle": "Unstuck",
@@ -76,7 +76,7 @@ const en = {
   // Notifications
   "notify.title": "Time's up",
   "notify.roundOver": "Round {round} is over.",
-  "notify.outOfRounds": "Out of rounds. Time to read the solution.",
+  "notify.outOfRounds": "That was the last round. Time to read the solution.",
 
   // Bottom bar
   "bar.settings": "Settings",
@@ -131,7 +131,7 @@ const en = {
   // Share
   "share.topic": "What did you practise?",
   "share.topicHint": "Optional, shown on the image",
-  "share.topicPlaceholder": "e.g. Dynamic programming",
+  "share.topicPlaceholder": "e.g. Trigonometry",
   "share.format": "Image",
   "share.summary": "Summary",
   "share.summaryNote": "Total time, problem counts and topic. Portrait, 4:5.",
@@ -168,94 +168,70 @@ const en = {
   },
 
   // The line under the buttons, per state
-  "guide.idle":
-    "Have your own problem ready, from any book or site. Unstuck keeps the time. Press Start session when you're ready.",
-  "guide.ready":
-    "Take one problem from your book, course or practice site, then press Start timer. Work on it alone for {r1} min first. Need a break? Rest pauses your work time.",
-  "guide.extra": "{min} more minutes to finish your idea. Press Solved as soon as you crack it.",
-  "guide.round1":
-    "The timer is running, so leave it. Work on your problem alone, with nothing else open. Press Solved as soon as you crack it.",
+  "guide.idle": "Get your first problem ready, then press Start session.",
+  "guide.ready": "Pick a problem, then press Start timer. You have {r1} minutes to try it on your own.",
+  "guide.extra": "{min} more minutes. Press Solved when you have the answer.",
+  "guide.round1": "Try it without opening your book or notes. Press Solved when you have the answer.",
   "guide.round2":
-    "Round 2: you may now open your materials (book, notes, the problem's page) for a small nudge, like the topic or a first step. Then keep going on your own.",
-  "guide.round3":
-    "Round 3: you may look up how it's solved, but not the final answer. Then keep going. Press Solved when you crack it.",
+    "You can look for a hint now, like the topic or the first step. Then try again on your own.",
+  "guide.round3": "You can look up the method now, but not the answer. Then try again on your own.",
   "guide.timesUp1":
-    "Still stuck? Go to round 2 ({mins} min): you may open your materials for a small nudge. Close to the answer? Think {min} more min. Cracked it? Solved.",
+    "Still stuck? In round 2 ({mins} min) you can look for a hint in your book or notes. If you're close, take {min} more minutes.",
   "guide.timesUp2":
-    "Still stuck? Go to round 3 ({mins} min): you may look up how it's solved, not the final answer. Close to the answer? Think {min} more min. Cracked it? Solved.",
+    "Still stuck? In round 3 ({mins} min) you can look up the method, but not the answer. If you're close, take {min} more minutes.",
   "guide.outOfRounds":
-    "Out of rounds. Read the solution in your materials and study it until you could explain it, then press Finish problem. Close to the answer? Think {min} more min.",
-  "guide.rest": "Take a break; your work time is paused. Press Back to work when you're ready.",
-  "guide.done": "Nice work. Want to keep this summary? Download the image or copy the text first. Done clears it.",
+    "Read the full solution until you could explain it yourself, then press Finish problem. If you're close, take {min} more minutes.",
+  "guide.rest": "Your work time is paused. Press Back to work when you're ready.",
+  "guide.done": "Done clears this summary. To keep it, download the image or copy the text first.",
   // Instead of the line above, right after a session was put back
-  "restored.running": "Welcome back, your round is still running. Click or tap this page so its alarm can ring.",
+  "restored.running": "Your round is still running. Click or tap the page so the alarm can ring.",
   "restored.runningAway":
-    "Welcome back. Your time away isn't counted, and the round goes on from where you left it. Click or tap this page so its alarm can ring.",
-  "restored.away": "Welcome back. Your time away isn't counted.",
+    "You were away for a while, so that time isn't counted. Click or tap the page so the alarm can ring.",
+  "restored.away": "You were away for a while, so that time isn't counted.",
 
   // How it works dialog (inline HTML allowed)
-  "help.lead": "You bring the problem. Unstuck keeps the time.",
-  "help.leadDrill":
-    "A timer for drilling problems. Work through them one after another, with discipline, so one problem doesn't eat your whole study time.",
-  "help.lead1": "<b>Get your problem ready</b> from a book, course or practice site.",
-  "help.lead2": "<b>Start the timer and leave it.</b> Focus on your problem; no need to watch the clock.",
-  "help.lead3": "<b>Alarm ringing? Come back here.</b> Solved it, or still stuck? Press one button and carry on.",
-  "help.lead4":
-    "<b>Still stuck after 3 rounds? Look at the answer</b> in the book or site your problem came from. Study it, then take the next problem.",
-  "help.leadKeep": "Keep this tab open and your sound on. On a phone, don't lock the screen.",
-  "help.leadNote": "There are no problems, hints or answers inside Unstuck.",
-  "help.problem":
-    "A <b>problem</b> is any one exercise you want to do: a coding challenge, a maths question, a physics exercise, a grammar drill.",
-  "help.openTitle": "What you may open in each round",
-  "help.openIntro":
-    "You work on one problem for up to 3 rounds. In round 1, open nothing. After that, you may open a little more of your own materials each round: your book, your course, your notes, or a friend. Unstuck only tells you <i>when</i>.",
-  "help.colGeneral": "In general",
-  "help.colCoding": "In coding",
-  "help.round2": "Round 2",
-  "help.round2What": "a small nudge",
-  "help.round2General": "A note at the back of the book, or a friend saying \"think about the area first\"",
-  "help.round2Coding": 'The topic tag on the problem\'s page (say, "two pointers"), or one example worked by hand',
-  "help.round3": "Round 3",
-  "help.round3What": "how it's solved, not the answer",
-  "help.round3General": "The first steps of a worked example, or the matching section of your notes",
-  "help.round3Coding": "The idea or pseudocode from the editorial, without the code",
-  "help.afterRounds": "After round 3",
-  "help.afterRoundsWhat": "the full solution",
-  "help.afterRoundsGeneral": "The answer key or the full worked solution",
-  "help.afterRoundsCoding": "The editorial's code or an accepted solution",
-  "help.stepsTitle": "Which button to press, and when",
-  "help.step1": "<b>Start session</b> when you sit down to practise. Your work time starts counting.",
+  "help.lead":
+    "Each problem gets up to three rounds. When a round ends and you're still stuck, you can look up a little more. After the last one, you read the solution and move on to the next problem.",
+  "help.colRound": "Round",
+  "help.colUse": "What you can look at",
+  "help.minutes": "{min} min",
+  "help.use1": "Nothing. Try it on your own.",
+  "help.use2": "A hint, like a note in the book or the first step.",
+  "help.use3": "The method, like a similar worked example, but not the answer.",
+  "help.after": "After that",
+  "help.useAfter": "The full solution.",
+  "help.own": "You bring the problems and the materials. Unstuck only keeps the time.",
+  "help.stepsTitle": "Using the timer",
+  "help.step1":
+    "Press <b>Start session</b> when you sit down to practise, then <b>Start timer</b> for each problem.",
   "help.step2":
-    "Have your problem in front of you, then <b>Start timer</b>. Round 1: {r1} min, just you and the problem, nothing else open.",
+    "When the alarm rings, go to the next round. If you're close, press <b>Think {min} more min</b> instead.",
   "help.step3":
-    "Time's up and still stuck? <b>Go to round 2</b> ({r2} min): open your materials for a small nudge. Still stuck? <b>Round 3</b> ({r3} min): look up how it's solved, not the answer.",
+    "Press <b>Solved</b> as soon as you have the answer. If you had to read the solution, press <b>Finish problem</b>.",
   "help.step4":
-    "Close to the answer? <b>Think {min} more min</b>, as often as you need. Each extra {min} minutes is counted, so you can see when you're really stuck.",
-  "help.step5":
-    "Press <b>Solved</b> as soon as you crack it. If round 3 runs out, read the <b>solution</b> in your materials and study it until you could explain it, then press <b>Finish problem</b>. Every problem ends with an answer, and you move on.",
-  "help.step6": "<b>Rest</b> between problems. <b>History</b> shows how your session went.",
-  "help.step7":
-    "<b>End session</b> when you're done. You'll see a summary you can <b>share</b> as an image or as text, to show what you got through.",
+    "<b>Rest</b> between problems when you need to. <b>End session</b> shows a summary you can share.",
   "help.beforeTitle": "Before you start",
-  "help.sound":
-    "<b>Turn your sound on.</b> When time is up, an alarm beeps for about 30 seconds and the page flashes.",
+  "help.sound": "Turn your <b>sound</b> on. The alarm beeps for about 30 seconds.",
   "help.notifications":
-    'When you press Start session, your browser asks to <b>show notifications</b>. Allow it, so "Time\'s up" reaches you while you\'re in another tab or app.',
+    "Allow <b>notifications</b> when your browser asks, so you know time is up while you're in another tab.",
+  "help.phone":
+    "<b>On a phone</b>, keep the screen on and stay on this page, or the alarm may not ring. A computer works best.",
   "help.logTitle": "Reading your history",
-  "help.logProblems": "<b>Problems</b>: every problem you finished. Each one's time runs from Start timer until you finish it; the gaps between problems aren't included. Click a problem's name to change it.",
-  "help.logSolved": "<b>Solved</b>: you cracked it yourself. Opening your materials still counts.",
-  "help.logWithSolution": "<b>With solution</b>: you needed the full solution. Worth trying again another day.",
+  "help.logProblems":
+    "A problem's time runs from Start timer until you finish it. Click its name to change it.",
+  "help.logSolved": "<b>Solved</b> means you found the answer yourself, with or without a hint.",
+  "help.logWithSolution":
+    "<b>With solution</b> means you read the full solution. Try those again another day.",
   "help.knowTitle": "Good to know",
   "help.knowMini":
-    "<b>Mini timer</b> (Chrome and Edge): a small window that opens on Start timer and stays on top of other apps. Drag it anywhere. If you close it, click the page to bring it back, or turn it off with the Mini timer button.",
-  "help.knowPhone":
-    "<b>On a phone</b>, the alarm may not sound while the screen is locked or you're in another app. A computer works best.",
-  "help.knowSettings":
-    "<b>Settings</b> changes the length of each round, the theme, the colour (violet, rose, peach, teal or sky) and the language. Your share card uses the colour and language you pick.",
-  "help.knowShare":
-    "<b>Share</b> a session from its summary, as an image or as text. Pick what the image shows: a summary, every problem, or a timeline. It's made in your browser; nothing is uploaded.",
+    "The <b>mini timer</b> (Chrome and Edge) stays on top of other apps. If you close it, click the page to bring it back. Its button turns it off.",
+  "help.knowSettings": "You can change the round lengths, theme, colour and language in <b>Settings</b>.",
   "help.knowTab":
-    "Your session is <b>kept in this browser</b> until you press Done. Refresh or close the tab, and it's there when you come back. The alarm can't ring while the tab is closed. If you're away for long, that isn't counted as work.",
+    "Your session stays in <b>this browser</b> until you press Done, even if you close the tab. The alarm can't ring while the tab is closed.",
+  "help.knowShare": "<b>Share images</b> are made in your browser. Nothing is uploaded.",
+  "help.whyTitle": "Why Unstuck exists",
+  "help.why":
+    "Unstuck started as a timer for coding practice. I used to force myself to understand every problem on my own. In time I learned to accept that I sometimes couldn't yet, and that understanding can come after seeing the answer. So Unstuck gives you time to try, then tells you when to look. It works the same way for any subject.",
 };
 
 const id = {
@@ -300,7 +276,7 @@ const id = {
   "btn.done": "Selesai",
   "confirm.endSession": "Akhiri sesi ini? Setelah ini kamu akan melihat ringkasannya.",
   "confirm.finishSession":
-    "Hapus sesi ini? Ringkasan, judul soal, dan durasinya akan hilang dan tidak bisa dikembalikan. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
+    "Hapus sesi ini? Ringkasan, judul soal, dan durasinya akan terhapus. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
 
   "title.idle": "Unstuck",
   "title.running": "{cd} · Ronde {round} · Unstuck",
@@ -316,7 +292,7 @@ const id = {
 
   "notify.title": "Waktu habis",
   "notify.roundOver": "Ronde {round} selesai.",
-  "notify.outOfRounds": "Ronde habis. Saatnya baca solusinya.",
+  "notify.outOfRounds": "Itu ronde terakhir. Saatnya baca pembahasannya.",
 
   "bar.settings": "Pengaturan",
   "bar.log": "Riwayat",
@@ -366,7 +342,7 @@ const id = {
 
   "share.topic": "Apa yang kamu latih?",
   "share.topicHint": "Opsional, tampil di gambar",
-  "share.topicPlaceholder": "mis. Pemrograman dinamis",
+  "share.topicPlaceholder": "mis. Trigonometri",
   "share.format": "Gambar",
   "share.summary": "Ringkas",
   "share.summaryNote": "Total waktu, jumlah soal, dan topik. Potret, 4:5.",
@@ -400,93 +376,69 @@ const id = {
     return `Hari ini di Unstuck${topic ? ` (${topic})` : ""}: ${parts.join(" · ")} 💪`;
   },
 
-  "guide.idle":
-    "Siapkan soalmu sendiri, dari buku atau situs mana pun. Unstuck yang menghitung waktunya. Tekan Mulai sesi kalau sudah siap.",
-  "guide.ready":
-    "Ambil satu soal dari buku, kursus, atau situs latihanmu, lalu tekan Mulai timer. Kerjakan sendiri dulu selama {r1} menit. Butuh jeda? Istirahat menghentikan waktu kerjamu.",
-  "guide.extra": "{min} menit lagi untuk menuntaskan idemu. Tekan Berhasil begitu kamu memecahkannya.",
-  "guide.round1":
-    "Timer sudah jalan, tinggalkan saja. Kerjakan soalmu sendiri, tanpa membuka apa pun. Tekan Berhasil begitu kamu memecahkannya.",
+  "guide.idle": "Siapkan soal pertamamu, lalu tekan Mulai sesi.",
+  "guide.ready": "Pilih satu soal, lalu tekan Mulai timer. Kamu punya {r1} menit untuk mencobanya sendiri.",
+  "guide.extra": "Tambahan {min} menit. Tekan Berhasil kalau jawabannya sudah ketemu.",
+  "guide.round1": "Coba dulu tanpa membuka buku atau catatan. Tekan Berhasil kalau jawabannya sudah ketemu.",
   "guide.round2":
-    "Ronde 2: sekarang boleh buka materimu (buku, catatan, halaman soal) untuk dorongan kecil, misalnya topiknya atau langkah pertama. Lalu lanjutkan sendiri.",
+    "Sekarang kamu boleh cari petunjuk, misalnya topik atau langkah pertamanya. Setelah itu, coba lagi sendiri.",
   "guide.round3":
-    "Ronde 3: boleh lihat cara menyelesaikannya, tapi jangan jawaban akhirnya. Lalu lanjutkan. Tekan Berhasil saat kamu memecahkannya.",
+    "Sekarang kamu boleh lihat caranya, tapi jangan jawabannya. Setelah itu, coba lagi sendiri.",
   "guide.timesUp1":
-    "Masih buntu? Lanjut ronde 2 ({mins} menit): boleh buka materimu untuk dorongan kecil. Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
+    "Masih buntu? Di ronde 2 ({mins} menit) kamu boleh cari petunjuk di buku atau catatan. Kalau sudah hampir ketemu, tambah {min} menit.",
   "guide.timesUp2":
-    "Masih buntu? Lanjut ronde 3 ({mins} menit): boleh lihat cara menyelesaikannya, bukan jawaban akhirnya. Hampir dapat? Pikir {min} menit lagi. Sudah terpecahkan? Berhasil.",
+    "Masih buntu? Di ronde 3 ({mins} menit) kamu boleh lihat caranya, tapi jangan jawabannya. Kalau sudah hampir ketemu, tambah {min} menit.",
   "guide.outOfRounds":
-    "Ronde habis. Baca solusi di materimu dan pelajari sampai kamu bisa menjelaskannya, lalu tekan Selesaikan soal. Hampir dapat? Pikir {min} menit lagi.",
-  "guide.rest": "Istirahat dulu; waktu kerjamu dijeda. Tekan Kembali kerja saat kamu siap.",
-  "guide.done": "Kerja bagus. Ingin menyimpan ringkasan ini? Unduh gambar atau salin teksnya dulu. Tombol Selesai akan menghapusnya.",
-  "restored.running": "Selamat datang lagi, rondemu masih berjalan. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
+    "Baca pembahasannya sampai kamu bisa menjelaskannya sendiri, lalu tekan Selesaikan soal. Kalau sudah hampir ketemu, tambah {min} menit.",
+  "guide.rest": "Waktu kerjamu dijeda. Tekan Kembali kerja kalau sudah siap.",
+  "guide.done":
+    "Tombol Selesai menghapus ringkasan ini. Kalau ingin menyimpannya, unduh gambar atau salin teksnya dulu.",
+  "restored.running": "Rondemu masih berjalan. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
   "restored.runningAway":
-    "Selamat datang lagi. Waktu saat kamu pergi tidak dihitung, rondenya lanjut dari posisi terakhir. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
-  "restored.away": "Selamat datang lagi. Waktu saat kamu pergi tidak dihitung.",
+    "Kamu pergi cukup lama, jadi waktu itu tidak dihitung. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
+  "restored.away": "Kamu pergi cukup lama, jadi waktu itu tidak dihitung.",
 
-  "help.lead": "Kamu yang bawa soalnya. Unstuck yang menghitung waktunya.",
-  "help.leadDrill":
-    "Timer untuk latihan banyak soal (drilling). Kerjakan satu demi satu dengan waktu yang disiplin, supaya satu soal tidak menghabiskan seluruh waktu belajarmu.",
-  "help.lead1": "<b>Siapkan soalmu</b> dari buku, kursus, atau situs latihan.",
-  "help.lead2": "<b>Nyalakan timer, lalu tinggalkan.</b> Fokus saja ke soalmu, tidak perlu melihat jam.",
-  "help.lead3":
-    "<b>Alarm berbunyi? Kembali ke sini.</b> Sudah berhasil, atau masih buntu? Pilih satu tombol, lalu lanjut.",
-  "help.lead4":
-    "<b>Masih buntu setelah 3 ronde? Lihat jawabannya</b> di buku atau situs asal soalmu. Pelajari, lalu lanjut ke soal berikutnya.",
-  "help.leadKeep": "Biarkan tab ini tetap terbuka dan suara menyala. Di HP, jangan kunci layarnya.",
-  "help.leadNote": "Di dalam Unstuck tidak ada soal, petunjuk, atau jawaban.",
-  "help.problem":
-    "<b>Soal</b> adalah satu latihan apa pun yang ingin kamu kerjakan: soal pemrograman, soal matematika, soal fisika, latihan tata bahasa.",
-  "help.openTitle": "Yang boleh dibuka di tiap ronde",
-  "help.openIntro":
-    "Kamu mengerjakan satu soal paling banyak 3 ronde. Di ronde 1, jangan buka apa pun dulu. Setelah itu, tiap ronde kamu boleh membuka sedikit lebih banyak dari materimu sendiri: buku, kursus, catatan, atau teman. Unstuck hanya memberi tahu <i>kapan</i>.",
-  "help.colGeneral": "Secara umum",
-  "help.colCoding": "Dalam pemrograman",
-  "help.round2": "Ronde 2",
-  "help.round2What": "dorongan kecil",
-  "help.round2General": "Catatan di bagian belakang buku, atau teman yang bilang \"coba pikirkan luasnya dulu\"",
-  "help.round2Coding": 'Label topik di halaman soal (misalnya "two pointers"), atau satu contoh yang dikerjakan manual',
-  "help.round3": "Ronde 3",
-  "help.round3What": "cara menyelesaikannya, bukan jawabannya",
-  "help.round3General": "Langkah awal dari contoh soal, atau bagian catatanmu yang sesuai",
-  "help.round3Coding": "Ide atau pseudokode dari pembahasan resminya, tanpa kodenya",
-  "help.afterRounds": "Setelah ronde 3",
-  "help.afterRoundsWhat": "solusi lengkapnya",
-  "help.afterRoundsGeneral": "Kunci jawaban atau pembahasan lengkap",
-  "help.afterRoundsCoding": "Kode dari pembahasan resminya atau solusi yang lolos uji",
-  "help.stepsTitle": "Tombol mana yang ditekan, dan kapan",
-  "help.step1": "<b>Mulai sesi</b> saat kamu siap berlatih. Waktu kerjamu mulai dihitung.",
+  "help.lead":
+    "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, kamu boleh melihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya.",
+  "help.colRound": "Ronde",
+  "help.colUse": "Yang boleh dilihat",
+  "help.minutes": "{min} menit",
+  "help.use1": "Belum ada. Coba sendiri dulu.",
+  "help.use2": "Petunjuk, misalnya catatan di buku atau langkah pertamanya.",
+  "help.use3": "Caranya, misalnya dari contoh soal yang mirip, tapi jangan jawabannya.",
+  "help.after": "Setelah itu",
+  "help.useAfter": "Pembahasan lengkapnya.",
+  "help.own": "Soal dan materinya dari kamu. Unstuck hanya menghitung waktunya.",
+  "help.stepsTitle": "Memakai timernya",
+  "help.step1": "Tekan <b>Mulai sesi</b> saat mulai berlatih, lalu <b>Mulai timer</b> untuk setiap soal.",
   "help.step2":
-    "Siapkan soalmu, lalu <b>Mulai timer</b>. Ronde 1: {r1} menit, hanya kamu dan soalnya, tanpa membuka apa pun.",
+    "Saat alarm berbunyi, lanjut ke ronde berikutnya. Kalau sudah hampir ketemu, tekan <b>Pikir {min} menit lagi</b>.",
   "help.step3":
-    "Waktu habis dan masih buntu? <b>Lanjut ronde 2</b> ({r2} menit): buka materimu untuk dorongan kecil. Masih buntu juga? <b>Ronde 3</b> ({r3} menit): lihat cara menyelesaikannya, bukan jawabannya.",
+    "Tekan <b>Berhasil</b> begitu jawabannya ketemu. Kalau harus membaca pembahasannya, tekan <b>Selesaikan soal</b>.",
   "help.step4":
-    "Hampir dapat? <b>Pikir {min} menit lagi</b>, sebanyak yang kamu perlu. Setiap tambahan {min} menit dihitung, jadi kamu bisa melihat kapan kamu benar-benar buntu.",
-  "help.step5":
-    "Tekan <b>Berhasil</b> begitu kamu memecahkannya. Kalau ronde 3 habis, baca <b>solusi</b> di materimu dan pelajari sampai kamu bisa menjelaskannya, lalu tekan <b>Selesaikan soal</b>. Setiap soal selesai dengan jawaban, dan kamu lanjut.",
-  "help.step6": "<b>Istirahat</b> di antara soal. <b>Riwayat</b> menunjukkan jalannya sesimu.",
-  "help.step7":
-    "<b>Akhiri sesi</b> setelah selesai. Kamu akan melihat ringkasan yang bisa kamu <b>bagikan</b> sebagai gambar atau teks, untuk menunjukkan apa saja yang sudah kamu kerjakan.",
+    "<b>Istirahat</b> di antara soal kalau perlu. <b>Akhiri sesi</b> menampilkan ringkasan yang bisa dibagikan.",
   "help.beforeTitle": "Sebelum mulai",
-  "help.sound":
-    "<b>Nyalakan suara.</b> Saat waktu habis, alarm berbunyi sekitar 30 detik dan halaman berkedip.",
+  "help.sound": "Nyalakan <b>suara</b>. Alarmnya berbunyi sekitar 30 detik.",
   "help.notifications":
-    'Saat kamu menekan Mulai sesi, browser akan meminta izin untuk <b>menampilkan notifikasi</b>. Izinkan, supaya "Waktu habis" tetap sampai saat kamu di tab atau aplikasi lain.',
+    "Izinkan <b>notifikasi</b> saat browser memintanya, supaya kamu tahu waktunya habis saat sedang di tab lain.",
+  "help.phone":
+    "<b>Di HP</b>, biarkan layar menyala dan tetap di halaman ini, karena alarmnya bisa tidak berbunyi. Paling enak dipakai di komputer.",
   "help.logTitle": "Membaca riwayat",
-  "help.logProblems": "<b>Soal</b>: semua soal yang kamu selesaikan. Durasi tiap soal dihitung dari Mulai timer sampai selesai; jeda antar soal tidak ikut. Klik judul soal untuk menggantinya.",
-  "help.logSolved": "<b>Berhasil</b>: kamu memecahkannya sendiri. Membuka materi tetap dihitung.",
-  "help.logWithSolution": "<b>Dengan solusi</b>: kamu perlu solusi lengkapnya. Layak dicoba lagi di hari lain.",
+  "help.logProblems":
+    "Durasi soal dihitung dari Mulai timer sampai soalnya selesai. Klik judulnya untuk menggantinya.",
+  "help.logSolved": "<b>Berhasil</b> berarti kamu menemukan jawabannya sendiri, dengan atau tanpa petunjuk.",
+  "help.logWithSolution":
+    "<b>Dengan solusi</b> berarti kamu membaca pembahasan lengkapnya. Coba lagi soal itu di hari lain.",
   "help.knowTitle": "Perlu diketahui",
   "help.knowMini":
-    "<b>Timer mini</b> (Chrome dan Edge): jendela kecil yang terbuka saat Mulai timer dan selalu tampil di atas aplikasi lain. Bisa digeser ke mana saja. Kalau kamu menutupnya, klik halaman untuk memunculkannya lagi, atau matikan dengan tombol Timer mini.",
-  "help.knowPhone":
-    "<b>Di HP</b>, alarm bisa tidak berbunyi saat layar terkunci atau kamu sedang di aplikasi lain. Paling enak dipakai di komputer.",
-  "help.knowSettings":
-    "<b>Pengaturan</b> mengubah durasi setiap ronde, tema, warna (ungu, mawar, persik, toska, atau langit), dan bahasa. Gambar yang kamu bagikan memakai warna dan bahasa yang kamu pilih.",
-  "help.knowShare":
-    "<b>Bagikan</b> sesi dari ringkasannya, sebagai gambar atau teks. Pilih isi gambarnya: ringkasan, setiap soal, atau linimasa. Gambarnya dibuat di browsermu; tidak ada yang diunggah.",
+    "<b>Timer mini</b> (Chrome dan Edge) selalu tampil di atas aplikasi lain. Kalau tertutup, klik halaman ini untuk memunculkannya lagi. Tombolnya bisa mematikannya.",
+  "help.knowSettings": "Durasi ronde, tema, warna, dan bahasa bisa diubah di <b>Pengaturan</b>.",
   "help.knowTab":
-    "Sesimu <b>tersimpan di browser ini</b> sampai kamu menekan Selesai. Refresh atau tutup tab-nya, dan sesimu masih ada saat kamu kembali. Alarm tidak bisa berbunyi selama tab tertutup. Kalau kamu pergi lama, waktunya tidak dihitung sebagai waktu kerja.",
+    "Sesimu tersimpan di <b>browser ini</b> sampai kamu menekan Selesai, walaupun tab-nya ditutup. Alarm tidak bisa berbunyi selama tab tertutup.",
+  "help.knowShare": "<b>Gambar untuk dibagikan</b> dibuat di browsermu. Tidak ada yang diunggah.",
+  "help.whyTitle": "Kenapa ada Unstuck",
+  "help.why":
+    "Unstuck awalnya timer untuk latihan coding. Dulu saya memaksakan diri harus paham setiap soal sendiri. Lama-lama saya belajar menerima kalau memang belum bisa, dan ternyata paham bisa datang setelah melihat jawabannya dulu. Jadi Unstuck memberi waktu untuk mencoba, lalu memberi tahu kapan boleh melihat. Cara ini berlaku untuk pelajaran apa saja.",
 };
 
 export const STRINGS = { en, id };

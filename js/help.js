@@ -68,51 +68,42 @@ function guideText() {
 }
 
 function helpHtml() {
-  const [r1, r2, r3] = roundMin;
   const min = EXTRA_MIN;
-  const levelRow = (name) => `
+  const item = (key) => `<li>${t(key, { min })}</li>`;
+  const row = (name, use, minutes) => `
         <tr>
-          <th><b>${t(`help.${name}`)}</b><span>${t(`help.${name}What`)}</span></th>
-          <td data-label="${t("help.colGeneral")}">${t(`help.${name}General`)}</td>
-          <td data-label="${t("help.colCoding")}">${t(`help.${name}Coding`)}</td>
+          <th scope="row"><b>${name}</b>${minutes ? `<span>${t("help.minutes", { min: minutes })}</span>` : ""}</th>
+          <td>${t(use)}</td>
         </tr>`;
-  const items = (...keys) => keys.map((k) => `<li>${t(k, { r1, r2, r3, min })}</li>`).join("\n");
   const fold = (title, ...keys) => `
-    <details>
-      <summary>${t(title)}</summary>
-      <ul class="tips">${items(...keys)}</ul>
-    </details>`;
+      <details>
+        <summary>${t(title)}</summary>
+        <ul class="tips">${keys.map(item).join("")}</ul>
+      </details>`;
   return `
     <section class="sec">
-      <p class="lead">${t("help.lead")}</p>
-      <p>${t("help.leadDrill")}</p>
-      <ol class="steps">${items("help.lead1", "help.lead2", "help.lead3", "help.lead4")}</ol>
-      <p>${t("help.leadKeep")}</p>
-      <p class="note">${t("help.leadNote")}</p>
-      <p>${t("help.problem")}</p>
-    </section>
-
-    <section class="sec">
-      <h3>${t("help.openTitle")}</h3>
-      <p>${t("help.openIntro")}</p>
+      <p>${t("help.lead")}</p>
       <table class="hints">
-        <thead><tr><th></th><th>${t("help.colGeneral")}</th><th>${t("help.colCoding")}</th></tr></thead>
-        <tbody>${levelRow("round2")}${levelRow("round3")}${levelRow("afterRounds")}
+        <thead><tr><th scope="col">${t("help.colRound")}</th><th scope="col">${t("help.colUse")}</th></tr></thead>
+        <tbody>${roundMin.map((m, i) => row(t("pip.round", { n: i + 1 }), `help.use${i + 1}`, m)).join("")}${row(t("help.after"), "help.useAfter")}
         </tbody>
       </table>
+      <p class="note">${t("help.own")}</p>
     </section>
 
     <section class="sec">
       <h3>${t("help.stepsTitle")}</h3>
-      <ol class="steps">
-        ${items("help.step1", "help.step2", "help.step3", "help.step4", "help.step5", "help.step6", "help.step7")}
-      </ol>
+      <ol class="steps">${["help.step1", "help.step2", "help.step3", "help.step4"].map(item).join("")}</ol>
     </section>
 
     <div class="folds">
-      ${fold("help.beforeTitle", "help.sound", "help.notifications")}
+      ${fold("help.beforeTitle", "help.sound", "help.notifications", "help.phone")}
       ${fold("help.logTitle", "help.logProblems", "help.logSolved", "help.logWithSolution")}
-      ${fold("help.knowTitle", "help.knowMini", "help.knowPhone", "help.knowSettings", "help.knowShare", "help.knowTab")}
+      ${fold("help.knowTitle", "help.knowMini", "help.knowSettings", "help.knowTab", "help.knowShare")}
+      <details>
+        <summary>${t("help.whyTitle")}</summary>
+        <p>${t("help.why")}</p>
+      </details>
     </div>`;
 }
 
