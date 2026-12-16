@@ -1,16 +1,16 @@
 # Unstuck
 
-**Try first. Then peek at your own hints.**
+**A practice timer, 3 rounds a problem.**
 
-Unstuck is a personal timer for practice problems: coding challenges, maths, physics, language drills, anything you learn by solving exercises. It makes sure you give each problem a real attempt first, then tells you when to look at the problem's own hints, step by step, so every study session keeps moving.
+Unstuck is a personal timer for practice problems: coding challenges, maths, physics, language drills, anything you learn by solving exercises. It makes sure you give each problem a real attempt first, then tells you when you may open a little more of your own materials, step by step, so every study session keeps moving.
 
-**Unstuck doesn't give hints or answers.** It isn't an AI helper; it only keeps time. You look at the hints wherever the problem comes from, a little more each round:
+**Unstuck only keeps time.** It isn't an AI helper and has no problems, hints or answers of its own. Everything comes from your own materials, a little more each round:
 
 | | In general | In coding |
 | --- | --- | --- |
-| **Hint** (round 2): a nudge | The hint at the back of the book, a friend's tip | The problem's first hint, its topic tag, one example worked by hand |
-| **Approach** (round 3): how to solve it, not the answer | The first steps of a worked example | The editorial's idea or pseudocode, without the code |
-| **Solution** (after round 3): the full answer | The answer key | The editorial's code or an accepted solution |
+| **Round 2**: a small nudge | A note at the back of the book, a friend's tip | The topic tag on the problem's page, one example worked by hand |
+| **Round 3**: how it's solved, not the answer | The first steps of a worked example | The editorial's idea or pseudocode, without the code |
+| **After round 3**: the full solution | The answer key | The editorial's code or an accepted solution |
 
 **Open it:** [tegarmndr.github.io/unstuck](https://tegarmndr.github.io/unstuck/)
 
@@ -33,17 +33,17 @@ The principles behind it:
 1. **Start session** to begin tracking your work time.
 2. **Start problem** each time you begin a problem. A problem has 3 rounds:
 
-   | Round | Name | Default | What you do |
-   | --- | --- | --- | --- |
-   | 1 | On your own | 10 min | Work on it without help |
-   | 2 | Peek at a hint | 5 min | Look at a hint from the problem's source, then keep going |
-   | 3 | Peek at the approach | 5 min | Look up the approach in the problem's source, not the full answer |
+   | Round | Default | What you may open |
+   | --- | --- | --- |
+   | 1 | 10 min | Nothing: just you and the problem |
+   | 2 | 5 min | Your materials, for a small nudge, then keep going |
+   | 3 | 5 min | How it's solved, not the final answer |
 
 3. When time is up, the alarm rings and you choose:
-   - **Peek at a hint / Peek at the approach** to move on to the next round.
+   - **Go to round 2 / Go to round 3** to move on to the next round.
    - **Think 5 more min** if you feel close to the answer, as often as you need. Each use is counted on the round label (`+5 ×3`) and in the log, so you can see when you're stuck.
    - **Solved** when you've cracked it. This button is also there while a round is running.
-4. After round 3 runs out, open the solution from the problem's source, study it, and press **Finish problem**.
+4. After round 3 runs out, read the solution in your materials, study it, and press **Finish problem**.
 5. **Rest** to take a break between problems. Work time pauses while you rest, and the session log opens by itself.
 6. **End session** when you're done for the day. You'll see a summary of the session; **Done** clears it.
 
@@ -98,7 +98,7 @@ js/alarm.js       alarm sound and notifications
 js/theme.js       System / Light / Dark
 js/config.js      defaults: round names and lengths, extra time, storage keys
 js/format.js      time formatting helpers
-js/help.js        the hint under the buttons and the How it works guide
+js/help.js        the line under the buttons and the How it works guide
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 scripts/          commit checks, and the build that versions asset URLs for GitHub Pages
