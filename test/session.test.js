@@ -1,0 +1,173 @@
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import { MIN, freshPage, isAlarmShowing, localStorage, locks, pass, prompts } from "./browser.js";
+
+const { STORAGE_KEYS } = await import("../js/config.js");
+const { S, findProblem, sumBlocks, ui } = await import("../js/state.js");
+const { actions } = await import("../js/timer.js");
+
+const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.session));
+const worked = () => sumBlocks("work", Date.now()) / MIN;
+const rested = () => sumBlocks("rest", Date.now()) / MIN;
+const left = () => (S.endAt - Date.now()) / MIN;
+
+let page; // session.js as loaded by the page that's open now
+let restored; // what it told the page about the restored session, or null
+let loads = 0;
+
+/** Opens the page. Each load gets its own copy of session.js, as in a browser. */
+async function open() {
+  page = await import(`../js/session.js?load=${++loads}`);
+  restored = null;
+  page.initSession((r) => (restored = r));
+}
+
+/** Closes the page and opens it again after this many minutes. */
+async function reopenAfter(minutes) {
+  page.saveSession();
+  freshPage(Date.now() + minutes * MIN);
+  await open();
+}
+
+beforeEach(async () => {
+  localStorage.clear();
+  freshPage();
+  await open();
+});
+
+test("nothing is stored or restored without a session", async () => {
+  assert.equal(stored(), null);
+  await reopenAfter(1);
+  assert.deepEqual([S.state, restored], ["idle", null]);
+});
+
+test("a running round goes on after a refresh, and still ends on time", async () => {
+  actions.startSession();
+  actions.startProblem();
+  findProblem(1).name = "Two Sum";
+  pass(4);
+  await reopenAfter(1);
+  assert.deepEqual(restored, { timeAway: false });
+  assert.deepEqual([S.state, left(), worked(), findProblem(1).name], ["running", 5, 5, "Two Sum"]);
+  pass(5);
+  assert.equal(S.state, "timesup");
+});
+
+test("a round that ended while away shows that time is up", async () => {
+  actions.startSession();
+  actions.startProblem();
+  await reopenAfter(25);
+  assert.deepEqual([S.state, worked(), restored.timeAway], ["timesup", 25, false]);
+  assert.ok(isAlarmShowing());
+});
+
+test("a long time away isn't counted, and the round goes on from where it was", async () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(4);
+  await reopenAfter(120);
+  assert.deepEqual([S.state, left(), worked(), restored.timeAway], ["running", 6, 4, true]);
+  pass(2);
+  actions.solved();
+  const p = findProblem(1);
+  assert.equal((p.end - p.start - p.away) / MIN, 6);
+});
+
+test("while a round runs, the 30 minutes start at its end", async () => {
+  actions.startSession();
+  actions.startProblem();
+  await reopenAfter(40);
+  assert.deepEqual([S.state, restored.timeAway], ["timesup", false]);
+
+  localStorage.clear();
+  freshPage();
+  await open();
+  actions.startSession();
+  actions.startProblem();
+  await reopenAfter(41);
+  assert.deepEqual([S.state, restored.timeAway], ["running", true]);
+});
+
+test("between problems, a long time away comes off the work time only", async () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(7);
+  actions.solved();
+  await reopenAfter(31);
+  assert.deepEqual([S.state, worked(), findProblem(1).away], ["ready", 7, 0]);
+});
+
+test("rest always counts", async () => {
+  actions.startSession();
+  pass(5);
+  actions.rest();
+  await reopenAfter(90);
+  assert.deepEqual([S.state, worked(), rested(), restored.timeAway, ui.logOpen], ["rest", 5, 90, false, true]);
+});
+
+test("the summary stays until Done, which removes the stored session", async () => {
+  actions.startSession();
+  pass(5);
+  actions.endSession();
+  await reopenAfter(1000);
+  assert.deepEqual([S.state, worked(), ui.logOpen], ["done", 5, true]);
+  prompts.answer = true;
+  actions.finishSession();
+  page.saveSession();
+  assert.equal(stored(), null);
+});
+
+test("after a crash, at most the last few seconds are unknown", () => {
+  actions.startSession();
+  pass(3);
+  assert.ok(Date.now() - stored().seenAt <= 5000);
+});
+
+test("stored data that doesn't fit is ignored", async () => {
+  actions.startSession();
+  actions.startProblem();
+  page.saveSession();
+  const good = stored();
+  const broken = {
+    "another version": (s) => (s.version = 0),
+    "no blocks": (s) => (s.blocks = []),
+    "unknown state": (s) => (s.state = "paused"),
+    "a round without an open problem": (s) => (s.blocks[0].problems = []),
+    "ready with an open problem": (s) => (s.state = "ready"),
+    "a problem number that's text": (s) => (s.blocks[0].problems[0].n = "<b>1</b>"),
+    "a time that's text": (s) => (s.blocks[0].start = "now"),
+    "no round": (s) => (s.round = 0),
+  };
+  const cases = Object.entries(broken).map(([name, change]) => {
+    const s = structuredClone(good);
+    change(s);
+    return [name, JSON.stringify(s)];
+  });
+  for (const [name, text] of [["not JSON", "{"], ["null", "null"], ...cases]) {
+    freshPage();
+    localStorage.setItem(STORAGE_KEYS.session, text);
+    await open();
+    assert.equal(S.state, "idle", name);
+  }
+  // and the untouched one does fit, so the cases above fail for the right reason
+  freshPage();
+  localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(good));
+  await open();
+  assert.equal(S.state, "running");
+});
+
+test("a second tab leaves the stored session alone until the first one closes", async () => {
+  actions.startSession();
+  actions.startProblem();
+  page.saveSession();
+  const first = structuredClone(stored());
+
+  // The second tab: its own state, but the first tab still holds the lock
+  Object.assign(S, { state: "idle", blocks: [] });
+  await open();
+  page.saveSession();
+  assert.deepEqual([S.state, page.isSaved(), stored()], ["idle", false, first]);
+
+  locks.release();
+  assert.deepEqual([S.state, page.isSaved()], ["running", true]);
+});

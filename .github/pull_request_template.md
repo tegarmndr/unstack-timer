@@ -44,6 +44,7 @@ BREAKING CHANGE:
 
 - [ ] PR title follows `<type>[optional scope][!]: <description>`
 - [ ] This PR covers one scope only; unrelated changes are in their own PR
+- [ ] `npm test` passes, with a test for new timer or session behaviour
 - [ ] Tested in Chrome or Edge (the mini timer needs Document Picture-in-Picture)
 - [ ] Checked light and dark theme
 - [ ] No errors in the browser console
