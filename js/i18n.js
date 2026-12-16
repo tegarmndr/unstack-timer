@@ -129,6 +129,15 @@ const en = {
   "share.topic": "What did you practise?",
   "share.topicHint": "Optional, shown on the image",
   "share.topicPlaceholder": "e.g. Dynamic programming",
+  "share.format": "Image",
+  "share.summary": "Summary",
+  "share.summaryNote": "Total time, problem counts and topic. Portrait, 4:5.",
+  "share.problems": "Problems",
+  "share.problemsNote": "Every problem's name, time and result. Story, 9:16.",
+  "share.timeline": "Timeline",
+  "share.timelineNote": "Your work and rest blocks in order. Square, 1:1.",
+  "share.problemCount": ({ done }) => `${done} ${done === 1 ? "problem" : "problems"}`,
+  "share.more": "+{count} more",
   "share.share": "Share",
   "share.download": "Download image",
   "share.copy": "Copy text",
@@ -236,7 +245,7 @@ const en = {
   "help.knowSettings":
     "<b>Settings</b> changes the length of each round, the theme, the colour (violet, rose, peach, teal or sky) and the language. Your share card uses the colour and language you pick.",
   "help.knowShare":
-    "<b>Share</b> a session from its summary, as an image or as text. The image is made in your browser; nothing is uploaded.",
+    "<b>Share</b> a session from its summary, as an image or as text. Pick what the image shows: a summary, every problem, or a timeline. It's made in your browser; nothing is uploaded.",
   "help.knowTab": "Everything stays in this browser tab. Closing or refreshing it ends the session.",
 };
 
@@ -346,6 +355,15 @@ const id = {
   "share.topic": "Apa yang kamu latih?",
   "share.topicHint": "Opsional, tampil di gambar",
   "share.topicPlaceholder": "mis. Pemrograman dinamis",
+  "share.format": "Gambar",
+  "share.summary": "Ringkas",
+  "share.summaryNote": "Total waktu, jumlah soal, dan topik. Potret, 4:5.",
+  "share.problems": "Per soal",
+  "share.problemsNote": "Judul, durasi, dan hasil setiap soal. Story, 9:16.",
+  "share.timeline": "Linimasa",
+  "share.timelineNote": "Urutan blok kerja dan istirahatmu. Persegi, 1:1.",
+  "share.problemCount": "{done} soal",
+  "share.more": "+{count} lagi",
   "share.share": "Bagikan",
   "share.download": "Unduh gambar",
   "share.copy": "Salin teks",
@@ -450,7 +468,7 @@ const id = {
   "help.knowSettings":
     "<b>Pengaturan</b> mengubah durasi setiap ronde, tema, warna (ungu, mawar, persik, toska, atau langit), dan bahasa. Gambar yang kamu bagikan memakai warna dan bahasa yang kamu pilih.",
   "help.knowShare":
-    "<b>Bagikan</b> sesi dari ringkasannya, sebagai gambar atau teks. Gambarnya dibuat di browsermu; tidak ada yang diunggah.",
+    "<b>Bagikan</b> sesi dari ringkasannya, sebagai gambar atau teks. Pilih isi gambarnya: ringkasan, setiap soal, atau linimasa. Gambarnya dibuat di browsermu; tidak ada yang diunggah.",
   "help.knowTab": "Semuanya tersimpan di tab browser ini. Menutup atau me-refresh tab akan mengakhiri sesi.",
 };
 

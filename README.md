@@ -58,7 +58,7 @@ The principles behind it:
 - **An alarm that still rings in another tab.** The alarm sound is scheduled when the round starts, so it fires on time even when the tab isn't in front. If you allow notifications, you also get a "Time's up" notification.
 - **A mini timer** that stays on top of other apps, with its own action buttons. It opens automatically on **Start timer**. If you close its window with the X, click anywhere on the Unstuck page to bring it back. To turn it off, use the **Mini timer** button on the page.
 - **Adjustable round durations** in **Settings** (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.
-- **Share your session** from the summary: an image card (1080 × 1350, in your theme) with a headline that fits the result, such as "Solved 4 of 5 problems on my own", plus the work time, the counts and an optional topic; or the same as text. Share uses your device's share sheet where available; Download image and Copy text work everywhere. The card is drawn in your browser and nothing is uploaded.
+- **Share your session** from the summary, as an image card in your theme or as text. Each card has a headline that fits the result, such as "Solved 4 of 5 problems on my own", the work time and an optional topic. Pick what else it shows: **Summary** (the counts, 1080 × 1350), **Problems** (every problem's name, time and result, 1080 × 1920 for stories) or **Timeline** (your work and rest blocks, 1080 × 1080). Share uses your device's share sheet where available; Download image and Copy text work everywhere. The card is drawn in your browser and nothing is uploaded.
 - **A session history** through the **History** button (**Riwayat** in Indonesian): total work and rest time, problems solved, and a breakdown of every work and rest block, with how long each problem took. Click a problem to give it a name.
 - **English or Bahasa Indonesia.** It follows your browser's language until you pick one, at the top of **How it works** or in **Settings**. The whole app, the guide and the share card follow it.
 - **Themes and colours** in **Settings**: System, Light or Dark (also at the bottom of **How it works**), and five colour palettes (Violet, Rose, Peach, Teal, Sky). The mini timer and the share card follow your choice.
@@ -104,6 +104,8 @@ js/theme.js       System / Light / Dark
 js/config.js      defaults: round names and lengths, extra time, storage keys
 js/format.js      time formatting helpers
 js/help.js        the line under the buttons and the How it works guide
+js/share.js       sharing a session: what to say, the share sheet, download and copy
+js/cards.js       draws the share images
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 scripts/          commit checks, and the build that versions asset URLs for GitHub Pages
