@@ -31,8 +31,8 @@ function buttonsFor(compact) {
       return b("startSession", t("btn.startSession"), "primary", compact ? "" : "play");
     case "ready":
       return compact
-        ? b("startProblem", t("btn.startProblem"), "primary")
-        : b("startProblem", t("btn.startProblem"), "primary", "play") +
+        ? b("startProblem", t("btn.startTimer"), "primary")
+        : b("startProblem", t("btn.startTimer"), "primary", "play") +
             b("rest", t("btn.rest"), "ghost", "coffee") +
             `<div class="sub">${b("endSession", t("btn.endSession"), "quiet", "stop")}</div>`;
     case "running":
