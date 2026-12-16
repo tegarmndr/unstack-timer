@@ -92,7 +92,6 @@ export const actions = {
   backToWork() {
     switchBlock(workBlock);
     S.state = "ready";
-    ui.logOpen = false;
   },
   /** Stops the clock and shows the summary; the session is only cleared by Done. */
   endSession() {
