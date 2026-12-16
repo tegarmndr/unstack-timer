@@ -59,8 +59,8 @@ function renderPips() {
     const n = i + 1;
     const done = S.round > n || (S.round === n && S.state === "timesup");
     const cur = S.round === n && S.state === "running";
-    const text = t("pip", { n, min: roundMin[i], ext: cur ? extLabel() : "" });
-    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${text}</span>`;
+    const time = t("pip.time", { min: roundMin[i], ext: cur ? extLabel() : "" });
+    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}"><small>${t("pip.round", { n })}</small>${time}</span>`;
   }).join("");
 }
 

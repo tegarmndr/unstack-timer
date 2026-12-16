@@ -388,12 +388,26 @@ button.link:active {
 }
 
 .pip {
-  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+  padding: 5px 12px 6px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--muted);
+}
+
+/* "Round 1" above the length, so the chip reads as a round and its minutes */
+.pip small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
 
 .pip.cur {

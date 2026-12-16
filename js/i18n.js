@@ -30,7 +30,9 @@ const en = {
   "phase.outOfRounds": "Out of rounds",
   "phase.resting": "Resting",
   "phase.complete": "Session complete",
-  pip: "{n} · {min} min{ext}",
+  // The three chips under the ring: "Round 1" over "10 min"
+  "pip.round": "Round {n}",
+  "pip.time": "{min} min{ext}",
   /** " · +5 min" after the first extra 5 minutes in a round, " · +5 ×3" after the third.
    *  Non-breaking spaces keep "+5 ×3" together if the label wraps. */
   ext: ({ count, min }) => (count ? ` · +${min}${count > 1 ? ` ×${count}` : " min"}` : ""),
@@ -240,7 +242,8 @@ const id = {
   "phase.outOfRounds": "Ronde habis",
   "phase.resting": "Istirahat",
   "phase.complete": "Sesi selesai",
-  pip: "{n} · {min} menit{ext}",
+  "pip.round": "Ronde {n}",
+  "pip.time": "{min} menit{ext}",
   ext: ({ count, min }) => (count ? ` · +${min}${count > 1 ? ` ×${count}` : " mnt"}` : ""),
   tally: ({ done, solved, withSolution }) =>
     `${done} soal · ${solved} berhasil` + (withSolution ? ` · ${done - solved} dengan solusi` : ""),
