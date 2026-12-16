@@ -84,7 +84,7 @@ There's no account, server or database. Only these are stored, in your own brows
 | `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
 | `unstuck-session` | The current session: its times, results and the names you gave to problems | From **Start session** until **Done** |
 
-The Inter and JetBrains Mono fonts are loaded from Google Fonts.
+Unstuck makes no requests to other sites. Its fonts, [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), are served along with it.
 
 ## Running locally
 
@@ -94,6 +94,7 @@ Plain HTML, CSS and JavaScript modules, with no build step and no dependencies:
 index.html        markup
 favicon.svg       the logo: tab icon, page header and mini timer
 link-preview.jpg  the image shown for a link to Unstuck, drawn by scripts/link-preview.html
+fonts/            Inter and JetBrains Mono, with their licences (SIL Open Font License)
 css/tokens.css    colours and fonts
 css/app.css       the main page
 css/mini.css      the mini timer window
@@ -142,6 +143,7 @@ Unstuck is source-available under the [PolyForm Noncommercial License 1.0.0](LIC
 - ✅ **Allowed:** using it, studying the code, and changing it for personal, educational or other non-commercial purposes.
 - ❌ **Not allowed:** selling it, or using it or a modified version of it for commercial purposes, without written permission.
 - If you share a copy, keep the license and the `Required Notice` line with it.
+- The fonts in `fonts/` have their own license, the SIL Open Font License, included next to them.
 
 For commercial use, contact [@tegarmndr](https://github.com/tegarmndr).
 

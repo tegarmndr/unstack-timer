@@ -186,7 +186,7 @@ Start from [`.github/release-notes-template.md`](.github/release-notes-template.
 ### Deployment
 
 Every push to `main` runs the **Deploy** workflow: `scripts/build-site.py` copies the app into
-`_site` and adds `?v=<hash of the file>` to every CSS, JS and SVG reference (JS modules through an
+`_site` and adds `?v=<hash of the file>` to every CSS, JS, font and image reference (JS modules through an
 import map), then the workflow publishes `_site` to GitHub Pages if the [tests](#tests) pass. GitHub Pages lets browsers cache
 files for 10 minutes; the hashes make sure a new `index.html` never loads an old stylesheet or script.
 Nothing in the repo needs a version number, and pull requests run the same build to catch mistakes.
