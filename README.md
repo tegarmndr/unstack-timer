@@ -61,7 +61,7 @@ The principles behind it:
 - **Share your session** from the summary: an image card (1080 × 1350, in your theme) with a headline that fits the result, such as "Solved 4 of 5 problems on my own", plus the work time, the counts and an optional topic; or the same as text. Share uses your device's share sheet where available; Download image and Copy text work everywhere. The card is drawn in your browser and nothing is uploaded.
 - **A session history** through the **History** button (**Riwayat** in Indonesian): total work and rest time, problems solved, and a breakdown of every work and rest block.
 - **English or Bahasa Indonesia.** It follows your browser's language until you pick one, at the top of **How it works** or in **Settings**. The whole app, the guide and the share card follow it.
-- **Themes and colours** in **Settings**: System, Light or Dark, and five colour palettes (Violet, Rose, Peach, Teal, Sky). The mini timer and the share card follow your choice.
+- **Themes and colours** in **Settings**: System, Light or Dark (also at the bottom of **How it works**), and five colour palettes (Violet, Rose, Peach, Teal, Sky). The mini timer and the share card follow your choice.
 
 ## Limitations
 
