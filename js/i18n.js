@@ -56,6 +56,8 @@ const en = {
   "btn.backToWork": "Back to work",
   "btn.done": "Done",
   "confirm.endSession": "End this session? You'll see a summary of it next.",
+  "confirm.finishSession":
+    "Clear this session? Its summary, problem names and times will be gone and can't be brought back. To keep them, cancel, then download the image or copy the text first.",
 
   // Browser tab title
   "title.idle": "Unstuck",
@@ -183,7 +185,7 @@ const en = {
   "guide.outOfRounds":
     "Out of rounds. Read the solution in your materials and study it until you could explain it, then press Finish problem. Close to the answer? Think {min} more min.",
   "guide.rest": "Take a break; your work time is paused. Press Back to work when you're ready.",
-  "guide.done": "Nice work. Share it from the summary below if you like, then press Done to start fresh.",
+  "guide.done": "Nice work. Want to keep this summary? Download the image or copy the text first. Done clears it.",
 
   // How it works dialog (inline HTML allowed)
   "help.lead": "You bring the problem. Unstuck keeps the time.",
@@ -290,6 +292,8 @@ const id = {
   "btn.backToWork": "Kembali kerja",
   "btn.done": "Selesai",
   "confirm.endSession": "Akhiri sesi ini? Setelah ini kamu akan melihat ringkasannya.",
+  "confirm.finishSession":
+    "Hapus sesi ini? Ringkasan, judul soal, dan durasinya akan hilang dan tidak bisa dikembalikan. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
 
   "title.idle": "Unstuck",
   "title.running": "{cd} · Ronde {round} · Unstuck",
@@ -406,7 +410,7 @@ const id = {
   "guide.outOfRounds":
     "Ronde habis. Baca solusi di materimu dan pelajari sampai kamu bisa menjelaskannya, lalu tekan Selesaikan soal. Hampir dapat? Pikir {min} menit lagi.",
   "guide.rest": "Istirahat dulu; waktu kerjamu dijeda. Tekan Kembali kerja saat kamu siap.",
-  "guide.done": "Kerja bagus. Bagikan dari ringkasan di bawah kalau mau, lalu tekan Selesai untuk mulai dari awal.",
+  "guide.done": "Kerja bagus. Ingin menyimpan ringkasan ini? Unduh gambar atau salin teksnya dulu. Tombol Selesai akan menghapusnya.",
 
   "help.lead": "Kamu yang bawa soalnya. Unstuck yang menghitung waktunya.",
   "help.leadDrill":

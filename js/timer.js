@@ -106,7 +106,9 @@ export const actions = {
     S.state = "done";
     ui.logOpen = true;
   },
+  /** Clears the session for good: nothing of it is stored. */
   finishSession() {
+    if (!confirm(t("confirm.finishSession"))) return;
     S.blocks = [];
     S.problemNo = 0;
     S.state = "idle";
