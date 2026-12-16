@@ -382,7 +382,7 @@ const id = {
 
   "help.lead": "Kamu yang bawa soalnya. Unstuck yang menghitung waktunya.",
   "help.leadDrill":
-    "Timer untuk drilling soal. Kerjakan soal demi soal dengan waktu yang disiplin, supaya satu soal tidak menghabiskan seluruh waktu belajarmu.",
+    "Timer untuk latihan banyak soal (drilling). Kerjakan satu demi satu dengan waktu yang disiplin, supaya satu soal tidak menghabiskan seluruh waktu belajarmu.",
   "help.lead1": "<b>Siapkan soalmu</b> dari buku, kursus, atau situs latihan.",
   "help.lead2": "<b>Nyalakan timer, lalu tinggalkan.</b> Fokus saja ke soalmu, tidak perlu melihat jam.",
   "help.lead3":
