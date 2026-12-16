@@ -1,5 +1,5 @@
 // Guidance for people who open the link with no other explanation: one line under the buttons
-// that says what to do in the current state, and a "How it works" panel for the whole flow.
+// that says what to do in the current state, and a "How it works" dialog for the whole flow.
 
 import { EXTRA_MIN, STORAGE_KEYS } from "./config.js";
 import { $ } from "./format.js";
@@ -62,8 +62,8 @@ function helpHtml() {
   const levelRow = (name) => `
         <tr>
           <th><b>${t(`help.${name}`)}</b><span>${t(`help.${name}What`)}</span></th>
-          <td>${t(`help.${name}General`)}</td>
-          <td>${t(`help.${name}Coding`)}</td>
+          <td data-label="${t("help.colGeneral")}">${t(`help.${name}General`)}</td>
+          <td data-label="${t("help.colCoding")}">${t(`help.${name}Coding`)}</td>
         </tr>`;
   const items = (...keys) => keys.map((k) => `<li>${t(k, { r1, r2, r3, min })}</li>`).join("\n");
   const fold = (title, ...keys) => `
@@ -105,9 +105,37 @@ export function renderGuide() {
   $("guide").textContent = guideText();
 }
 
+let shownHtml = "";
+let scrolledTo = 0; // where the reader left off, for when they open the guide again
+
 export function renderHelp(open) {
-  $("help").hidden = !open;
+  const dialog = $("help");
+  const body = $("helpBody");
   $("helpNew").hidden = open || !hasNewInGuide();
-  $("helpBtn").setAttribute("aria-expanded", String(open));
-  if (open) $("helpBody").innerHTML = helpHtml();
+
+  if (open) {
+    // Only when the text changed (language, round lengths): a redraw would fold the open sections
+    const html = helpHtml();
+    if (html !== shownHtml) body.innerHTML = shownHtml = html;
+    if (!dialog.open) {
+      dialog.showModal();
+      body.scrollTop = scrolledTo;
+    }
+  } else if (dialog.open) {
+    scrolledTo = body.scrollTop;
+    dialog.close();
+  }
+}
+
+/** Escape and a click outside the guide close it too, like its button. */
+export function initHelp(close) {
+  const dialog = $("help");
+  let pressedOutside = false; // so selecting text and letting go outside doesn't close it
+  dialog.addEventListener("pointerdown", (e) => (pressedOutside = e.target === dialog));
+  dialog.addEventListener("click", (e) => e.target === dialog && pressedOutside && close());
+  dialog.addEventListener("cancel", (e) => {
+    if (e.target !== dialog) return;
+    e.preventDefault();
+    close();
+  });
 }

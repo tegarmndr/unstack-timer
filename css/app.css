@@ -37,30 +37,26 @@ body {
 }
 
 /* Phones and narrow windows: one column. The two column wrappers step aside and their cards are
-   ordered as before: guide, timer, settings, history, bottom bar. */
+   ordered: timer, settings, history, bottom bar. */
 .col-main,
 .col-side {
   display: contents;
 }
 
-.help {
+.main {
   order: 1;
 }
 
-.main {
+.settings {
   order: 2;
 }
 
-.settings {
+.summary {
   order: 3;
 }
 
-.summary {
-  order: 4;
-}
-
 .bottom {
-  order: 5;
+  order: 4;
 }
 
 
@@ -112,7 +108,7 @@ h1 {
   color: var(--muted);
 }
 
-/* "How it works" link and panel */
+/* "How it works" link and dialog */
 
 button.link {
   display: inline;
@@ -146,20 +142,42 @@ button.link:active {
   transform: none;
 }
 
+/* The title and the button stay put; the text between them scrolls */
 .help {
-  display: flex;
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(760px, calc(100vh - 24px));
+  max-height: min(760px, calc(100dvh - 24px));
   flex-direction: column;
-  gap: 16px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.help[open] {
+  display: flex;
 }
 
 .help h2 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
 }
 
 /* Sections are spaced apart; lines inside a section sit closer together */
 .help-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  outline: none; /* focused when the guide opens, so the arrow keys scroll it */
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -236,6 +254,44 @@ button.link:active {
   color: var(--muted);
 }
 
+/* Phones: three columns don't fit, so each round becomes a short block with labelled examples */
+@media (max-width: 480px) {
+  .help .hints,
+  .help .hints tbody,
+  .help .hints tr,
+  .help .hints tbody th,
+  .help .hints td {
+    display: block;
+    width: auto;
+  }
+
+  .help .hints thead {
+    display: none;
+  }
+
+  .help .hints tr + tr {
+    border-top: 1px solid var(--line);
+  }
+
+  .help .hints tbody th,
+  .help .hints td {
+    padding: 0 14px 10px;
+    border-top: 0;
+  }
+
+  .help .hints tbody th {
+    padding-top: 12px;
+  }
+
+  .help .hints td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+
 .help .steps {
   display: flex;
   flex-direction: column;
@@ -290,6 +346,8 @@ button.link:active {
 .help-foot {
   display: flex;
   justify-content: flex-end;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
 }
 
 .help-foot button {
@@ -869,6 +927,7 @@ button:focus-visible {
   text-align: center;
 }
 
+.help::backdrop,
 .lang-dialog::backdrop {
   background: rgb(0 0 0 / 0.55);
   backdrop-filter: blur(2px);
@@ -1002,10 +1061,20 @@ body.alarm {
   .countdown {
     font-size: 48px;
   }
+
+  .help h2,
+  .help-body,
+  .help-foot {
+    padding-inline: 18px;
+  }
+
+  .help-foot button {
+    flex: 1;
+  }
 }
 
 /* Wide screens: the timer stays in a left column that follows you as you scroll, and whatever
-   panel is open (guide, settings, history) fills the right column. With no panel open, the timer
+   panel is open (settings, history) fills the right column. With no panel open, the timer
    sits alone in the middle as on phones. */
 @media (min-width: 1024px) {
   .wrap {
@@ -1040,35 +1109,5 @@ body.alarm {
 
   .wrap:not(:has(.col-side > :not([hidden]))) .col-side {
     display: none;
-  }
-
-  /* The guide uses the wider column: its intro side by side, steps in two columns, and the
-     folded reference sections next to each other. */
-  .help-body > .sec:first-child {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .help .steps {
-    display: block;
-    columns: 2;
-    column-gap: 32px;
-  }
-
-  .help .steps li {
-    break-inside: avoid;
-    margin-bottom: 10px;
-  }
-
-  .help .folds {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    border-bottom: 0;
-  }
-
-  .help details {
-    border-bottom: 1px solid var(--line);
   }
 }

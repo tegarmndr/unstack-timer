@@ -39,8 +39,8 @@
         <h1>Unstuck</h1>
         <div class="tagline">
           <span data-i18n="tagline">A practice timer, 3 rounds a problem.</span>
-          <button type="button" class="link" data-action="toggleHelp" id="helpBtn" aria-expanded="false"
-            aria-controls="help"><span data-i18n="help.link">How it works</span><span class="new" id="helpNew" data-i18n="help.new" hidden>New</span></button>
+          <button type="button" class="link" data-action="openHelp" id="helpBtn"
+            aria-haspopup="dialog"><span data-i18n="help.link">How it works</span><span class="new" id="helpNew" data-i18n="help.new" hidden>New</span></button>
         </div>
       </div>
     </div>
@@ -91,16 +91,6 @@
   </div>
 
   <div class="col-side">
-    <section class="card help" id="help" aria-labelledby="helpTitle" hidden>
-      <div class="summary-head">
-        <h2 id="helpTitle" data-i18n="help.title">How it works</h2>
-      </div>
-      <div class="help-body" id="helpBody"></div>
-      <div class="help-foot">
-        <button type="button" class="b-primary" data-action="closeHelp" data-i18n="help.gotIt">Got it</button>
-      </div>
-    </section>
-
     <section class="card settings" id="settings" aria-labelledby="settingsTitle" hidden>
       <h2 id="settingsTitle" data-i18n="settings.title">Settings</h2>
       <div class="setting-group" role="group" aria-labelledby="roundsTitle">
@@ -185,6 +175,15 @@
     </section>
   </div>
 </div>
+
+<!-- The guide: opens over the page, so the timer and panels keep their place -->
+<dialog class="help" id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-i18n="help.title">How it works</h2>
+  <div class="help-body" id="helpBody" tabindex="0" autofocus></div>
+  <div class="help-foot">
+    <button type="button" class="b-primary" data-action="closeHelp" data-i18n="help.gotIt">Got it</button>
+  </div>
+</dialog>
 
 <dialog class="lang-dialog" id="langDialog" aria-labelledby="langDialogTitle">
   <img class="dialog-logo" src="favicon.svg" alt="" width="44" height="44">

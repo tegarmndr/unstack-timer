@@ -17,7 +17,7 @@ export const S = {
   timer: null,
 };
 
-/** Which panels are open. */
+/** Which panels are open, and the guide. */
 export const ui = {
   settingsOpen: false,
   logOpen: false,
