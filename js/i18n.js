@@ -81,6 +81,9 @@ const en = {
   "bar.log": "History",
   "bar.mini": "Mini timer",
 
+  // Small print at the bottom of the page
+  notAi: "Unstuck is not an AI and can't answer problems for you. It's only a timer.",
+
   // Settings
   "settings.title": "Settings",
   "settings.rounds": "Round durations",
@@ -287,6 +290,8 @@ const id = {
   "bar.settings": "Pengaturan",
   "bar.log": "Riwayat",
   "bar.mini": "Timer mini",
+
+  notAi: "Unstuck bukan AI dan tidak bisa menjawab soal untukmu. Ini hanya timer.",
 
   "settings.title": "Pengaturan",
   "settings.rounds": "Durasi ronde",
