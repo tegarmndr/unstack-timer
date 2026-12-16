@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+  Draws link-preview.jpg, the image chat apps and social networks show for a link to Unstuck.
+  Run it again when the logo, the default colours or the tagline change:
+  serve the repo (see "Running locally" in README.md), open /scripts/link-preview.html, press Download,
+  and replace link-preview.jpg in the repo's root. It isn't part of the published site.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<title>Link preview image · Unstuck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  body { margin: 24px; background: var(--bg); font-family: var(--sans); }
+  canvas { display: block; max-width: 100%; margin-bottom: 16px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<canvas id="card" width="1200" height="630"></canvas>
+<button type="button" id="download">Download</button>
+<script type="module">
+import { APP_URL, DEFAULT_ROUND_MIN } from "../js/config.js";
+import { STRINGS } from "../js/i18n.js";
+
+const SANS = "Inter, sans-serif";
+const MONO = '"JetBrains Mono", monospace';
+const LEFT = 84;
+const canvas = document.getElementById("card");
+const ctx = canvas.getContext("2d");
+
+function colour(token, alpha = 1) {
+  const probe = document.body.appendChild(document.createElement("span"));
+  probe.style.color = `var(${token})`;
+  const rgb = getComputedStyle(probe).color;
+  probe.remove();
+  return rgb.replace(/^rgb\((.*)\)$/, `rgba($1, ${alpha})`);
+}
+
+function text(value, x, y, font, fill, align = "left") {
+  ctx.font = font;
+  ctx.fillStyle = fill;
+  ctx.textAlign = align;
+  ctx.fillText(value, x, y);
+}
+
+function wrap(value, maxWidth) {
+  const lines = [""];
+  for (const word of value.split(" ")) {
+    const next = `${lines.at(-1)} ${word}`.trim();
+    if (ctx.measureText(next).width > maxWidth) lines.push(word);
+    else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+
+await Promise.all([`700 64px ${SANS}`, `600 24px ${SANS}`, `500 30px ${SANS}`, `700 88px ${MONO}`].map((f) => document.fonts.load(f)));
+const logo = new Image();
+logo.src = "../favicon.svg";
+await logo.decode();
+
+// Background with a soft glow behind the ring
+ctx.fillStyle = colour("--bg");
+ctx.fillRect(0, 0, 1200, 630);
+const glow = ctx.createRadialGradient(920, 270, 0, 920, 270, 620);
+glow.addColorStop(0, colour("--accent", 0.26));
+glow.addColorStop(1, colour("--accent", 0));
+ctx.fillStyle = glow;
+ctx.fillRect(0, 0, 1200, 630);
+
+// Left: name, tagline, what it does, address
+ctx.drawImage(logo, LEFT - 11, 72, 80, 80); // the logo has a margin of its own
+text("Unstuck", LEFT + 84, 128, `700 46px ${SANS}`, colour("--text"));
+ctx.font = `700 64px ${SANS}`;
+wrap(STRINGS.en.tagline, 590).forEach((line, i) => text(line, LEFT, 254 + i * 76, `700 64px ${SANS}`, colour("--text")));
+text("You bring the problems. It keeps the time.", LEFT, 478, `500 28px ${SANS}`, colour("--muted"));
+text(APP_URL.replace(/^https?:\/\/|\/$/g, ""), LEFT, 556, `600 28px ${SANS}`, colour("--accent"));
+
+// Right: the timer during round 1, with a quarter of it gone
+const [x, y, r] = [920, 258, 168];
+ctx.lineWidth = 16;
+ctx.lineCap = "round";
+for (const [stroke, share] of [["--line", 1], ["--accent", 0.75]]) {
+  ctx.strokeStyle = colour(stroke);
+  ctx.beginPath();
+  ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * share);
+  ctx.stroke();
+}
+const left = DEFAULT_ROUND_MIN[0] * 60 * 0.75;
+const clock = [Math.floor(left / 60), left % 60].map((n) => String(n).padStart(2, "0")).join(":");
+text(clock, x, y + 24, `700 88px ${MONO}`, colour("--text"), "center");
+text(STRINGS.en["pip.round"].replace("{n}", 1), x, y + 74, `600 28px ${SANS}`, colour("--accent"), "center");
+
+// The three rounds
+const [w, h, gap] = [132, 76, 14];
+DEFAULT_ROUND_MIN.forEach((min, i) => {
+  const left = x - (w * 3 + gap * 2) / 2 + i * (w + gap);
+  const current = i === 0;
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = colour(current ? "--hint" : "--line");
+  ctx.beginPath();
+  ctx.roundRect(left, 486, w, h, 16);
+  ctx.stroke();
+  const fill = colour(current ? "--text" : "--muted");
+  text(STRINGS.en["pip.round"].replace("{n}", i + 1), left + w / 2, 516, `500 19px ${SANS}`, fill, "center");
+  text(`${min} min`, left + w / 2, 546, `600 24px ${SANS}`, fill, "center");
+});
+
+document.getElementById("download").onclick = () =>
+  canvas.toBlob((blob) => {
+    const url = URL.createObjectURL(blob);
+    Object.assign(document.createElement("a"), { href: url, download: "link-preview.jpg" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, "image/jpeg", 0.92); // a PNG is about six times as large, and some apps skip large images
+document.body.dataset.drawn = "yes";
+</script>
+</body>
+</html>
