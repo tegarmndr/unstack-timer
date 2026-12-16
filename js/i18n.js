@@ -190,6 +190,10 @@ const en = {
   "restored.away": "You were away for a while, so that time isn't counted.",
 
   // How it works dialog (inline HTML allowed)
+  "help.whatTitle": "What is Unstuck?",
+  "help.what":
+    "Unstuck is a timer for <b>drilling</b>: practising by working through many problems, one after another. Each problem has a time limit, so a hard one doesn't use up your study time.",
+  "help.roundsTitle": "How the rounds work",
   "help.lead":
     "Each problem gets up to three rounds. When a round ends and you're still stuck, you can look up a little more. After the last one, you read the solution and move on to the next problem.",
   "help.colRound": "Round",
@@ -398,6 +402,10 @@ const id = {
     "Kamu pergi cukup lama, jadi waktu itu tidak dihitung. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
   "restored.away": "Kamu pergi cukup lama, jadi waktu itu tidak dihitung.",
 
+  "help.whatTitle": "Apa itu Unstuck?",
+  "help.what":
+    "Unstuck adalah timer untuk <b>drilling</b>, yaitu berlatih dengan mengerjakan banyak soal satu per satu. Setiap soal punya batas waktu, jadi satu soal yang sulit tidak menghabiskan waktu belajarmu.",
+  "help.roundsTitle": "Cara kerjanya",
   "help.lead":
     "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, kamu boleh melihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya.",
   "help.colRound": "Ronde",

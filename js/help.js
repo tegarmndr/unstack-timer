@@ -82,6 +82,12 @@ function helpHtml() {
       </details>`;
   return `
     <section class="sec">
+      <h3>${t("help.whatTitle")}</h3>
+      <p>${t("help.what")}</p>
+    </section>
+
+    <section class="sec">
+      <h3>${t("help.roundsTitle")}</h3>
       <p>${t("help.lead")}</p>
       <table class="hints">
         <thead><tr><th scope="col">${t("help.colRound")}</th><th scope="col">${t("help.colUse")}</th></tr></thead>
