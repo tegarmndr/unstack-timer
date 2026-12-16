@@ -1039,7 +1039,8 @@ body.alarm {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  header {
+  header,
+  .not-ai {
     grid-column: 1 / -1;
   }
 
