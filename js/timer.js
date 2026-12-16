@@ -4,7 +4,7 @@ import { EXTRA_MIN } from "./config.js";
 import { notify, requestNotifications, scheduleAlarm, stopAlarm, unlockAudio } from "./alarm.js";
 import { closeMini, mini, openMini, toggleMini } from "./mini.js";
 import { renderFields, resetRounds, roundMin } from "./rounds.js";
-import { S, openBlock, restBlock, ui, workBlock } from "./state.js";
+import { S, newProblem, openBlock, openProblem, restBlock, ui, workBlock } from "./state.js";
 import { $ } from "./format.js";
 import { markHelpSeen } from "./help.js";
 import { t } from "./i18n.js";
@@ -40,8 +40,8 @@ function silence() {
 function endProblem(solved) {
   silence();
   clearTimeout(S.timer);
-  openBlock().done++; // "Finish problem" (read the solution) still counts as a problem done
-  if (solved) openBlock().solved++;
+  // "Finish problem" (read the solution) still counts as a problem done
+  Object.assign(openProblem(), { end: Date.now(), solved });
   S.round = 0;
   S.ext = 0;
   S.state = "ready";
@@ -66,6 +66,7 @@ export const actions = {
     unlockAudio();
     if (!mini) openMini(); // has to happen inside the click
     S.problemNo++;
+    openBlock().problems.push(newProblem(S.problemNo, Date.now()));
     S.round = 1;
     S.ext = 0;
     startRound(roundMin[0]);
@@ -73,6 +74,7 @@ export const actions = {
   nextRound() {
     silence();
     S.round++;
+    openProblem().round = S.round;
     S.ext = 0;
     startRound(roundMin[S.round - 1]);
   },

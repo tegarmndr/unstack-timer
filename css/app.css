@@ -902,6 +902,26 @@ button:focus-visible {
   font-weight: 600;
 }
 
+/* The problems of a work block, indented under its row */
+.problems {
+  margin: 0;
+  padding: 0 0 10px 12px;
+  list-style: none;
+  font-size: 13px;
+}
+
+.problems li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 8ch;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.problems .mono {
+  text-align: right;
+}
+
 .row.rest .label,
 .row.rest .dur {
   color: var(--rest);
