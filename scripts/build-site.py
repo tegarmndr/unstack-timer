@@ -3,7 +3,7 @@
 
 GitHub Pages lets browsers cache every file for 10 minutes. After a deploy, a browser can then pair
 the new index.html with an old CSS or JS file. This copies the app into an output folder and appends
-?v=<hash of the file's contents> to every reference to a CSS, JS, SVG or JPEG file, so a new index.html
+?v=<hash of the file's contents> to every reference to a CSS, JS, font or image file, so a new index.html
 always loads the files that belong to it. JS modules import each other with plain relative paths;
 an import map in index.html points each of them at its versioned URL.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["index.html", "favicon.svg", "link-preview.jpg", "LICENSE.md"]
-DIRS = ["css", "js"]
+DIRS = ["css", "fonts", "js"]
 
 
 def digest(path: Path) -> str:
@@ -48,6 +48,8 @@ def main(out: Path) -> None:
 
     # Files referenced from other assets: stamp the referenced file first, then its referrer,
     # so each hash covers the final contents.
+    for font in sorted((out / "fonts").glob("*.woff2")):
+        replace(out / "css/tokens.css", f'url("../fonts/{font.name}")', f'url("../{v(f"fonts/{font.name}")}")')
     replace(out / "css/mini.css", '@import url("tokens.css");', f'@import url("{v("css/tokens.css")[4:]}");')
     replace(out / "js/mini.js", 'new URL("css/mini.css",', f'new URL("{v("css/mini.css")}",')
     replace(out / "js/cards.js", 'logo.src = "favicon.svg";', f'logo.src = "{v("favicon.svg")}";')
@@ -75,10 +77,10 @@ def main(out: Path) -> None:
             f'<script type="module" src="{v("js/main.js")}"></script>')
     # The import map has to come before any module script.
     map_tag = f'<script type="importmap">\n{json.dumps(import_map, indent=2)}\n</script>\n'
-    replace(index, "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">",
-            map_tag + '<link rel="preconnect" href="https://fonts.googleapis.com">')
+    for i, font in enumerate(["fonts/inter-latin.woff2", "fonts/jetbrains-mono-latin.woff2"]):
+        replace(index, f'<link rel="preload" href="{font}"', f'{"" if i else map_tag}<link rel="preload" href="{v(font)}"')
 
-    leftovers = re.findall(r'(?:href|src)="((?:css|js)/[^"?]+|favicon\.svg)"', index.read_text())
+    leftovers = re.findall(r'(?:href|src)="((?:css|fonts|js)/[^"?]+|favicon\.svg)"', index.read_text())
     if leftovers:
         sys.exit(f"build-site: unversioned references left in index.html: {leftovers}")
     print(f"build-site: {len(modules)} modules and their assets stamped into {out}")
