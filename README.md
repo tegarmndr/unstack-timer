@@ -1,8 +1,8 @@
 # Unstuck
 
-**A timer for your own practice problems.**
+**A timer for drilling problems without getting stuck.**
 
-You bring the problem, Unstuck keeps the time. It's a timer for drilling problems one after another, with discipline, so one problem doesn't eat your whole study time: coding challenges, maths, physics, language drills, anything you learn by solving exercises.
+You bring the problems, Unstuck keeps the time. Work through them one after another, with discipline, so one hard problem doesn't eat your whole study time: coding challenges, maths, physics, language drills, anything you learn by solving exercises.
 
 1. **Get your problem ready** from a book, course or practice site.
 2. **Start the timer and leave it.** Focus on your problem; no need to watch the clock.

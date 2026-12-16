@@ -11,7 +11,7 @@ const en = {
   locale: "en-GB",
 
   // Header and guide
-  tagline: "A timer for your own practice problems.",
+  tagline: "A timer for drilling problems without getting stuck.",
   "help.link": "How it works",
   "help.new": "New",
   "help.title": "How it works",
@@ -252,7 +252,7 @@ const en = {
 const id = {
   locale: "id-ID",
 
-  tagline: "Timer untuk soal latihanmu sendiri.",
+  tagline: "Timer drilling soal, biar tidak buntu di satu soal.",
   "help.link": "Cara pakai",
   "help.new": "Baru",
   "help.title": "Cara pakai",
