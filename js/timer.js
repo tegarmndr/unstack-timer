@@ -32,6 +32,24 @@ export function timesUp() {
   onChange();
 }
 
+/** Picks the countdown up again after the session was restored. The sound has to wait for rearmAlarm(). */
+export function resumeTimer() {
+  ui.logOpen = S.state === "rest" || S.state === "done";
+  if (S.state === "running") {
+    const left = S.endAt - Date.now();
+    if (left > 0) S.timer = setTimeout(timesUp, left);
+    else timesUp();
+  } else if (S.state === "timesup") {
+    document.body.classList.add("alarm");
+  }
+}
+
+/** Must be called from a click or key press: until there's been one, the page can't play sound. */
+export function rearmAlarm() {
+  unlockAudio();
+  if (S.state === "running") scheduleAlarm((S.endAt - Date.now()) / 1000);
+}
+
 function silence() {
   stopAlarm();
   document.body.classList.remove("alarm");
@@ -106,7 +124,7 @@ export const actions = {
     S.state = "done";
     ui.logOpen = true;
   },
-  /** Clears the session for good: nothing of it is stored. */
+  /** Clears the session for good, the stored one too. */
   finishSession() {
     if (!confirm(t("confirm.finishSession"))) return;
     S.blocks = [];

@@ -5,13 +5,14 @@ import { EXTRA_MIN, STORAGE_KEYS } from "./config.js";
 import { $ } from "./format.js";
 import { t } from "./i18n.js";
 import { roundMin } from "./rounds.js";
-import { S } from "./state.js";
+import { S, ui } from "./state.js";
 
 // Bump when the guide gains something returning visitors should notice; the link then shows "New".
 // 1: first guide. 2: sharing a session. 3: colour palettes. 4: Bahasa Indonesia.
 // 5: Unstuck only keeps time; the guide says what you may open in each round.
 // 6: naming problems, and choosing what the share image shows.
-const HELP_VERSION = 6;
+// 7: the session is still there after a refresh or a closed tab.
+const HELP_VERSION = 7;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {
@@ -34,8 +35,17 @@ export function markHelpSeen() {
   } catch (e) {}
 }
 
+/** What to know right after a session was put back, or "". */
+function restoredText() {
+  const { timeAway } = ui.restored;
+  if (S.state === "running") return t(timeAway ? "restored.runningAway" : "restored.running");
+  return timeAway ? t("restored.away") : "";
+}
+
 /** What to do now, for the current state. */
 function guideText() {
+  const restored = ui.restored && restoredText();
+  if (restored) return restored;
   const [r1, r2, r3] = roundMin;
   const min = EXTRA_MIN;
   switch (S.state) {

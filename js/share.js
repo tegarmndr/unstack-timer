@@ -4,7 +4,7 @@ import { CARD_FORMATS, drawCard, duration } from "./cards.js";
 import { APP_URL } from "./config.js";
 import { $, hm } from "./format.js";
 import { t } from "./i18n.js";
-import { S, doneIn, doneTotal, solvedTotal, sumBlocks } from "./state.js";
+import { S, doneIn, doneTotal, elapsed, solvedTotal, sumBlocks } from "./state.js";
 
 let format = CARD_FORMATS[0];
 
@@ -41,7 +41,7 @@ const finishedProblems = () =>
       name: p.name || t("log.problem", { n: p.n }),
       solved: p.solved,
       result: t(p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round }),
-      time: duration(p.end - p.start),
+      time: duration(elapsed(p)),
     }));
 
 /** Numbered as in the history. A block of a few seconds with nothing done in it is left out. */
@@ -49,7 +49,7 @@ function blockList(now) {
   const count = { work: 0, rest: 0 };
   return S.blocks
     .map((b) => {
-      const ms = (b.end ?? now) - b.start;
+      const ms = elapsed(b, now);
       const done = doneIn(b);
       const range = `${hm(b.start)} – ${hm(b.end ?? now)}`;
       return {

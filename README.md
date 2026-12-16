@@ -60,6 +60,7 @@ The principles behind it:
 - **Adjustable round durations** in **Settings** (1–180 minutes per round). Nothing to fill in first: the 10 / 5 / 5 minute defaults are used until you change them.
 - **Share your session** from the summary, as an image card in your theme or as text. Each card has a headline that fits the result, such as "Solved 4 of 5 problems on my own", the work time and an optional topic. Pick what else it shows: **Summary** (the counts, 1080 × 1350), **Problems** (every problem's name, time and result, 1080 × 1920 for stories) or **Timeline** (your work and rest blocks, 1080 × 1080). Share uses your device's share sheet where available; Download image and Copy text work everywhere. The card is drawn in your browser and nothing is uploaded.
 - **A session history** through the **History** button (**Riwayat** in Indonesian): total work and rest time, problems solved, and a breakdown of every work and rest block, with how long each problem took. Click a problem to give it a name.
+- **Your session survives a refresh, a closed tab or a crash.** It's kept in your browser until you press **Done**, and the countdown goes on as if the page had stayed open. If you come back more than 30 minutes later (after the round's end, if one was running), your time away isn't counted as work and the round continues from where you left it.
 - **English or Bahasa Indonesia.** It follows your browser's language until you pick one, at the top of **How it works** or in **Settings**. The whole app, the guide and the share card follow it.
 - **Themes and colours** in **Settings**: System, Light or Dark (also at the bottom of **How it works**), and five colour palettes (Violet, Rose, Peach, Teal, Sky). The mini timer and the share card follow your choice.
 
@@ -67,7 +68,8 @@ The principles behind it:
 
 - **The mini timer only works in Chrome and Edge**, because it uses [Document Picture-in-Picture](https://developer.chrome.com/docs/web-platform/document-picture-in-picture). In other browsers the main timer still works normally.
 - **The mini timer can't open by itself when you switch tabs.** Browsers only allow a picture-in-picture window to open right after a click or key press on the page.
-- **Sessions aren't saved.** Refreshing or closing the tab clears the running session. The page asks for confirmation before it closes.
+- **The alarm can't ring while the tab is closed.** The page asks for confirmation before it closes during a round. After a refresh, click anywhere on the page once so the browser lets the alarm play again.
+- **One session at a time is kept**, by the first tab that has Unstuck open. A session in a second tab works, but isn't kept, unless the first tab is closed.
 
 ## Privacy
 
@@ -80,6 +82,7 @@ There's no account, server or database. Only these are stored, in your own brows
 | `unstuck-palette` | Colour palette | Only if you pick one other than Violet |
 | `unstuck-lang` | Language | Only if you pick one; until then it follows your browser |
 | `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
+| `unstuck-session` | The current session: its times, results and the names you gave to problems | From **Start session** until **Done** |
 
 The Inter and JetBrains Mono fonts are loaded from Google Fonts.
 
@@ -95,6 +98,7 @@ css/app.css       the main page
 css/mini.css      the mini timer window
 js/main.js        entry point: wires up clicks and starts the clock
 js/state.js       the session: work and rest blocks, counts
+js/session.js     keeps the session in the browser and puts it back
 js/timer.js       what each button does; rounds starting and ending
 js/render.js      draws the page and the mini timer from the state
 js/rounds.js      round durations and their panel
