@@ -2,14 +2,14 @@
 // something happens; tick() updates the numbers four times a second. All times come from Date.now(),
 // so nothing drifts.
 
-import { EXTRA_MIN } from "./config.js";
+import { EXTRA_MIN, PROBLEM_NAME_MAX } from "./config.js";
 import { $, clamp01, hm, hms, mmss, tzName, tzOffset } from "./format.js";
 import { renderGuide, renderHelp } from "./help.js";
 import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
-import { S, doneIn, doneTotal, extLabel, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
+import { S, doneIn, doneTotal, extLabel, findProblem, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
 import { timesUp } from "./timer.js";
 
 /** 24-hour "16:54:47" in every language (some locales would use dots). */
@@ -180,14 +180,39 @@ function tickMini(v, work) {
   d.body.classList.toggle("lastmin", document.body.classList.contains("lastmin"));
 }
 
-/** The problems of a work block, each with how it ended and how long it took. */
-function problemRows(block, now) {
+/** The problems of a work block: a name you can type over, how it ended and how long it took. */
+function problemRows(block) {
   if (!block.problems?.length) return "";
   const rows = block.problems.map((p) => {
     const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round });
-    return `<li><span>${t("log.problem", { n: p.n })}</span><span class="muted">${result}</span><span class="mono">${hms((p.end ?? now) - p.start)}</span></li>`;
+    return `<li>
+      <label class="problem-name" title="${t("log.rename")}">
+        <input type="text" data-problem="${p.n}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.problem", { n: p.n })}"
+          aria-label="${t("log.nameOf", { n: p.n })}" autocomplete="off" spellcheck="false">${icon("pencil")}
+      </label>
+      <span class="muted">${result}</span><span class="mono" data-dur></span>
+    </li>`;
   });
   return `<ul class="problems">${rows.join("")}</ul>`;
+}
+
+let shownRows = "";
+
+/**
+ * Redraws the list only when something in it changed, so a name can be typed while the durations
+ * keep running. If it does change mid-typing, the cursor goes back where it was.
+ */
+function renderRows(html) {
+  if (html === shownRows) return;
+  const typing = document.activeElement?.closest("#rows [data-problem]");
+  const cursor = typing && [typing.selectionStart, typing.selectionEnd];
+  $("rows").innerHTML = shownRows = html;
+  if (!typing) return;
+  const input = $("rows").querySelector(`[data-problem="${typing.dataset.problem}"]`);
+  if (!input) return;
+  input.value = typing.value;
+  input.focus({ preventScroll: true });
+  input.setSelectionRange(...cursor);
 }
 
 function renderSummary(now) {
@@ -200,7 +225,7 @@ function renderSummary(now) {
 
   let w = 0;
   let r = 0;
-  $("rows").innerHTML = S.blocks
+  const html = S.blocks
     .map((b) => {
       const isRest = b.type === "rest";
       const label = isRest ? t("log.rest", { n: ++r }) : t("log.work", { n: ++w });
@@ -209,8 +234,19 @@ function renderSummary(now) {
       const extra = b.extraMin ? `<span class="muted">${t("log.extra", { min: b.extraMin })}</span>` : "";
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
-        <div><span class="dur mono">${hms((b.end ?? now) - b.start)}</span><span class="muted">${note}</span>${extra}</div>
-      </div>${problemRows(b, now)}`;
+        <div><span class="dur mono" data-dur></span><span class="muted">${note}</span>${extra}</div>
+      </div>${problemRows(b)}`;
     })
     .join("");
+  renderRows(html);
+
+  // Durations and names are filled in after, in the order drawn: each block, then its problems
+  const timed = S.blocks.flatMap((b) => [b, ...(b.problems ?? [])]);
+  $("rows").querySelectorAll("[data-dur]").forEach((el, i) => {
+    el.textContent = hms((timed[i].end ?? now) - timed[i].start);
+  });
+  $("rows").querySelectorAll("[data-problem]").forEach((input) => {
+    const { name } = findProblem(Number(input.dataset.problem));
+    if (input !== document.activeElement && input.value !== name) input.value = name;
+  });
 }
