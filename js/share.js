@@ -1,13 +1,21 @@
 // Share a session as an image card or as text. Everything is drawn in the browser; nothing is uploaded.
 
+import { CARD_FORMATS, drawCard, duration } from "./cards.js";
 import { APP_URL } from "./config.js";
-import { $ } from "./format.js";
-import { locale, t } from "./i18n.js";
-import { S, doneTotal, solvedTotal, sumBlocks } from "./state.js";
+import { $, hm } from "./format.js";
+import { t } from "./i18n.js";
+import { S, doneIn, doneTotal, solvedTotal, sumBlocks } from "./state.js";
 
-const CARD = { width: 1080, height: 1350, pad: 88 };
-const SANS = "Inter, system-ui, sans-serif";
-const MONO = '"JetBrains Mono", ui-monospace, monospace';
+let format = CARD_FORMATS[0];
+
+/** Picks the image's shape, and with it what the image and the text say. */
+export function setShareFormat(next) {
+  format = CARD_FORMATS.includes(next) ? next : CARD_FORMATS[0];
+  document.querySelectorAll("[data-share-format]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shareFormat === format)));
+  const note = $("shareFormatNote");
+  note.dataset.i18n = `share.${format}Note`;
+  note.textContent = t(note.dataset.i18n);
+}
 
 function sessionStats(now = Date.now()) {
   const done = doneTotal();
@@ -19,189 +27,60 @@ function sessionStats(now = Date.now()) {
     solved,
     withSolution: done - solved,
     topic: $("shareTopic").value.trim().slice(0, 40),
+    problems: finishedProblems(),
+    blocks: blockList(now),
   };
 }
 
-/** 7500000 → "2h 05m", 2700000 → "45m" (at least one minute) */
-function duration(ms) {
-  const mins = Math.max(1, Math.round(ms / 60000));
-  return t("share.duration", { h: Math.floor(mins / 60), m: mins % 60 });
+/** Like the counts, without the problem being worked on now. */
+const finishedProblems = () =>
+  S.blocks
+    .flatMap((b) => b.problems ?? [])
+    .filter((p) => p.end !== null)
+    .map((p) => ({
+      name: p.name || t("log.problem", { n: p.n }),
+      solved: p.solved,
+      result: t(p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round }),
+      time: duration(p.end - p.start),
+    }));
+
+/** Numbered as in the history. A block of a few seconds with nothing done in it is left out. */
+function blockList(now) {
+  const count = { work: 0, rest: 0 };
+  return S.blocks
+    .map((b) => {
+      const ms = (b.end ?? now) - b.start;
+      const done = doneIn(b);
+      const range = `${hm(b.start)} – ${hm(b.end ?? now)}`;
+      return {
+        rest: b.type === "rest",
+        label: t(`log.${b.type}`, { n: ++count[b.type] }),
+        note: done ? `${range} · ${t("share.problemCount", { done })}` : range,
+        ms,
+        time: duration(ms),
+        keep: done > 0 || ms >= 30000,
+      };
+    })
+    .filter((b, i, all) => b.keep || all.length === 1);
 }
 
-const headline = (s) => t("share.headline", { done: s.done, solved: s.solved, duration: duration(s.work) });
+const shareText = (s) =>
+  `${t("share.text", { topic: s.topic, duration: duration(s.work), done: s.done, solved: s.solved })}\n${APP_URL}`;
 
-
-function shareText(s) {
-  const text = t("share.text", { topic: s.topic, duration: duration(s.work), done: s.done, solved: s.solved });
-  return `${text}\n${APP_URL}`;
+/** The text on its own, with the same details as the image would have. */
+function fullText(s) {
+  const lines = {
+    summary: [],
+    problems: s.problems.map((p) => `• ${p.name}: ${p.time} (${p.result})`),
+    timeline: s.blocks.map((b) => `• ${b.label}: ${b.time} (${b.note})`),
+  }[format];
+  if (!lines.length) return shareText(s);
+  const [first, address] = shareText(s).split("\n");
+  return [first, ...lines, address].join("\n");
 }
 
-/** The page's current colours, resolved for the active theme. */
-function palette() {
-  const probe = document.createElement("span");
-  document.body.appendChild(probe);
-  const read = (token) => {
-    probe.style.color = `var(${token})`;
-    return getComputedStyle(probe).color;
-  };
-  const p = {
-    bg: read("--bg"),
-    surface: read("--surface"),
-    sunken: read("--surface-sunken"),
-    line: read("--line"),
-    text: read("--text"),
-    muted: read("--muted"),
-    accent: read("--accent"),
-  };
-  probe.remove();
-  return p;
-}
-
-const withAlpha = (rgb, a) => rgb.replace(/^rgb\((.*)\)$/, `rgba($1, ${a})`);
-
-/** Splits text into lines that fit `maxWidth` at the context's current font. */
-function wrap(ctx, text, maxWidth) {
-  const lines = [""];
-  for (const word of text.split(" ")) {
-    const line = lines[lines.length - 1];
-    const next = line ? `${line} ${word}` : word;
-    if (ctx.measureText(next).width > maxWidth && line) lines.push(word);
-    else lines[lines.length - 1] = next;
-  }
-  return lines;
-}
-
-async function drawCard(s) {
-  const { width: W, height: H, pad } = CARD;
-  const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
-  const ctx = c.getContext("2d");
-  const p = palette();
-  const inner = W - pad * 2;
-
-  await Promise.all(
-    [`700 80px ${SANS}`, `500 34px ${SANS}`, `700 160px ${MONO}`].map((f) => document.fonts.load(f)),
-  );
-  const logo = new Image();
-  logo.src = "favicon.svg";
-  await logo.decode().catch(() => {});
-
-  // Background with a soft brand glow
-  ctx.fillStyle = p.bg;
-  ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(W * 0.85, H * 0.08, 0, W * 0.85, H * 0.08, W * 0.9);
-  glow.addColorStop(0, withAlpha(p.accent, 0.28));
-  glow.addColorStop(1, withAlpha(p.accent, 0));
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, H);
-
-  // Header: logo, name, date
-  if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, pad, pad, 88, 88);
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = p.text;
-  ctx.font = `700 52px ${SANS}`;
-  ctx.fillText("Unstuck", pad + 112, pad + 44);
-  ctx.fillStyle = p.muted;
-  ctx.font = `500 34px ${SANS}`;
-  ctx.textAlign = "right";
-  const date = new Date(s.date).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
-  ctx.fillText(date, W - pad, pad + 44);
-  ctx.textAlign = "left";
-
-  // Middle block, centred between the header and the footer: headline, work time, counts, topic
-  const LINE = 92;
-  const GAP = 64;
-  const BOX = 196;
-  const TOPIC = 72;
-  ctx.font = `700 80px ${SANS}`;
-  const lines = wrap(ctx, headline(s), inner);
-  const blockH = lines.length * LINE + GAP + 210 + (s.done ? GAP + BOX : 0) + (s.topic ? GAP + TOPIC : 0);
-  const top = pad + 88 + 40;
-  const bottom = H - pad - 130;
-  let y = top + Math.max(0, (bottom - top - blockH) / 2);
-
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = p.text;
-  for (const line of lines) {
-    y += LINE;
-    ctx.fillText(line, pad, y - 18);
-  }
-
-  y += GAP;
-  ctx.fillStyle = p.accent;
-  ctx.font = `700 160px ${MONO}`;
-  ctx.fillText(duration(s.work), pad, y + 130);
-  ctx.fillStyle = p.muted;
-  ctx.font = `500 38px ${SANS}`;
-  ctx.fillText(t("share.focused"), pad, y + 196);
-  y += 210;
-
-  if (s.done) {
-    y += GAP;
-    const gap = 24;
-    const boxW = (inner - gap * 2) / 3;
-    const items = [
-      [t("log.problems"), s.done],
-      [t("log.solved"), s.solved],
-      [t("log.withSolution"), s.withSolution],
-    ];
-    items.forEach(([label, value], i) => {
-      const x = pad + i * (boxW + gap);
-      ctx.fillStyle = p.surface;
-      ctx.strokeStyle = p.line;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(x, y, boxW, BOX, 28);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = i === 1 ? p.accent : p.text;
-      ctx.font = `700 76px ${MONO}`;
-      ctx.fillText(String(value), x + 36, y + 106);
-      ctx.fillStyle = p.muted;
-      ctx.font = `500 30px ${SANS}`;
-      ctx.fillText(label, x + 36, y + 158);
-    });
-    y += BOX;
-  }
-
-  if (s.topic) {
-    y += GAP;
-    ctx.font = `600 34px ${SANS}`;
-    const label = t("share.topicPill", { topic: s.topic });
-    const w = Math.min(inner, ctx.measureText(label).width + 64);
-    ctx.fillStyle = withAlpha(p.accent, 0.14);
-    ctx.strokeStyle = withAlpha(p.accent, 0.6);
-    ctx.beginPath();
-    ctx.roundRect(pad, y, w, TOPIC, TOPIC / 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = p.text;
-    ctx.textBaseline = "middle";
-    ctx.fillText(label, pad + 32, y + TOPIC / 2 + 2, inner - 64);
-    ctx.textBaseline = "alphabetic";
-  }
-
-  // Footer
-  ctx.fillStyle = p.line;
-  ctx.fillRect(pad, H - pad - 96, inner, 2);
-  ctx.font = `500 30px ${SANS}`;
-  const tagline = t("tagline");
-  const address = APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const oneLine = ctx.measureText(tagline).width + ctx.measureText(address).width + 40 <= inner;
-  ctx.fillStyle = p.muted;
-  ctx.fillText(tagline, pad, oneLine ? H - pad - 30 : H - pad - 46);
-  ctx.fillStyle = p.accent;
-  if (oneLine) {
-    ctx.textAlign = "right";
-    ctx.fillText(address, W - pad, H - pad - 30);
-  } else {
-    // A longer tagline (some languages) gets its own line, with the address under it
-    ctx.fillText(address, pad, H - pad - 2);
-  }
-
-  return new Promise((resolve) => c.toBlob(resolve, "image/png"));
-}
-
-const fileName = (s) => `unstuck-${new Date(s.date).toISOString().slice(0, 10)}.png`;
+const fileName = (s) =>
+  `unstuck-${new Date(s.date).toISOString().slice(0, 10)}${format === "summary" ? "" : `-${format}`}.png`;
 
 let statusTimer = null;
 function status(text) {
@@ -214,25 +93,24 @@ function status(text) {
 export const shareActions = {
   async shareSession() {
     const s = sessionStats();
-    const text = shareText(s);
     try {
-      const file = new File([await drawCard(s)], fileName(s), { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text });
-      else await navigator.share({ text });
+      const file = new File([await drawCard(format, s)], fileName(s), { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: shareText(s) });
+      else await navigator.share({ text: fullText(s) });
     } catch (e) {
       if (e.name !== "AbortError") status(t("share.shareFailed"));
     }
   },
   async downloadCard() {
     const s = sessionStats();
-    const url = URL.createObjectURL(await drawCard(s));
+    const url = URL.createObjectURL(await drawCard(format, s));
     Object.assign(document.createElement("a"), { href: url, download: fileName(s) }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status(t("share.saved"));
   },
   async copyShareText() {
     try {
-      await navigator.clipboard.writeText(shareText(sessionStats()));
+      await navigator.clipboard.writeText(fullText(sessionStats()));
       status(t("share.copied"));
     } catch (e) {
       status(t("share.copyFailed"));

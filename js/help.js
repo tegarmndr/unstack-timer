@@ -10,7 +10,8 @@ import { S } from "./state.js";
 // Bump when the guide gains something returning visitors should notice; the link then shows "New".
 // 1: first guide. 2: sharing a session. 3: colour palettes. 4: Bahasa Indonesia.
 // 5: Unstuck only keeps time; the guide says what you may open in each round.
-const HELP_VERSION = 5;
+// 6: naming problems, and choosing what the share image shows.
+const HELP_VERSION = 6;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {

@@ -5,13 +5,13 @@ import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { S, findProblem, ui } from "./state.js";
-import { initShare, shareActions } from "./share.js";
+import { initShare, setShareFormat, shareActions } from "./share.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange } from "./timer.js";
 
 const allActions = { ...actions, ...shareActions };
 
-/** One click handler for the page and the mini timer: theme, colour and language buttons, then data-action buttons. */
+/** One click handler for the page and the mini timer: theme, colour, language and image shape buttons, then data-action buttons. */
 function onClick(e) {
   const themeButton = e.target.closest("[data-theme-choice]");
   if (themeButton) {
@@ -26,6 +26,11 @@ function onClick(e) {
   const paletteButton = e.target.closest("[data-palette-choice]");
   if (paletteButton) {
     setPalette(paletteButton.dataset.paletteChoice);
+    return;
+  }
+  const formatButton = e.target.closest("[data-share-format]");
+  if (formatButton) {
+    setShareFormat(formatButton.dataset.shareFormat);
     return;
   }
   const button = e.target.closest("[data-action]");

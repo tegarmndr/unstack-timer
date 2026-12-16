@@ -1037,6 +1037,18 @@ button:focus-visible {
   outline-offset: 1px;
 }
 
+.share-format {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.share-format .muted {
+  font-weight: 400;
+}
+
 .share-actions {
   display: flex;
   flex-wrap: wrap;

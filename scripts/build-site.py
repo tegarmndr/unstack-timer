@@ -50,7 +50,7 @@ def main(out: Path) -> None:
     # so each hash covers the final contents.
     replace(out / "css/mini.css", '@import url("tokens.css");', f'@import url("{v("css/tokens.css")[4:]}");')
     replace(out / "js/mini.js", 'new URL("css/mini.css",', f'new URL("{v("css/mini.css")}",')
-    replace(out / "js/share.js", 'logo.src = "favicon.svg";', f'logo.src = "{v("favicon.svg")}";')
+    replace(out / "js/cards.js", 'logo.src = "favicon.svg";', f'logo.src = "{v("favicon.svg")}";')
 
     # Every JS module, mapped to its versioned URL. Keys are resolved against the page, so
     # `import "./config.js"` inside js/ matches "./js/config.js" here.
