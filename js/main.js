@@ -1,13 +1,14 @@
 import { $ } from "./format.js";
-import { initHelp, isFirstVisit } from "./help.js";
+import { initHelp, isFirstVisit, renderGuide } from "./help.js";
 import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
+import { initSession, isSaved, saveSession } from "./session.js";
 import { S, findProblem, ui } from "./state.js";
 import { initShare, setShareFormat, shareActions } from "./share.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
-import { actions, onTimerChange } from "./timer.js";
+import { actions, onTimerChange, rearmAlarm } from "./timer.js";
 
 const allActions = { ...actions, ...shareActions };
 
@@ -37,7 +38,13 @@ function onClick(e) {
   const action = button && allActions[button.dataset.action];
   if (!action) return;
   action();
+  update();
+}
+
+/** After the session changed: draw it and keep it. */
+function update() {
   render();
+  saveSession();
 }
 
 document.addEventListener("click", onClick);
@@ -47,21 +54,23 @@ $("fields").addEventListener("change", (e) => onRoundCommit(e) && render());
 // Naming a problem in the history: saved as you type, and Enter finishes.
 $("rows").addEventListener("input", (e) => {
   const problem = findProblem(Number(e.target.dataset.problem));
-  if (problem) problem.name = e.target.value.trim();
+  if (!problem) return;
+  problem.name = e.target.value.trim();
+  saveSession();
 });
 $("rows").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.isComposing && e.target.matches("[data-problem]")) e.target.blur();
 });
 
-// Leaving mid-session would lose it, so ask first.
+// Ask before leaving while a round runs, as its alarm can't ring then, or if the session would be lost.
 window.addEventListener("beforeunload", (e) => {
-  if (S.state === "idle") return;
+  if (S.state === "idle" || (isSaved() && S.state !== "running")) return;
   e.preventDefault();
   e.returnValue = "";
 });
 
 configureMini({ onClick, onChange: render });
-onTimerChange(render);
+onTimerChange(update);
 
 initHelp(() => {
   allActions.closeHelp();
@@ -83,3 +92,19 @@ setTheme(theme);
 setPalette(palette);
 setInterval(tick, 250);
 render();
+
+initSession((restored) => {
+  ui.restored = restored;
+  render();
+  // The first click or key press lets the page play sound again
+  const onFirstUse = () => {
+    if (navigator.userActivation?.isActive === false) return; // Escape, for one, doesn't count
+    removeEventListener("pointerup", onFirstUse, true);
+    removeEventListener("keydown", onFirstUse, true);
+    ui.restored = null;
+    rearmAlarm();
+    renderGuide(); // only the line: redrawing the buttons here would swallow the click
+  };
+  addEventListener("pointerup", onFirstUse, true);
+  addEventListener("keydown", onFirstUse, true);
+});

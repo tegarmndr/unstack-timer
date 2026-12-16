@@ -12,4 +12,5 @@ export const STORAGE_KEYS = {
   helpSeen: "unstuck-help-seen",
   palette: "unstuck-palette",
   lang: "unstuck-lang",
+  session: "unstuck-session",
 };

@@ -9,7 +9,7 @@ import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
-import { S, doneIn, doneTotal, extLabel, findProblem, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
+import { S, doneIn, doneTotal, elapsed, extLabel, findProblem, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
 import { timesUp } from "./timer.js";
 
 /** 24-hour "16:54:47" in every language (some locales would use dots). */
@@ -231,7 +231,9 @@ function renderSummary(now) {
       const label = isRest ? t("log.rest", { n: ++r }) : t("log.work", { n: ++w });
       const range = `${hm(b.start)} – ${b.end ? hm(b.end) : t("log.now")}`;
       const note = isRest ? (b.end === null ? t("log.now") : "") : tally(doneIn(b), solvedIn(b), true);
-      const extra = b.extraMin ? `<span class="muted">${t("log.extra", { min: b.extraMin })}</span>` : "";
+      const extra =
+        (b.extraMin ? `<span class="muted">${t("log.extra", { min: b.extraMin })}</span>` : "") +
+        (b.away ? `<span class="muted">${t("log.away", { time: hms(b.away) })}</span>` : "");
       return `<div class="row ${isRest ? "rest" : ""}">
         <div><span class="label">${label}</span><span class="muted">${range}</span></div>
         <div><span class="dur mono" data-dur></span><span class="muted">${note}</span>${extra}</div>
@@ -243,7 +245,7 @@ function renderSummary(now) {
   // Durations and names are filled in after, in the order drawn: each block, then its problems
   const timed = S.blocks.flatMap((b) => [b, ...(b.problems ?? [])]);
   $("rows").querySelectorAll("[data-dur]").forEach((el, i) => {
-    el.textContent = hms((timed[i].end ?? now) - timed[i].start);
+    el.textContent = hms(elapsed(timed[i], now));
   });
   $("rows").querySelectorAll("[data-problem]").forEach((input) => {
     const { name } = findProblem(Number(input.dataset.problem));

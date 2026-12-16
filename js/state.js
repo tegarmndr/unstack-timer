@@ -23,19 +23,24 @@ export const ui = {
   settingsOpen: false,
   logOpen: false,
   helpOpen: false,
+  restored: null, // { timeAway } after a session was put back, until the first click or key press
 };
 
-export const workBlock = (start) => ({ type: "work", start, end: null, problems: [], extraMin: 0 });
+/** away: time the page was closed for long, which doesn't count (see session.js). */
+export const workBlock = (start) => ({ type: "work", start, end: null, away: 0, problems: [], extraMin: 0 });
 export const restBlock = (start) => ({ type: "rest", start, end: null });
 
 /** end is null while it's being worked on; round is the last one reached; name is "" until it's given one. */
-export const newProblem = (n, start) => ({ n, name: "", start, end: null, round: 1, solved: false });
+export const newProblem = (n, start) => ({ n, name: "", start, end: null, away: 0, round: 1, solved: false });
 
 export const openBlock = () => S.blocks[S.blocks.length - 1];
 export const openProblem = () => openBlock().problems.at(-1);
 
+/** How long a block or a problem took, so far if it's still open. */
+export const elapsed = (x, now) => (x.end ?? now) - x.start - (x.away ?? 0);
+
 export const sumBlocks = (type, now) =>
-  S.blocks.filter((b) => b.type === type).reduce((sum, b) => sum + ((b.end ?? now) - b.start), 0);
+  S.blocks.filter((b) => b.type === type).reduce((sum, b) => sum + elapsed(b, now), 0);
 
 export const findProblem = (n) => S.blocks.flatMap((b) => b.problems ?? []).find((p) => p.n === n);
 

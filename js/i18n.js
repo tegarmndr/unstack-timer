@@ -125,6 +125,7 @@ const en = {
   "log.solvedInRound": "Solved · round {round}",
   "log.now": "now",
   "log.extra": "+{min} min extra time",
+  "log.away": "{time} away, not counted",
   "log.empty": "Your session history appears here once you start a session.",
 
   // Share
@@ -186,6 +187,11 @@ const en = {
     "Out of rounds. Read the solution in your materials and study it until you could explain it, then press Finish problem. Close to the answer? Think {min} more min.",
   "guide.rest": "Take a break; your work time is paused. Press Back to work when you're ready.",
   "guide.done": "Nice work. Want to keep this summary? Download the image or copy the text first. Done clears it.",
+  // Instead of the line above, right after a session was put back
+  "restored.running": "Welcome back, your round is still running. Click or tap this page so its alarm can ring.",
+  "restored.runningAway":
+    "Welcome back. Your time away isn't counted, and the round goes on from where you left it. Click or tap this page so its alarm can ring.",
+  "restored.away": "Welcome back. Your time away isn't counted.",
 
   // How it works dialog (inline HTML allowed)
   "help.lead": "You bring the problem. Unstuck keeps the time.",
@@ -248,7 +254,8 @@ const en = {
     "<b>Settings</b> changes the length of each round, the theme, the colour (violet, rose, peach, teal or sky) and the language. Your share card uses the colour and language you pick.",
   "help.knowShare":
     "<b>Share</b> a session from its summary, as an image or as text. Pick what the image shows: a summary, every problem, or a timeline. It's made in your browser; nothing is uploaded.",
-  "help.knowTab": "Everything stays in this browser tab. Closing or refreshing it ends the session.",
+  "help.knowTab":
+    "Your session is <b>kept in this browser</b> until you press Done. Refresh or close the tab, and it's there when you come back. The alarm can't ring while the tab is closed. If you're away for long, that isn't counted as work.",
 };
 
 const id = {
@@ -354,6 +361,7 @@ const id = {
   "log.solvedInRound": "Berhasil · ronde {round}",
   "log.now": "sekarang",
   "log.extra": "+{min} menit tambahan",
+  "log.away": "{time} tidak di sini, tidak dihitung",
   "log.empty": "Riwayat sesimu akan muncul di sini setelah kamu memulai sesi.",
 
   "share.topic": "Apa yang kamu latih?",
@@ -411,6 +419,10 @@ const id = {
     "Ronde habis. Baca solusi di materimu dan pelajari sampai kamu bisa menjelaskannya, lalu tekan Selesaikan soal. Hampir dapat? Pikir {min} menit lagi.",
   "guide.rest": "Istirahat dulu; waktu kerjamu dijeda. Tekan Kembali kerja saat kamu siap.",
   "guide.done": "Kerja bagus. Ingin menyimpan ringkasan ini? Unduh gambar atau salin teksnya dulu. Tombol Selesai akan menghapusnya.",
+  "restored.running": "Selamat datang lagi, rondemu masih berjalan. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
+  "restored.runningAway":
+    "Selamat datang lagi. Waktu saat kamu pergi tidak dihitung, rondenya lanjut dari posisi terakhir. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
+  "restored.away": "Selamat datang lagi. Waktu saat kamu pergi tidak dihitung.",
 
   "help.lead": "Kamu yang bawa soalnya. Unstuck yang menghitung waktunya.",
   "help.leadDrill":
@@ -473,7 +485,8 @@ const id = {
     "<b>Pengaturan</b> mengubah durasi setiap ronde, tema, warna (ungu, mawar, persik, toska, atau langit), dan bahasa. Gambar yang kamu bagikan memakai warna dan bahasa yang kamu pilih.",
   "help.knowShare":
     "<b>Bagikan</b> sesi dari ringkasannya, sebagai gambar atau teks. Pilih isi gambarnya: ringkasan, setiap soal, atau linimasa. Gambarnya dibuat di browsermu; tidak ada yang diunggah.",
-  "help.knowTab": "Semuanya tersimpan di tab browser ini. Menutup atau me-refresh tab akan mengakhiri sesi.",
+  "help.knowTab":
+    "Sesimu <b>tersimpan di browser ini</b> sampai kamu menekan Selesai. Refresh atau tutup tab-nya, dan sesimu masih ada saat kamu kembali. Alarm tidak bisa berbunyi selama tab tertutup. Kalau kamu pergi lama, waktunya tidak dihitung sebagai waktu kerja.",
 };
 
 export const STRINGS = { en, id };
