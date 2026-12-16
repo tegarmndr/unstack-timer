@@ -16,7 +16,7 @@ const en = {
   "help.new": "New",
   "help.title": "How it works",
   "help.gotIt": "Got it",
-  "help.langNote": "You can change the language any time in Settings.",
+  "help.langNote": "You can change the language and theme any time in Settings.",
 
   // Timer card
   "top.session": "Session",
@@ -243,7 +243,7 @@ const id = {
   "help.new": "Baru",
   "help.title": "Cara pakai",
   "help.gotIt": "Mengerti",
-  "help.langNote": "Bahasa bisa diganti kapan saja di Pengaturan.",
+  "help.langNote": "Bahasa dan tema bisa diganti kapan saja di Pengaturan.",
 
   "top.session": "Sesi",
   "top.paused": " · dijeda",

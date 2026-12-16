@@ -379,7 +379,9 @@ button.link:active {
 
 .help-foot {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 14px 24px;
   border-top: 1px solid var(--line);
 }
@@ -1016,7 +1018,7 @@ body.alarm {
     padding-inline: 18px;
   }
 
-  .help-foot button {
+  .help-foot .b-primary {
     flex: 1;
   }
 }
