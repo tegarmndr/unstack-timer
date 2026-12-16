@@ -1,7 +1,8 @@
 name: Deploy
 
 # Builds the site with cache-busted asset URLs (scripts/build-site.py) and publishes it to
-# GitHub Pages. Pull requests only build, to catch a broken build before it reaches main.
+# GitHub Pages, once the tests pass. Pull requests only build and test, to catch mistakes before
+# they reach main.
 
 on:
   push:
@@ -32,9 +33,19 @@ jobs:
         with:
           path: _site
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run the tests
+        run: npm test
+
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [build, test]
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -7,7 +7,7 @@
 1. Branch off `main`: `git switch -c feat/short-name`
 2. Commit using [Conventional Commits](#commit-messages).
 3. Push and open a PR. Fill in the template.
-4. Keep it to [one scope](#one-pr-one-scope). Wait for the **conventional-commits** check to pass, and resolve any review threads.
+4. Keep it to [one scope](#one-pr-one-scope). Wait for the **conventional-commits**, **build** and **test** checks to pass, and resolve any review threads.
 5. **Squash and merge.** The PR title becomes the single commit on `main`.
 
 Direct pushes, force pushes and deleting `main` are blocked for everyone, admins included.
@@ -120,6 +120,26 @@ git config core.hooksPath .githooks
 
 The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR.
 
+## Tests
+
+```sh
+npm test
+```
+
+They use Node's own test runner (20.11 or later), so there's nothing to install. CI runs them on every
+PR, and a push to `main` is only deployed if they pass.
+
+| File                   | Covers                                                                    |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `test/timer.test.js`   | What each button does, rounds, work and rest time                         |
+| `test/session.test.js` | Keeping the session, putting it back, time away, two tabs, damaged data   |
+| `test/i18n.test.js`    | Every language has every text, and every text that's asked for exists     |
+| `test/format.test.js`  | Countdown and durations                                                   |
+
+`test/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
+timer and the share images still need a look in a real browser. When you fix a bug in the timer or the
+saved session, add a test that fails without the fix.
+
 ## Releasing
 
 Releases are cut from `main` after the PRs for them are merged. Each one is a GitHub release with a
@@ -167,7 +187,7 @@ Start from [`.github/release-notes-template.md`](.github/release-notes-template.
 
 Every push to `main` runs the **Deploy** workflow: `scripts/build-site.py` copies the app into
 `_site` and adds `?v=<hash of the file>` to every CSS, JS and SVG reference (JS modules through an
-import map), then the workflow publishes `_site` to GitHub Pages. GitHub Pages lets browsers cache
+import map), then the workflow publishes `_site` to GitHub Pages if the [tests](#tests) pass. GitHub Pages lets browsers cache
 files for 10 minutes; the hashes make sure a new `index.html` never loads an old stylesheet or script.
 Nothing in the repo needs a version number, and pull requests run the same build to catch mistakes.
 

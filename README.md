@@ -112,6 +112,7 @@ js/share.js       sharing a session: what to say, the share sheet, download and 
 js/cards.js       draws the share images
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
+test/             tests for the timer, the saved session and the texts
 scripts/          commit checks, and the build that versions asset URLs for GitHub Pages
 ```
 
@@ -126,6 +127,8 @@ python3 -m http.server 5500 --bind 127.0.0.1
 Then open [http://localhost:5500](http://localhost:5500). The Live Server extension for VS Code works too. The mini timer needs `localhost` or HTTPS.
 
 `--bind 127.0.0.1` keeps the server on your own computer. Without it, `http.server` also answers other devices on the same network (a café or office Wi-Fi, say), and they could browse the project folder for as long as it runs.
+
+The tests need [Node.js](https://nodejs.org) 20.11 or later and nothing to install: `npm test`.
 
 ## Contributing
 
