@@ -93,6 +93,7 @@ Plain HTML, CSS and JavaScript modules, with no build step and no dependencies:
 ```
 index.html        markup
 favicon.svg       the logo: tab icon, page header and mini timer
+link-preview.jpg  the image shown for a link to Unstuck, drawn by scripts/link-preview.html
 css/tokens.css    colours and fonts
 css/app.css       the main page
 css/mini.css      the mini timer window
@@ -113,7 +114,7 @@ js/cards.js       draws the share images
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 test/             tests for the timer, the saved session and the texts
-scripts/          commit checks, and the build that versions asset URLs for GitHub Pages
+scripts/          commit checks, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
 It uses JavaScript modules, so it has to be served over HTTP rather than opened as a file.

@@ -3,7 +3,7 @@
 
 GitHub Pages lets browsers cache every file for 10 minutes. After a deploy, a browser can then pair
 the new index.html with an old CSS or JS file. This copies the app into an output folder and appends
-?v=<hash of the file's contents> to every reference to a CSS, JS or SVG file, so a new index.html
+?v=<hash of the file's contents> to every reference to a CSS, JS, SVG or JPEG file, so a new index.html
 always loads the files that belong to it. JS modules import each other with plain relative paths;
 an import map in index.html points each of them at its versioned URL.
 
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["index.html", "favicon.svg", "LICENSE.md"]
+FILES = ["index.html", "favicon.svg", "link-preview.jpg", "LICENSE.md"]
 DIRS = ["css", "js"]
 
 
@@ -64,6 +64,8 @@ def main(out: Path) -> None:
             f'<link rel="preload" href="{v("css/mini.css")}" as="style">')
     replace(index, '<link rel="icon" type="image/svg+xml" href="favicon.svg">',
             f'<link rel="icon" type="image/svg+xml" href="{v("favicon.svg")}">')
+    # A new image gets a new address, so apps that kept the old one fetch it again
+    replace(index, 'unstuck/link-preview.jpg">', f'unstuck/{v("link-preview.jpg")}">')
     # Every <img src="favicon.svg"> (header logo, language dialog)
     text = index.read_text()
     if 'src="favicon.svg"' not in text:
