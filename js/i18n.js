@@ -16,6 +16,7 @@ const en = {
   "help.new": "New",
   "help.title": "How it works",
   "help.gotIt": "Got it",
+  "help.langNote": "You can change the language any time in Settings.",
 
   // Timer card
   "top.session": "Session",
@@ -229,6 +230,7 @@ const id = {
   "help.new": "Baru",
   "help.title": "Cara pakai",
   "help.gotIt": "Mengerti",
+  "help.langNote": "Bahasa bisa diganti kapan saja di Pengaturan.",
 
   "top.session": "Sesi",
   "top.paused": " · dijeda",
@@ -418,30 +420,27 @@ const id = {
 export const STRINGS = { en, id };
 export const LANGUAGES = ["en", "id"];
 
-// English unless "id" was chosen; index.html sets <html lang> from the same key before the page paints.
-// The key is stored once the visitor picks a language (the first visit asks), so it also tells us
-// whether they've been asked.
 const STORAGE_KEY = STORAGE_KEYS.lang;
+
+/** Indonesian if it's anywhere in the browser's language list, otherwise English. */
+function browserLanguage() {
+  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+  return preferred.some((l) => /^(id|in)\b/i.test(l)) ? "id" : "en";
+}
+
+// The language the visitor picked, or the browser's until they pick one. Only a pick is stored.
 let lang = (() => {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "id" ? "id" : "en";
-  } catch (e) {
-    return "en";
-  }
+    const picked = localStorage.getItem(STORAGE_KEY);
+    if (LANGUAGES.includes(picked)) return picked;
+  } catch (e) {}
+  return browserLanguage();
 })();
 export const currentLanguage = () => lang;
 
 const listeners = [];
 /** Called after the language changes, so the page can re-render its dynamic text. */
 export const onLanguageChange = (fn) => listeners.push(fn);
-
-export function hasChosenLanguage() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) !== null;
-  } catch (e) {
-    return true; // no storage: don't ask on every visit
-  }
-}
 
 /** Applies a language; remember: false applies it without counting as the visitor's choice. */
 export function setLanguage(next, { remember = true } = {}) {
