@@ -40,6 +40,53 @@ Scopes we use:
 
 Add a new scope here when a new part of the app appears, rather than stretching an existing one.
 
+## Project layout
+
+```
+index.html        markup
+favicon.svg       the logo: tab icon, page header and mini timer
+link-preview.jpg  the image shown for a link to Unstuck, drawn by scripts/link-preview.html
+fonts/            Inter and JetBrains Mono, with their licences (SIL Open Font License)
+css/tokens.css    colours and fonts
+css/app.css       the main page
+css/mini.css      the mini timer window
+js/main.js        entry point: wires up clicks and starts the clock
+js/state.js       the session: work and rest blocks, counts
+js/session.js     keeps the session in the browser and puts it back
+js/timer.js       what each button does; rounds starting and ending
+js/render.js      draws the page and the mini timer from the state
+js/rounds.js      round durations and their panel
+js/mini.js        the picture-in-picture mini timer
+js/alarm.js       alarm sound and notifications
+js/theme.js       System / Light / Dark
+js/config.js      defaults: round names and lengths, extra time, storage keys
+js/format.js      time formatting helpers
+js/help.js        the line under the buttons and the How it works guide
+js/share.js       sharing a session: what to say, the share sheet, download and copy
+js/cards.js       draws the share images
+js/i18n.js        every piece of text the app shows, by language
+js/icons.js       button icons
+test/             tests for the timer, the saved session and the texts
+scripts/          commit checks, the link preview image, and the build that versions asset URLs for GitHub Pages
+```
+
+The modules have to be served over HTTP, not opened as files, and the mini timer needs `localhost` or
+HTTPS. See [Running locally](README.md#running-locally). `--bind 127.0.0.1` keeps that server on your own
+computer, so others on the same network can't browse the folder.
+
+### What's stored
+
+Everything is in the visitor's own `localStorage`:
+
+| Key | Contents | When it's stored |
+| --- | --- | --- |
+| `unstuck-theme` | Theme choice | Only if you pick Light or Dark |
+| `unstuck-rounds` | Round 1–3 durations | Only if they differ from the defaults |
+| `unstuck-palette` | Colour palette | Only if you pick one other than Violet |
+| `unstuck-lang` | Language | Only if you pick one; until then it follows your browser |
+| `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
+| `unstuck-session` | The current session: its times, results and the names you gave to problems | From **Start session** until **Done** |
+
 ## Text in the app
 
 Every piece of text the app shows lives in `js/i18n.js`, keyed by name: buttons, labels, the guide,
