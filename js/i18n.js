@@ -85,6 +85,7 @@ const en = {
 
   // Small print at the bottom of the page
   notAi: "Unstuck is not an AI and can't answer problems for you. It's only a timer.",
+  sourceCode: "Source code on GitHub",
 
   // Settings
   "settings.title": "Settings",
@@ -303,6 +304,7 @@ const id = {
   "bar.mini": "Timer mini",
 
   notAi: "Unstuck bukan AI dan tidak bisa menjawab soal untukmu. Ini hanya timer.",
+  sourceCode: "Kode sumber di GitHub",
 
   "settings.title": "Pengaturan",
   "settings.rounds": "Durasi ronde",
