@@ -9,7 +9,8 @@ import { S } from "./state.js";
 
 // Bump when the guide gains something returning visitors should notice; the link then shows "New".
 // 1: first guide. 2: sharing a session. 3: colour palettes. 4: Bahasa Indonesia.
-const HELP_VERSION = 4;
+// 5: Unstuck only keeps time; the guide says what you may open in each round.
+const HELP_VERSION = 5;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {
@@ -58,7 +59,7 @@ function guideText() {
 function helpHtml() {
   const [r1, r2, r3] = roundMin;
   const min = EXTRA_MIN;
-  const hintRow = (name) => `
+  const levelRow = (name) => `
         <tr>
           <th><b>${t(`help.${name}`)}</b><span>${t(`help.${name}What`)}</span></th>
           <td>${t(`help.${name}General`)}</td>
@@ -77,11 +78,11 @@ function helpHtml() {
     </section>
 
     <section class="sec">
-      <h3>${t("help.hintsTitle")}</h3>
-      <p>${t("help.hintsIntro")}</p>
+      <h3>${t("help.openTitle")}</h3>
+      <p>${t("help.openIntro")}</p>
       <table class="hints">
         <thead><tr><th></th><th>${t("help.colGeneral")}</th><th>${t("help.colCoding")}</th></tr></thead>
-        <tbody>${hintRow("smallHint")}${hintRow("biggerHint")}${hintRow("solution")}
+        <tbody>${levelRow("round2")}${levelRow("round3")}${levelRow("afterRounds")}
         </tbody>
       </table>
     </section>

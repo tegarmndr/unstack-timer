@@ -5,7 +5,7 @@
 import { EXTRA_MIN } from "./config.js";
 import { $, clamp01, hm, hms, mmss, tzName, tzOffset } from "./format.js";
 import { renderGuide, renderHelp } from "./help.js";
-import { roundName, t } from "./i18n.js";
+import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
@@ -40,8 +40,8 @@ function buttonsFor(compact) {
     case "timesup": {
       const more = b("extend", t(compact ? "btn.thinkMoreShort" : "btn.thinkMore", { min: EXTRA_MIN }), "ghost", "clock");
       if (S.round < 3) {
-        const hint = t(compact ? "btn.hintShort" : S.round === 1 ? "btn.smallHint" : "btn.biggerHint");
-        return b("nextHint", hint, "warn", "bulb") + more + b("solved", t("btn.solved"), "ok", "check");
+        const next = t(compact ? "btn.nextRoundShort" : "btn.nextRound", { round: S.round + 1 });
+        return b("nextRound", next, "warn", "next") + more + b("solved", t("btn.solved"), "ok", "check");
       }
       return more + b("finish", t("btn.finish"), "primary", "flag");
     }
@@ -59,8 +59,8 @@ function renderPips() {
     const n = i + 1;
     const done = S.round > n || (S.round === n && S.state === "timesup");
     const cur = S.round === n && S.state === "running";
-    const text = t("pip", { n, name: roundName(i), ext: cur ? extLabel() : "" });
-    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}">${text}</span>`;
+    const time = t("pip.time", { min: roundMin[i], ext: cur ? extLabel() : "" });
+    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}"><small>${t("pip.round", { n })}</small>${time}</span>`;
   }).join("");
 }
 
@@ -90,7 +90,6 @@ export function render() {
 
 /** Countdown text, label under it, ring fill (0–1) and the label above the ring, for the current state. */
 function timerView(now) {
-  const name = S.round ? roundName(S.round - 1) : ""; // no round before the first problem
   const problem = t("top.problem", { problem: S.problemNo, round: S.round });
   switch (S.state) {
     case "idle":
@@ -107,7 +106,7 @@ function timerView(now) {
       return {
         left,
         cd: mmss(left),
-        phase: t("phase.round", { round: S.round, name, ext: extLabel() }),
+        phase: t("phase.round", { round: S.round, ext: extLabel() }),
         frac: left / S.roundTotal,
         label: problem,
       };
@@ -166,13 +165,12 @@ export function tick() {
 
 function tickMini(v, work) {
   const d = mini.document;
-  const name = S.round ? roundName(S.round - 1) : ""; // no round before the first problem
   d.getElementById("mSession").textContent =
     S.state === "idle" ? "" : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
   d.getElementById("mCd").textContent = v.cd;
   d.getElementById("mStatus").textContent =
     S.state === "running"
-      ? t("mini.round", { round: S.round, name, ext: extLabel() })
+      ? t("mini.round", { round: S.round, ext: extLabel() })
       : S.state === "timesup"
         ? t(S.round < 3 ? "mini.timesUp" : "mini.outOfRounds", { round: S.round })
         : S.state === "rest"
