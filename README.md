@@ -2,7 +2,12 @@
 
 **A timer for your own practice problems.**
 
-You bring the problem, Unstuck keeps the time. It works for coding challenges, maths, physics, language drills, anything you learn by solving exercises. You work on your problem alone first; when the time is up and you are still stuck, Unstuck tells you when you may open a little more of your own materials, step by step, so every study session keeps moving.
+You bring the problem, Unstuck keeps the time. It's a timer for drilling problems one after another, with discipline, so one problem doesn't eat your whole study time: coding challenges, maths, physics, language drills, anything you learn by solving exercises.
+
+1. **Get your problem ready** from a book, course or practice site.
+2. **Start the timer and leave it.** Focus on your problem; no need to watch the clock.
+3. **Alarm ringing? Come back.** Solved it, or still stuck? Press one button and carry on. Each round, you may open a little more of your own materials.
+4. **Still stuck after 3 rounds? Look at the answer** in the book or site your problem came from. Study it, then take the next problem.
 
 **There are no problems, hints or answers inside Unstuck.** It isn't an AI helper; it only keeps time. Everything comes from your own materials, a little more each round:
 
