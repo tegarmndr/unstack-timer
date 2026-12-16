@@ -99,6 +99,7 @@ h1 {
 
 .tagline {
   margin-top: 4px;
+  text-wrap: balance; /* no single word left on the last line */
   font-size: 12px;
   color: var(--muted);
 }
