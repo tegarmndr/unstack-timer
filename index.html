@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Unstuck · A practice timer, 3 rounds a problem.
+  Unstuck · A timer for your own practice problems.
   Copyright (c) 2026 Tegar Mandiri · https://github.com/tegarmndr/unstuck
   Licensed under the PolyForm Noncommercial License 1.0.0:
   https://polyformproject.org/licenses/noncommercial/1.0.0
@@ -11,7 +11,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Unstuck: a timer for practice problems, 3 rounds a problem. It only keeps time; your problems and answers come from your own materials.">
+<meta name="description" content="Unstuck: a timer for your own practice problems. You bring the problem, Unstuck keeps the time. There are no problems, hints or answers inside.">
 <title>Unstuck</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>
@@ -38,7 +38,7 @@
       <div>
         <h1>Unstuck</h1>
         <div class="tagline">
-          <span data-i18n="tagline">A practice timer, 3 rounds a problem.</span>
+          <span data-i18n="tagline">A timer for your own practice problems.</span>
           <button type="button" class="link" data-action="openHelp" id="helpBtn"
             aria-haspopup="dialog"><span data-i18n="help.link">How it works</span><span class="new" id="helpNew" data-i18n="help.new" hidden>New</span></button>
         </div>
@@ -55,7 +55,7 @@
     <section class="card main">
       <div class="topline">
         <span><span data-i18n="top.session">Session</span> <strong class="mono" id="session">00:00:00</strong><span id="sessionNote"></span></span>
-        <span id="problemLabel">No active problem</span>
+        <span id="problemLabel">Timer not started</span>
       </div>
       <div class="ring">
         <svg width="248" height="248" viewBox="0 0 248 248" aria-hidden="true">
