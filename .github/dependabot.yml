@@ -1,0 +1,19 @@
+# Opens a PR when an action used in .github/workflows has a new version. The actions are pinned to exact
+# commits, so nothing new runs here until such a PR is merged.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Skip versions from the last week, in case one turns out to be broken or compromised
+    cooldown:
+      default-days: 7
+    # One PR for all of them
+    groups:
+      actions:
+        patterns: ["*"]
+    # Makes the title a Conventional Commit: "ci(repo): bump ..."
+    commit-message:
+      prefix: "ci(repo)"

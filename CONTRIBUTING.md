@@ -191,5 +191,9 @@ import map), then the workflow publishes `_site` to GitHub Pages if the [tests](
 files for 10 minutes; the hashes make sure a new `index.html` never loads an old stylesheet or script.
 Nothing in the repo needs a version number, and pull requests run the same build to catch mistakes.
 
+The actions in `.github/workflows` are pinned to exact commits, with the version in a comment, because a
+tag can be moved to other code. Dependabot opens one PR a month with the updates. `deploy` doesn't run on
+PRs, so after merging one, check that the deploy succeeded. Pin any new action the same way.
+
 If you add a new CSS or JS file that `index.html` or another file references by path, add it to
 `scripts/build-site.py`; the build fails if `index.html` is left with an unversioned reference.
