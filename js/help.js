@@ -74,7 +74,9 @@ function helpHtml() {
   return `
     <section class="sec">
       <p class="lead">${t("help.lead")}</p>
-      <ol class="steps">${items("help.lead1", "help.lead2", "help.lead3")}</ol>
+      <p>${t("help.leadDrill")}</p>
+      <ol class="steps">${items("help.lead1", "help.lead2", "help.lead3", "help.lead4")}</ol>
+      <p>${t("help.leadKeep")}</p>
       <p class="note">${t("help.leadNote")}</p>
       <p>${t("help.problem")}</p>
     </section>

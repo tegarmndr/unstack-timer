@@ -156,7 +156,8 @@ const en = {
   "guide.ready":
     "Take one problem from your book, course or practice site, then press Start timer. Work on it alone for {r1} min first. Need a break? Rest pauses your work time.",
   "guide.extra": "{min} more minutes to finish your idea. Press Solved as soon as you crack it.",
-  "guide.round1": "Work on it alone, with nothing else open. Press Solved as soon as you crack it.",
+  "guide.round1":
+    "The timer is running, so leave it. Work on your problem alone, with nothing else open. Press Solved as soon as you crack it.",
   "guide.round2":
     "Round 2: you may now open your materials (book, notes, the problem's page) for a small nudge, like the topic or a first step. Then keep going on your own.",
   "guide.round3":
@@ -172,9 +173,14 @@ const en = {
 
   // How it works dialog (inline HTML allowed)
   "help.lead": "You bring the problem. Unstuck keeps the time.",
-  "help.lead1": "Pick one problem from your book, course or practice site.",
-  "help.lead2": "Work on it alone until the time is up.",
-  "help.lead3": "Still stuck? Now you may open your book or notes, a little at a time.",
+  "help.leadDrill":
+    "A timer for drilling problems. Work through them one after another, with discipline, so one problem doesn't eat your whole study time.",
+  "help.lead1": "<b>Get your problem ready</b> from a book, course or practice site.",
+  "help.lead2": "<b>Start the timer and leave it.</b> Focus on your problem; no need to watch the clock.",
+  "help.lead3": "<b>Alarm ringing? Come back here.</b> Solved it, or still stuck? Press one button and carry on.",
+  "help.lead4":
+    "<b>Still stuck after 3 rounds? Look at the answer</b> in the book or site your problem came from. Study it, then take the next problem.",
+  "help.leadKeep": "Keep this tab open and your sound on. On a phone, don't lock the screen.",
   "help.leadNote": "There are no problems, hints or answers inside Unstuck.",
   "help.problem":
     "A <b>problem</b> is any one exercise you want to do: a coding challenge, a maths question, a physics exercise, a grammar drill.",
@@ -359,7 +365,8 @@ const id = {
   "guide.ready":
     "Ambil satu soal dari buku, kursus, atau situs latihanmu, lalu tekan Mulai timer. Kerjakan sendiri dulu selama {r1} menit. Butuh jeda? Istirahat menghentikan waktu kerjamu.",
   "guide.extra": "{min} menit lagi untuk menuntaskan idemu. Tekan Berhasil begitu kamu memecahkannya.",
-  "guide.round1": "Kerjakan sendiri, tanpa membuka apa pun. Tekan Berhasil begitu kamu memecahkannya.",
+  "guide.round1":
+    "Timer sudah jalan, tinggalkan saja. Kerjakan soalmu sendiri, tanpa membuka apa pun. Tekan Berhasil begitu kamu memecahkannya.",
   "guide.round2":
     "Ronde 2: sekarang boleh buka materimu (buku, catatan, halaman soal) untuk dorongan kecil, misalnya topiknya atau langkah pertama. Lalu lanjutkan sendiri.",
   "guide.round3":
@@ -374,9 +381,15 @@ const id = {
   "guide.done": "Kerja bagus. Bagikan dari ringkasan di bawah kalau mau, lalu tekan Selesai untuk mulai dari awal.",
 
   "help.lead": "Kamu yang bawa soalnya. Unstuck yang menghitung waktunya.",
-  "help.lead1": "Ambil satu soal dari buku, kursus, atau situs latihanmu.",
-  "help.lead2": "Kerjakan sendiri sampai waktunya habis.",
-  "help.lead3": "Masih buntu? Baru boleh buka buku atau catatanmu, sedikit demi sedikit.",
+  "help.leadDrill":
+    "Timer untuk drilling soal. Kerjakan soal demi soal dengan waktu yang disiplin, supaya satu soal tidak menghabiskan seluruh waktu belajarmu.",
+  "help.lead1": "<b>Siapkan soalmu</b> dari buku, kursus, atau situs latihan.",
+  "help.lead2": "<b>Nyalakan timer, lalu tinggalkan.</b> Fokus saja ke soalmu, tidak perlu melihat jam.",
+  "help.lead3":
+    "<b>Alarm berbunyi? Kembali ke sini.</b> Sudah berhasil, atau masih buntu? Pilih satu tombol, lalu lanjut.",
+  "help.lead4":
+    "<b>Masih buntu setelah 3 ronde? Lihat jawabannya</b> di buku atau situs asal soalmu. Pelajari, lalu lanjut ke soal berikutnya.",
+  "help.leadKeep": "Biarkan tab ini tetap terbuka dan suara menyala. Di HP, jangan kunci layarnya.",
   "help.leadNote": "Di dalam Unstuck tidak ada soal, petunjuk, atau jawaban.",
   "help.problem":
     "<b>Soal</b> adalah satu latihan apa pun yang ingin kamu kerjakan: soal pemrograman, soal matematika, soal fisika, latihan tata bahasa.",
