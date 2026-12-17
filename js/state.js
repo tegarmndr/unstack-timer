@@ -26,6 +26,7 @@ export const ui = {
   helpOpen: false,
   howtoOpen: false,
   showcaseOpen: false,
+  inviteOpen: false,
   askGiveUp: false, // asking whether to stop and see the solution; the round keeps running
   restored: null, // { timeAway } after a session was put back, until the first click or key press
 };

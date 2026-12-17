@@ -8,6 +8,7 @@ import { renderGuide, renderHelp } from "./help.js";
 import { renderHowto } from "./howto.js";
 import { t } from "./i18n.js";
 import { icon } from "./icons.js";
+import { renderInvite } from "./invite.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
 import { renderShowcase } from "./showcase.js";
@@ -79,6 +80,7 @@ export function render() {
   renderHelp(ui.helpOpen);
   renderHowto(ui.howtoOpen);
   renderShowcase(ui.showcaseOpen);
+  renderInvite(ui.inviteOpen);
   renderRoundsPanel(ui.settingsOpen);
   $("actions").innerHTML = buttonsFor(false);
   renderGuide();

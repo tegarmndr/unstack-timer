@@ -2,6 +2,7 @@ import { $ } from "./format.js";
 import { initPopup, isFirstVisit, renderGuide } from "./help.js";
 import { initHowto } from "./howto.js";
 import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
+import { initInvite, inviteActions } from "./invite.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
@@ -12,7 +13,7 @@ import { initShowcase } from "./showcase.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange, rearmAlarm } from "./timer.js";
 
-const allActions = { ...actions, ...shareActions };
+const allActions = { ...actions, ...shareActions, ...inviteActions };
 
 /** One click handler for the page and the mini timer: theme, colour, language and image shape buttons, then data-action buttons. */
 function onClick(e) {
@@ -86,6 +87,10 @@ initPopup($("showcase"), () => {
   allActions.closeShowcase();
   render();
 });
+initPopup($("invite"), () => {
+  allActions.closeInvite();
+  render();
+});
 
 // First visit: open the guide once, so someone who only got the link knows what to do.
 ui.helpOpen = isFirstVisit();
@@ -104,6 +109,7 @@ setInterval(tick, 250);
 render();
 initHowto();
 initShowcase();
+initInvite();
 
 initSession((restored) => {
   ui.restored = restored;

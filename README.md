@@ -60,6 +60,7 @@ Share a session as a summary, a list of problems or a timeline. The images are m
 
 - The alarm rings even when you're in another tab.
 - Your session is still there after a refresh or a closed tab.
+- **Share Unstuck** at the bottom of the page opens WhatsApp, Telegram, X and others with a short text ready.
 - Rest between problems and your work time pauses.
 - If you're away for more than about 30 minutes, that time isn't counted as work.
 
@@ -80,7 +81,7 @@ None of this is specific to coding, so it works for any subject. If you do use i
 
 ## Privacy
 
-There is no account and no tracking, and the page makes no requests to other sites. Your settings and your current session are stored in your own browser. Pressing **Done** deletes the session, after asking you first.
+There is no account and no tracking, and the page makes no requests to other sites. The links under **Share Unstuck** only open when you press them. Your settings and your current session are stored in your own browser. Pressing **Done** deletes the session, after asking you first.
 
 ## Running locally
 
