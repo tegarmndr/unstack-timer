@@ -97,6 +97,16 @@ const en = {
   notAi: "Unstuck is not an AI and can't answer problems for you. It's only a timer.",
   sourceCode: "Source code on GitHub",
 
+  // "Share Unstuck": telling someone about the app
+  "invite.title": "Share Unstuck",
+  "invite.note": "Know someone who gets stuck on hard problems? Send them this.",
+  "invite.text":
+    "Unstuck is a timer for drilling problems without getting stuck. You try first, then look for a hint, then read the solution. It's free and needs no account.",
+  "invite.copy": "Copy text and link",
+  "invite.more": "Other apps",
+  "invite.copyFailed": "Couldn't copy here. Select the text above and copy it yourself.",
+  "invite.shareFailed": "Sharing isn't available here. Try Copy text and link.",
+
   // "What you get": example results
   "showcase.title": "What you get",
   "showcase.open": "See what you get",
@@ -392,6 +402,15 @@ const id = {
 
   notAi: "Unstuck bukan AI dan tidak bisa menjawab soal untukmu. Ini hanya timer.",
   sourceCode: "Kode sumber di GitHub",
+
+  "invite.title": "Bagikan Unstuck",
+  "invite.note": "Punya teman yang sering buntu di soal sulit? Kirim ini ke mereka.",
+  "invite.text":
+    "Unstuck itu timer buat drilling soal, biar tidak buntu di satu soal. Coba dulu sendiri, lalu cari petunjuk, baru baca pembahasannya. Gratis dan tanpa akun.",
+  "invite.copy": "Salin teks dan link",
+  "invite.more": "Aplikasi lain",
+  "invite.copyFailed": "Tidak bisa menyalin di sini. Blok teks di atas, lalu salin sendiri.",
+  "invite.shareFailed": "Fitur bagikan tidak tersedia di sini. Coba Salin teks dan link.",
 
   // "What you get": example results
   "showcase.title": "Yang kamu dapatkan",

@@ -34,7 +34,7 @@ Scopes we use:
 | `ui`    | Main page layout, popups, styles, favicon, tab title      |
 | `theme` | Light / dark / system theme and the colours               |
 | `a11y`  | Accessibility                                             |
-| `share` | Sharing a session as an image or text                     |
+| `share` | Sharing a session as an image or text, and the app itself |
 | `i18n`  | Text in the dictionary and translations                   |
 | `repo`  | Repo rules, CI, templates, contributing docs              |
 
@@ -65,11 +65,12 @@ js/format.js      time formatting helpers
 js/help.js        the line under the buttons and the How it works guide
 js/howto.js       the How to use popup: the user guide
 js/share.js       sharing a session: what to say, the share sheet, download and copy
+js/invite.js      the Share Unstuck popup: links to platforms, copy
 js/cards.js       draws the share images
 js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
-test/             tests for the timer, the saved session, the example session and the texts
+test/             tests for the timer, the saved session, the example session, the share links and the texts
 scripts/          commit checks, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
@@ -191,6 +192,7 @@ PR, and a push to `main` is only deployed if they pass.
 | `test/i18n.test.js`     | Every language has every text, and every text that's asked for exists   |
 | `test/format.test.js`   | Countdown and durations                                                 |
 | `test/showcase.test.js` | The example session in What you get adds up                             |
+| `test/invite.test.js`   | The links in Share Unstuck carry the address and the text               |
 
 `test/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
 timer and the share images still need a look in a real browser. When you fix a bug in the timer or the
