@@ -11,7 +11,7 @@
 
 ![A round in progress, the choices when time is up, and the mini timer](docs/screenshot.png)
 
-Unstuck keeps one hard problem from taking over your study session. You try it on your own for ten minutes. If you're still stuck, you look for a hint, then for the method, and then you read the solution and move on.
+Unstuck keeps one hard problem from taking over your study session. You try it on your own for fifteen minutes. If you're still stuck, you look for a hint, then for the method, and then you read the solution and move on.
 
 It works for anything you learn by doing exercises, like maths, physics, a language or coding. You bring the problems and the materials. Unstuck only keeps the time.
 
@@ -19,8 +19,8 @@ It works for anything you learn by doing exercises, like maths, physics, a langu
 
 | Round | Time | What you can look at |
 | --- | --- | --- |
-| 1 | 10 min | Nothing. Try it on your own. |
-| 2 | 5 min | A hint, like a note in the book or the first step. |
+| 1 | 15 min | Nothing. Try it on your own. |
+| 2 | 10 min | A hint, like a note in the book or the first step. |
 | 3 | 5 min | The method, like a similar worked example, but not the answer. |
 | After that | | The full solution. |
 

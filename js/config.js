@@ -1,4 +1,4 @@
-export const DEFAULT_ROUND_MIN = [10, 5, 5];
+export const DEFAULT_ROUND_MIN = [15, 10, 5];
 export const ROUND_LIMITS = { min: 1, max: 180 };
 export const EXTRA_MIN = 5;
 export const PROBLEM_NAME_MAX = 40;

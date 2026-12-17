@@ -21,9 +21,9 @@ export function exampleBlocks() {
     solved,
   });
   return [
-    { ...workBlock(at(0)), end: at(42), problems: [problem(1, 1, 8, 1), problem(2, 8, 21, 2), problem(3, 21, 41, 3, false)] },
-    { ...restBlock(at(42)), end: at(50) },
-    { ...workBlock(at(50)), end: at(66), problems: [problem(4, 50, 56, 1), problem(5, 56, 65, 1)] },
+    { ...workBlock(at(0)), end: at(57), problems: [problem(1, 1, 8, 1), problem(2, 8, 26, 2), problem(3, 26, 56, 3, false)] },
+    { ...restBlock(at(57)), end: at(65) },
+    { ...workBlock(at(65)), end: at(81), problems: [problem(4, 65, 71, 1), problem(5, 71, 80, 1)] },
   ];
 }
 
@@ -54,7 +54,7 @@ const miniHtml = () => `
   <div class="mini-head"><span><img src="favicon.svg" alt="" width="18" height="18">Unstuck</span>
     <span class="mono">${t("mini.session", { time: hms(3.75 * MIN), paused: "" })}</span></div>
   <div class="mini-status">${t("mini.round", { round: 1, ext: "" })}</div>
-  <div class="mini-time mono">06:27</div>
+  <div class="mini-time mono">11:27</div>
   <div class="mini-bar"><div></div></div>
   <div class="mini-button">${t("btn.solved")}</div>
   <div class="mini-quiet">${t("btn.giveUp")}</div>`;
