@@ -150,6 +150,12 @@ function timerView(now) {
   }
 }
 
+/** Times longer than 00:00 (01:13:00, or 100:00 in a long round) get smaller digits, to stay inside the ring. */
+function showTime(el, time) {
+  el.textContent = time;
+  el.classList.toggle("long", time.length > 5);
+}
+
 export function tick() {
   const now = Date.now();
   $("clock").textContent = clockTime(now);
@@ -166,7 +172,7 @@ export function tick() {
   }
   document.body.classList.toggle("lastmin", S.state === "running" && v.left <= 60000);
 
-  $("countdown").textContent = v.cd;
+  showTime($("countdown"), v.cd);
   $("phase").textContent = v.phase;
   $("problemLabel").textContent = v.label;
   $("ringFg").style.strokeDashoffset = RING_LENGTH * (1 - clamp01(v.frac));
@@ -183,7 +189,7 @@ function tickMini(v, work) {
   const d = mini.document;
   d.getElementById("mSession").textContent =
     S.state === "idle" ? "" : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
-  d.getElementById("mCd").textContent = v.cd;
+  showTime(d.getElementById("mCd"), v.cd);
   d.getElementById("mStatus").textContent = ui.askGiveUp
     ? t("giveUp.askShort")
     : S.state === "running"

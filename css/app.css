@@ -469,6 +469,10 @@ button.link:active {
   line-height: 1;
 }
 
+.countdown.long {
+  font-size: 36px;
+}
+
 .phase {
   max-width: 180px;
   font-size: 13px;
