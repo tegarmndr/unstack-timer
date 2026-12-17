@@ -1,9 +1,10 @@
 // Every piece of text the app shows, by language. English is the default and the fallback.
 //
 // t(key, vars) looks a key up in the current language: a string with {placeholders}, or a function of
-// vars for text that depends on numbers. Keys under "help." may contain inline HTML (<b>, <i>); they
-// are our own strings, never user input. Static text in index.html carries data-i18n="key" (text) or
-// data-i18n-attr="attr:key;attr:key" (attributes) and is filled in by applyStatic().
+// vars for text that depends on numbers. Keys under "help." and "howto." may contain inline HTML
+// (<b>, <i>); they are our own strings, never user input. Static text in index.html carries
+// data-i18n="key" (text) or data-i18n-attr="attr:key;attr:key" (attributes) and is filled in by
+// applyStatic().
 
 import { STORAGE_KEYS } from "./config.js";
 
@@ -286,6 +287,7 @@ const en = {
   "howto.nextRound": "You're stuck. In the next round you can look up a little more.",
   "howto.thinkMore": "You're close. You can use it more than once.",
   "howto.solvedLate": "You have the answer.",
+  "howto.giveUpLate": "You'd rather skip the rounds that are left and read the solution now.",
   "howto.finish": "Shown after round 3, or after <b>See the solution</b>. Read the solution first, then press it to go on.",
   "howto.betweenTitle": "4. Between problems",
   "howto.nextProblem": "You're ready for the next problem. It starts at round 1 again.",
@@ -575,6 +577,7 @@ const id = {
   "howto.nextRound": "Kamu buntu. Di ronde berikutnya kamu boleh melihat sedikit lebih banyak.",
   "howto.thinkMore": "Sudah hampir ketemu. Boleh dipakai lebih dari sekali.",
   "howto.solvedLate": "Jawabannya sudah ketemu.",
+  "howto.giveUpLate": "Kamu ingin melewati sisa rondenya dan langsung baca pembahasannya.",
   "howto.finish": "Muncul setelah ronde 3, atau setelah <b>Lihat pembahasan</b>. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
   "howto.betweenTitle": "4. Di antara soal",
   "howto.nextProblem": "Kamu siap untuk soal berikutnya. Soal baru mulai lagi dari ronde 1.",
