@@ -37,6 +37,7 @@ const howtoHtml = () => `
       [t("btn.nextRound", { round: 2 }), "howto.nextRound"],
       [t("btn.thinkMore", { min: EXTRA_MIN }), "howto.thinkMore"],
       [t("btn.solved"), "howto.solvedLate"],
+      [t("btn.giveUp"), "howto.giveUpLate"],
       [t("btn.finish"), "howto.finish"],
     )}
   </section>
