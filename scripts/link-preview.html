@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Draws link-preview.jpg, the image chat apps and social networks show for a link to Unstuck.
-  Run it again when the logo, the default colours or the tagline change:
+  Run it again when the logo, the default colours, the round lengths or the tagline change:
   serve the repo (see "Running locally" in README.md), open /scripts/link-preview.html, press Download,
   and replace link-preview.jpg in the repo's root. It isn't part of the published site.
 -->
@@ -72,7 +72,7 @@ ctx.drawImage(logo, LEFT - 11, 72, 80, 80); // the logo has a margin of its own
 text("Unstuck", LEFT + 84, 128, `700 46px ${SANS}`, colour("--text"));
 ctx.font = `700 64px ${SANS}`;
 wrap(STRINGS.en.tagline, 590).forEach((line, i) => text(line, LEFT, 254 + i * 76, `700 64px ${SANS}`, colour("--text")));
-text("You bring the problems. It keeps the time.", LEFT, 478, `500 28px ${SANS}`, colour("--muted"));
+text("Try first, then a hint, then the solution.", LEFT, 478, `500 28px ${SANS}`, colour("--muted"));
 text(APP_URL.replace(/^https?:\/\/|\/$/g, ""), LEFT, 556, `600 28px ${SANS}`, colour("--accent"));
 
 // Right: the timer during round 1, with a quarter of it gone
