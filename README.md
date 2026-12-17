@@ -60,7 +60,7 @@ Share a session as a summary, a list of problems or a timeline. The images are m
 
 - The alarm rings even when you're in another tab.
 - Your session is still there after a refresh or a closed tab.
-- **Share Unstuck** at the bottom of the page opens WhatsApp, Telegram, X and others with a short text ready.
+- **Share Unstuck** at the bottom of the page opens WhatsApp, Telegram, X and others with a short text ready. You can also share it as an image.
 - Rest between problems and your work time pauses.
 - If you're away for more than about 30 minutes, that time isn't counted as work.
 

@@ -293,9 +293,21 @@
       <button type="button" class="b-ghost" data-action="copyInvite" data-i18n="invite.copy">Copy text and link</button>
       <button type="button" class="b-ghost" data-action="shareInvite" id="inviteMore" data-i18n="invite.more" hidden>Other apps</button>
     </div>
-    <p id="inviteStatus" aria-live="polite"></p>
+    <section class="invite-image">
+      <img id="inviteImage" alt="" width="90" height="160">
+      <div>
+        <h3 data-i18n="invite.asImage">Share as an image</h3>
+        <p class="muted" data-i18n="invite.asImageNote">Sized for stories and statuses. The address on it can't be tapped, so add the link too.</p>
+        <div class="share-actions">
+          <button type="button" class="b-ghost" data-action="shareInviteImage" id="inviteImageShare" data-i18n="share.share" hidden>Share</button>
+          <button type="button" class="b-ghost" data-action="downloadInvite" data-i18n="share.download">Download image</button>
+          <button type="button" class="b-ghost" data-action="copyInviteLink" data-i18n="invite.copyLink">Copy link</button>
+        </div>
+      </div>
+    </section>
   </div>
   <div class="help-foot end">
+    <p id="inviteStatus" aria-live="polite"></p>
     <button type="button" class="b-primary" data-action="closeInvite" data-i18n="showcase.close">Close</button>
   </div>
 </dialog>

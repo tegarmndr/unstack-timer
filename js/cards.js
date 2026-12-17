@@ -1,7 +1,8 @@
 // Draws the share cards on a canvas, in the page's current colours. A format decides the card's shape
-// and which parts of the session are on it.
+// and which parts of the session are on it. Also draws the image that invites people to Unstuck.
 
-import { APP_URL } from "./config.js";
+import { APP_URL, DEFAULT_ROUND_MIN } from "./config.js";
+import { mmss } from "./format.js";
 import { locale, t } from "./i18n.js";
 
 const SANS = "Inter, system-ui, sans-serif";
@@ -10,10 +11,12 @@ const WIDTH = 1080;
 const PAD = 88;
 const INNER = WIDTH - PAD * 2;
 
+const STORY = { height: 1920, margin: [220, 260] };
+
 /** margin: space above the header and below the footer; a story's is larger, as apps put buttons there. */
 const FORMATS = {
   summary: { height: 1350, margin: [PAD, PAD], draw: drawSummary },
-  problems: { height: 1920, margin: [220, 260], draw: drawProblems },
+  problems: { ...STORY, draw: drawProblems },
   timeline: { height: 1080, margin: [72, 72], draw: drawTimeline },
 };
 export const CARD_FORMATS = Object.keys(FORMATS);
@@ -78,8 +81,33 @@ function fitRows(items, rows) {
 }
 
 /** Draws the card for a session (see sessionStats in share.js) and returns it as a PNG. */
-export async function drawCard(format, s) {
+export function drawCard(format, s) {
   const { height, margin, draw } = FORMATS[format];
+  return drawImage(height, (ctx, p, logo) => {
+    const date = new Date(s.date).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
+    drawHeader(ctx, p, logo, margin[0], date);
+    drawFooter(ctx, p, height - margin[1]);
+    // What's left between the header and the footer
+    draw(ctx, p, s, margin[0] + 88 + 40, height - margin[1] - 130);
+  });
+}
+
+/** Draws the story that invites people to Unstuck and returns it as a PNG. */
+export const drawInvite = () =>
+  drawImage(STORY.height, (ctx, p, logo) => {
+    const [top, bottom] = [STORY.margin[0], STORY.height - STORY.margin[1]];
+    drawHeader(ctx, p, logo, top);
+    drawPitch(ctx, p, top + 88 + 40, bottom - 150);
+    ctx.fillStyle = p.muted;
+    ctx.font = `500 36px ${SANS}`;
+    ctx.fillText(t("invite.imageFree"), PAD, bottom - 84);
+    ctx.fillStyle = p.accent;
+    ctx.font = `600 50px ${SANS}`;
+    ctx.fillText(address(), PAD, bottom - 16);
+  });
+
+/** Sets up a canvas with the fonts, the logo and the background, has `paint` fill it, and returns a PNG. */
+async function drawImage(height, paint) {
   const c = Object.assign(document.createElement("canvas"), { width: WIDTH, height });
   const ctx = c.getContext("2d");
   const p = palette();
@@ -92,10 +120,7 @@ export async function drawCard(format, s) {
   await logo.decode().catch(() => {});
 
   drawBackground(ctx, p, height);
-  drawHeader(ctx, p, logo, s, margin[0]);
-  drawFooter(ctx, p, height - margin[1]);
-  // What's left between the header and the footer
-  draw(ctx, p, s, margin[0] + 88 + 40, height - margin[1] - 130);
+  paint(ctx, p, logo);
 
   return new Promise((resolve) => c.toBlob(resolve, "image/png"));
 }
@@ -111,8 +136,8 @@ function drawBackground(ctx, p, height) {
   ctx.fillRect(0, 0, WIDTH, height);
 }
 
-/** Logo, name, date */
-function drawHeader(ctx, p, logo, s, y) {
+/** Logo, name, and a date on the right if there is one */
+function drawHeader(ctx, p, logo, y, date = "") {
   if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, PAD, y, 88, 88);
   ctx.textBaseline = "middle";
   ctx.fillStyle = p.text;
@@ -121,11 +146,13 @@ function drawHeader(ctx, p, logo, s, y) {
   ctx.fillStyle = p.muted;
   ctx.font = `500 34px ${SANS}`;
   ctx.textAlign = "right";
-  const date = new Date(s.date).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
   ctx.fillText(date, WIDTH - PAD, y + 44);
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
 }
+
+/** The app's address as people read it, without https:// */
+const address = () => APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 /** Tagline and address, ending at `bottom` */
 function drawFooter(ctx, p, bottom) {
@@ -133,18 +160,17 @@ function drawFooter(ctx, p, bottom) {
   ctx.fillRect(PAD, bottom - 96, INNER, 2);
   ctx.font = `500 30px ${SANS}`;
   const tagline = t("tagline");
-  const address = APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const oneLine = ctx.measureText(tagline).width + ctx.measureText(address).width + 40 <= INNER;
+  const oneLine = ctx.measureText(tagline).width + ctx.measureText(address()).width + 40 <= INNER;
   ctx.fillStyle = p.muted;
   ctx.fillText(tagline, PAD, oneLine ? bottom - 30 : bottom - 46);
   ctx.fillStyle = p.accent;
   if (oneLine) {
     ctx.textAlign = "right";
-    ctx.fillText(address, WIDTH - PAD, bottom - 30);
+    ctx.fillText(address(), WIDTH - PAD, bottom - 30);
     ctx.textAlign = "left";
   } else {
     // A longer tagline (some languages) gets its own line, with the address under it
-    ctx.fillText(address, PAD, bottom - 2);
+    ctx.fillText(address(), PAD, bottom - 2);
   }
 }
 
@@ -343,6 +369,55 @@ function drawTimeline(ctx, p, s, top, bottom) {
     y += ROW;
   }
   if (more) drawMore(ctx, p, more, y, 42);
+}
+
+/** One thought: a headline, the timer, and what Unstuck is; centred */
+function drawPitch(ctx, p, top, bottom) {
+  const LINE = 116;
+  const SUB = 64;
+  const GAP = 84;
+  const RADIUS = 190;
+  // The texts have their own line breaks; a line that's still too long is wrapped
+  const lines = (key) => t(key).split("\n").flatMap((line) => wrap(ctx, line, INNER));
+  const titleFont = `700 98px ${SANS}`;
+  const aboutFont = `500 46px ${SANS}`;
+  ctx.font = titleFont;
+  const title = lines("invite.imageTitle");
+  ctx.font = aboutFont;
+  const about = lines("invite.imageAbout");
+  const blockH = title.length * LINE + GAP + RADIUS * 2 + GAP + about.length * SUB;
+  let y = top + Math.max(0, (bottom - top - blockH) / 2);
+
+  ctx.fillStyle = p.text;
+  ctx.font = titleFont;
+  y = drawLines(ctx, title, y, LINE) + GAP;
+  drawRing(ctx, p, PAD + RADIUS + 10, y + RADIUS, RADIUS);
+  y += RADIUS * 2 + GAP;
+  ctx.fillStyle = p.text;
+  ctx.font = aboutFont;
+  drawLines(ctx, about, y, SUB);
+}
+
+/** The timer as in the app, with a quarter of round 1 gone */
+function drawRing(ctx, p, x, y, radius) {
+  const ring = (colour, part) => {
+    ctx.strokeStyle = colour;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, -Math.PI / 2, Math.PI * (2 * part - 0.5));
+    ctx.stroke();
+  };
+  ctx.lineWidth = 20;
+  ctx.lineCap = "round";
+  ring(p.line, 1);
+  ring(p.accent, 0.75);
+  ctx.textAlign = "center";
+  ctx.fillStyle = p.text;
+  ctx.font = `700 98px ${MONO}`;
+  ctx.fillText(mmss(DEFAULT_ROUND_MIN[0] * 60000 * 0.75), x, y + 22);
+  ctx.fillStyle = p.accent;
+  ctx.font = `500 36px ${SANS}`;
+  ctx.fillText(t("phase.round", { round: 1, ext: "" }), x, y + 84);
+  ctx.textAlign = "left";
 }
 
 function drawMore(ctx, p, count, y, baseline) {

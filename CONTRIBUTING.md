@@ -65,7 +65,7 @@ js/format.js      time formatting helpers
 js/help.js        the line under the buttons and the How it works guide
 js/howto.js       the How to use popup: the user guide
 js/share.js       sharing a session: what to say, the share sheet, download and copy
-js/invite.js      the Share Unstuck popup: links to platforms, copy
+js/invite.js      the Share Unstuck popup: links to platforms, copy, the image
 js/cards.js       draws the share images
 js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
