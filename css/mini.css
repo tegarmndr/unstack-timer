@@ -91,6 +91,10 @@ body {
   text-align: center;
 }
 
+.cd.long {
+  font-size: clamp(28px, 16vw, 60px);
+}
+
 .bar {
   height: 6px;
   overflow: hidden;
