@@ -18,11 +18,12 @@ export const S = {
   timer: null,
 };
 
-/** Which panels are open, and the guide. */
+/** Which panels and popups are open. */
 export const ui = {
   settingsOpen: false,
   logOpen: false,
   helpOpen: false,
+  showcaseOpen: false,
   restored: null, // { timeAway } after a session was put back, until the first click or key press
 };
 

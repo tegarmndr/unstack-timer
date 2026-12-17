@@ -64,6 +64,7 @@ js/format.js      time formatting helpers
 js/help.js        the line under the buttons and the How it works guide
 js/share.js       sharing a session: what to say, the share sheet, download and copy
 js/cards.js       draws the share images
+js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 test/             tests for the timer, the saved session and the texts

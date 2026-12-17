@@ -9,6 +9,7 @@ import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
 import { renderRoundsPanel, roundMin } from "./rounds.js";
+import { renderShowcase } from "./showcase.js";
 import { S, doneIn, doneTotal, elapsed, extLabel, findProblem, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
 import { timesUp } from "./timer.js";
 
@@ -67,6 +68,7 @@ function renderPips() {
 export function render() {
   document.body.dataset.state = S.state;
   renderHelp(ui.helpOpen);
+  renderShowcase(ui.showcaseOpen);
   renderRoundsPanel(ui.settingsOpen);
   $("actions").innerHTML = buttonsFor(false);
   renderGuide();

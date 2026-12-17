@@ -1,5 +1,5 @@
 import { $ } from "./format.js";
-import { initHelp, isFirstVisit, renderGuide } from "./help.js";
+import { initPopup, isFirstVisit, renderGuide } from "./help.js";
 import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
@@ -7,6 +7,7 @@ import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { initSession, isSaved, saveSession } from "./session.js";
 import { S, findProblem, ui } from "./state.js";
 import { initShare, setShareFormat, shareActions } from "./share.js";
+import { initShowcase } from "./showcase.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange, rearmAlarm } from "./timer.js";
 
@@ -72,8 +73,12 @@ window.addEventListener("beforeunload", (e) => {
 configureMini({ onClick, onChange: render });
 onTimerChange(update);
 
-initHelp(() => {
+initPopup($("help"), () => {
   allActions.closeHelp();
+  render();
+});
+initPopup($("showcase"), () => {
+  allActions.closeShowcase();
   render();
 });
 
@@ -92,6 +97,7 @@ setTheme(theme);
 setPalette(palette);
 setInterval(tick, 250);
 render();
+initShowcase();
 
 initSession((restored) => {
   ui.restored = restored;

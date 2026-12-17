@@ -87,6 +87,25 @@ const en = {
   notAi: "Unstuck is not an AI and can't answer problems for you. It's only a timer.",
   sourceCode: "Source code on GitHub",
 
+  // "What you get": example results
+  "showcase.title": "What you get",
+  "showcase.open": "See what you get",
+  "showcase.close": "Close",
+  "showcase.note": "Examples from a finished session, in your language and colours.",
+  "showcase.shareTitle": "Share your result",
+  "showcase.share": "When a session ends, you can share it as an image: a summary, every problem, or a timeline.",
+  "showcase.historyTitle": "See where your time went",
+  "showcase.history":
+    "The history lists every problem: how long it took, and whether you solved it or needed the solution.",
+  "showcase.miniTitle": "Keep the time in view",
+  "showcase.mini": "In Chrome and Edge, a mini timer stays on top of your other windows.",
+  "example.topic": "Exam prep",
+  "example.problem1": "Triangle angles",
+  "example.problem2": "Quadratic word problem",
+  "example.problem3": "Compound interest",
+  "example.problem4": "Past tense, exercise 4",
+  "example.problem5": "Passive voice, exercise 2",
+
   // Settings
   "settings.title": "Settings",
   "settings.rounds": "Round durations",
@@ -314,6 +333,25 @@ const id = {
 
   notAi: "Unstuck bukan AI dan tidak bisa menjawab soal untukmu. Ini hanya timer.",
   sourceCode: "Kode sumber di GitHub",
+
+  // "What you get": example results
+  "showcase.title": "Yang kamu dapatkan",
+  "showcase.open": "Lihat yang kamu dapatkan",
+  "showcase.close": "Tutup",
+  "showcase.note": "Contoh dari sesi yang sudah selesai, dalam bahasa dan warnamu.",
+  "showcase.shareTitle": "Bagikan hasilmu",
+  "showcase.share": "Setelah sesi berakhir, hasilnya bisa dibagikan sebagai gambar: ringkasan, semua soal, atau linimasa.",
+  "showcase.historyTitle": "Lihat waktumu dipakai untuk apa",
+  "showcase.history":
+    "Riwayat mencatat setiap soal: berapa lama dikerjakan, dan apakah kamu berhasil sendiri atau perlu pembahasan.",
+  "showcase.miniTitle": "Waktu selalu terlihat",
+  "showcase.mini": "Di Chrome dan Edge, timer mini tetap tampil di atas jendela lain.",
+  "example.topic": "Persiapan ujian",
+  "example.problem1": "Sudut segitiga",
+  "example.problem2": "Soal cerita kuadrat",
+  "example.problem3": "Bunga majemuk",
+  "example.problem4": "Past tense, latihan 4",
+  "example.problem5": "Kalimat pasif, latihan 2",
 
   "settings.title": "Pengaturan",
   "settings.rounds": "Durasi ronde",
