@@ -44,7 +44,7 @@ const finishedProblems = (blocks) =>
     .map((p) => ({
       name: p.name || t("log.problem", { n: p.n }),
       solved: p.solved,
-      result: t(p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round }),
+      result: t(p.solved ? "log.solvedInRound" : "log.usedSolution", { round: p.round }),
       time: duration(elapsed(p)),
     }));
 
