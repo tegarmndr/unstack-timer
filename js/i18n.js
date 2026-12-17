@@ -230,16 +230,6 @@ const en = {
   "help.after": "After that",
   "help.useAfter": "The full solution.",
   "help.own": "You bring the problems and the materials. Unstuck keeps the time.",
-  "help.stepsTitle": "Using the timer",
-  "help.step1":
-    "Press <b>Start session</b> when you sit down to practise, then <b>Start timer</b> for each problem.",
-  "help.step2":
-    "When the alarm rings, go to the next round. If you're close, press <b>Think {min} more min</b> instead.",
-  "help.step3":
-    "Press <b>Solved</b> if you get the answer. If you don't, read the solution and press <b>Finish problem</b>.",
-  "help.step4":
-    "<b>Rest</b> between problems when you need to. <b>End session</b> shows a summary you can share.",
-  "help.beforeTitle": "Before you start",
   "help.sound": "Turn your <b>sound</b> on. The alarm beeps for about 30 seconds.",
   "help.notifications":
     "Allow <b>notifications</b> when your browser asks, so you know time is up while you're in another tab.",
@@ -251,10 +241,8 @@ const en = {
   "help.logSolved": "<b>Solved</b> means you found the answer yourself, with or without a hint.",
   "help.logWithSolution":
     "<b>With solution</b> means you read the full solution. That's practice too. Try the problem again another day.",
-  "help.knowTitle": "Good to know",
   "help.knowMini":
     "The <b>mini timer</b> (Chrome and Edge) stays on top of other apps. If you close it, click the page to bring it back. Its button turns it off.",
-  "help.knowSettings": "You can change the round lengths, theme, colour and language in <b>Settings</b>.",
   "help.knowTab":
     "Your session stays in <b>this browser</b> until you press Done, even if you close the tab. The alarm can't ring while the tab is closed.",
   "help.knowShare": "<b>Share images</b> are made in your browser. Nothing is uploaded.",
@@ -264,15 +252,63 @@ const en = {
   "help.whyTitle": "Why Unstuck exists",
   "help.why":
     "Unstuck started as a timer for coding practice. I used to force myself to understand every problem on my own. In time I learned to accept that I sometimes couldn't yet, and that understanding can come after seeing the answer. So Unstuck gives you time to try, then tells you when to look. It works the same way for any subject.",
+
+  // "How to use": the user guide (inline HTML allowed)
+  "howto.title": "How to use",
+  "howto.note": "Every button, from starting a session to sharing it.",
+  "howto.mention": "Ready to try it?",
+  "howto.open": "See how to use it, step by step",
+  "howto.prepareTitle": "1. Get ready",
+  "howto.prepareProblems":
+    "Pick a few problems that come with solutions, and keep your book or notes within reach. You won't need those until round 2.",
+  "howto.workTitle": "2. Work on a problem",
+  "howto.startSession": "Press <b>Start session</b> when you sit down to practise. Your work time starts here.",
+  "howto.startTimer":
+    "With the problem in front of you, press <b>Start timer</b>. Round 1 begins, and you can switch to another tab or window.",
+  "howto.solved": "If you find the answer, press <b>Solved</b>. You don't have to wait for the alarm.",
+  "howto.alarmTitle": "3. When the alarm rings",
+  "howto.alarm": "The round is over. Press the button that fits, and the alarm stops.",
+  "howto.colButton": "Button",
+  "howto.colWhen": "When to press it",
+  "howto.nextRound": "You're stuck. In the next round you can look up a little more.",
+  "howto.thinkMore": "You're close. You can use it more than once.",
+  "howto.solvedLate": "You have the answer.",
+  "howto.finish": "Shown after round 3. Read the solution first, then press it to go on.",
+  "howto.betweenTitle": "4. Between problems",
+  "howto.nextProblem": "You're ready for the next problem. It starts at round 1 again.",
+  "howto.rest": "You need a break. Your work time pauses until you press <b>Back to work</b>.",
+  "howto.endSession": "You're done for now. You'll see a summary of the session.",
+  "howto.shareTitle": "Sharing your session",
+  "howto.shareTopic": "After <b>End session</b>, scroll down the summary. You can add a topic to show on the image.",
+  "howto.shareImage":
+    "Pick an image: <b>Summary</b> for the totals, <b>Problems</b> for each problem, or <b>Timeline</b> for your work and rest.",
+  "howto.shareSend": "Press <b>Download image</b> or <b>Copy text</b>. Some browsers also have a <b>Share</b> button.",
+  "howto.shareDone": "<b>Done</b> deletes the session, so save what you want to keep first.",
+  "howto.names": "Names can be up to {chars} characters. They also show on the <b>Problems</b> image.",
+  "howto.miniTitle": "The mini timer",
+  "howto.miniButtons": "It has the same buttons, so you can go on to the next round without coming back here.",
+  "howto.settingsTitle": "Changing the settings",
+  "howto.settingsRounds":
+    "A round can be {min} to {max} minutes long. If one is running, the change applies from the next round.",
+  "howto.settingsLook": "Theme, colour and language change right away. The share images use them too.",
+  "howto.leaveTitle": "Closing or refreshing the page",
+  "howto.away":
+    "If you're away for more than about 30 minutes, that time isn't counted as work, and the round goes on from where it was.",
+  "howto.oneTab": "Use one tab at a time. Only the first one you open keeps the session.",
+  "howto.troubleTitle": "If something doesn't work",
+  "howto.noAlarm":
+    "<b>No alarm:</b> check that the tab isn't muted. After a refresh, click the page once so your browser lets it play sound.",
+  "howto.noNotification": "<b>No notification:</b> allow notifications for this site in your browser's settings.",
+  "howto.noMini": "<b>No mini timer:</b> it needs Chrome or Edge on a computer. Press <b>Mini timer</b> below the timer to open it.",
 };
 
 const id = {
   locale: "id-ID",
 
   tagline: "Timer drilling soal, biar tidak buntu di satu soal.",
-  "help.link": "Cara pakai",
+  "help.link": "Cara kerja",
   "help.new": "Baru",
-  "help.title": "Cara pakai",
+  "help.title": "Cara kerja",
   "help.gotIt": "Mengerti",
   "help.langNote": "Bahasa dan tema bisa diganti kapan saja di Pengaturan.",
 
@@ -459,7 +495,7 @@ const id = {
   "help.whatTitle": "Apa itu Unstuck?",
   "help.what":
     "Unstuck adalah timer untuk <b>drilling</b>, yaitu berlatih dengan mengerjakan banyak soal satu per satu. Setiap soal punya batas waktu, jadi satu soal yang sulit tidak menghabiskan waktu belajarmu.",
-  "help.roundsTitle": "Cara kerjanya",
+  "help.roundsTitle": "Tiga ronde untuk setiap soal",
   "help.lead":
     "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, berhenti dulu dan lihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya. <b>Menyerah di titik itu tidak apa-apa. Memang begitu metodenya.</b>",
   "help.colRound": "Ronde",
@@ -471,15 +507,6 @@ const id = {
   "help.after": "Setelah itu",
   "help.useAfter": "Pembahasan lengkapnya.",
   "help.own": "Soal dan materinya dari kamu. Unstuck yang menjaga waktunya.",
-  "help.stepsTitle": "Memakai timernya",
-  "help.step1": "Tekan <b>Mulai sesi</b> saat mulai berlatih, lalu <b>Mulai timer</b> untuk setiap soal.",
-  "help.step2":
-    "Saat alarm berbunyi, lanjut ke ronde berikutnya. Kalau sudah hampir ketemu, tekan <b>Pikir {min} menit lagi</b>.",
-  "help.step3":
-    "Tekan <b>Berhasil</b> kalau jawabannya ketemu. Kalau tidak, baca pembahasannya, lalu tekan <b>Selesaikan soal</b>.",
-  "help.step4":
-    "<b>Istirahat</b> di antara soal kalau perlu. <b>Akhiri sesi</b> menampilkan ringkasan yang bisa dibagikan.",
-  "help.beforeTitle": "Sebelum mulai",
   "help.sound": "Nyalakan <b>suara</b>. Alarmnya berbunyi sekitar 30 detik.",
   "help.notifications":
     "Izinkan <b>notifikasi</b> saat browser memintanya, supaya kamu tahu waktunya habis saat sedang di tab lain.",
@@ -491,10 +518,8 @@ const id = {
   "help.logSolved": "<b>Berhasil</b> berarti kamu menemukan jawabannya sendiri, dengan atau tanpa petunjuk.",
   "help.logWithSolution":
     "<b>Dengan solusi</b> berarti kamu membaca pembahasan lengkapnya. Itu juga latihan. Coba lagi soalnya di hari lain.",
-  "help.knowTitle": "Perlu diketahui",
   "help.knowMini":
     "<b>Timer mini</b> (Chrome dan Edge) selalu tampil di atas aplikasi lain. Kalau tertutup, klik halaman ini untuk memunculkannya lagi. Tombolnya bisa mematikannya.",
-  "help.knowSettings": "Durasi ronde, tema, warna, dan bahasa bisa diubah di <b>Pengaturan</b>.",
   "help.knowTab":
     "Sesimu tersimpan di <b>browser ini</b> sampai kamu menekan Selesai, walaupun tab-nya ditutup. Alarm tidak bisa berbunyi selama tab tertutup.",
   "help.knowShare": "<b>Gambar untuk dibagikan</b> dibuat di browsermu. Tidak ada yang diunggah.",
@@ -504,6 +529,54 @@ const id = {
   "help.whyTitle": "Kenapa ada Unstuck",
   "help.why":
     "Unstuck awalnya timer untuk latihan coding. Dulu saya memaksakan diri harus paham setiap soal sendiri. Lama-lama saya belajar menerima kalau memang belum bisa, dan ternyata paham bisa datang setelah melihat jawabannya dulu. Jadi Unstuck memberi waktu untuk mencoba, lalu memberi tahu kapan boleh melihat. Cara ini berlaku untuk pelajaran apa saja.",
+
+  // "How to use": the user guide (inline HTML allowed)
+  "howto.title": "Cara pakai",
+  "howto.note": "Semua tombol, dari memulai sesi sampai membagikannya.",
+  "howto.mention": "Siap mencoba?",
+  "howto.open": "Lihat cara pakainya langkah demi langkah",
+  "howto.prepareTitle": "1. Siapkan dulu",
+  "howto.prepareProblems":
+    "Pilih beberapa soal yang ada pembahasannya, lalu taruh buku atau catatan di dekatmu. Keduanya baru dipakai mulai ronde 2.",
+  "howto.workTitle": "2. Kerjakan satu soal",
+  "howto.startSession": "Tekan <b>Mulai sesi</b> saat mulai berlatih. Waktu kerjamu dihitung dari sini.",
+  "howto.startTimer":
+    "Kalau soalnya sudah di depanmu, tekan <b>Mulai timer</b>. Ronde 1 dimulai, dan kamu boleh pindah ke tab atau jendela lain.",
+  "howto.solved": "Kalau jawabannya ketemu, tekan <b>Berhasil</b>. Tidak perlu menunggu alarm.",
+  "howto.alarmTitle": "3. Saat alarm berbunyi",
+  "howto.alarm": "Rondenya sudah habis. Tekan tombol yang sesuai, dan alarmnya berhenti.",
+  "howto.colButton": "Tombol",
+  "howto.colWhen": "Kapan ditekan",
+  "howto.nextRound": "Kamu buntu. Di ronde berikutnya kamu boleh melihat sedikit lebih banyak.",
+  "howto.thinkMore": "Sudah hampir ketemu. Boleh dipakai lebih dari sekali.",
+  "howto.solvedLate": "Jawabannya sudah ketemu.",
+  "howto.finish": "Muncul setelah ronde 3. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
+  "howto.betweenTitle": "4. Di antara soal",
+  "howto.nextProblem": "Kamu siap untuk soal berikutnya. Soal baru mulai lagi dari ronde 1.",
+  "howto.rest": "Kamu butuh jeda. Waktu kerjamu berhenti sampai kamu menekan <b>Kembali kerja</b>.",
+  "howto.endSession": "Latihanmu sudah cukup. Ringkasan sesinya akan muncul.",
+  "howto.shareTitle": "Membagikan sesi",
+  "howto.shareTopic": "Setelah <b>Akhiri sesi</b>, gulir ringkasannya ke bawah. Kamu bisa menambahkan topik untuk ditampilkan di gambar.",
+  "howto.shareImage":
+    "Pilih gambarnya: <b>Ringkas</b> untuk totalnya, <b>Per soal</b> untuk setiap soal, atau <b>Linimasa</b> untuk waktu kerja dan istirahat.",
+  "howto.shareSend": "Tekan <b>Unduh gambar</b> atau <b>Salin teks</b>. Di beberapa browser ada juga tombol <b>Bagikan</b>.",
+  "howto.shareDone": "Tombol <b>Selesai</b> menghapus sesinya, jadi simpan dulu yang ingin kamu simpan.",
+  "howto.names": "Judul soal paling panjang {chars} karakter, dan ikut tampil di gambar <b>Per soal</b>.",
+  "howto.miniTitle": "Timer mini",
+  "howto.miniButtons": "Tombolnya sama, jadi kamu bisa lanjut ke ronde berikutnya tanpa kembali ke halaman ini.",
+  "howto.settingsTitle": "Mengubah pengaturan",
+  "howto.settingsRounds":
+    "Satu ronde bisa {min} sampai {max} menit. Kalau ada ronde yang sedang berjalan, perubahannya berlaku mulai ronde berikutnya.",
+  "howto.settingsLook": "Tema, warna, dan bahasa langsung berubah, termasuk di gambar untuk dibagikan.",
+  "howto.leaveTitle": "Menutup atau memuat ulang halaman",
+  "howto.away":
+    "Kalau kamu pergi lebih dari sekitar 30 menit, waktunya tidak dihitung sebagai waktu kerja, dan rondenya lanjut dari posisi terakhir.",
+  "howto.oneTab": "Pakai satu tab saja. Hanya tab pertama yang kamu buka yang menyimpan sesinya.",
+  "howto.troubleTitle": "Kalau ada yang tidak berfungsi",
+  "howto.noAlarm":
+    "<b>Alarm tidak berbunyi:</b> pastikan tab-nya tidak dibisukan. Setelah memuat ulang halaman, klik halamannya sekali supaya browser mengizinkan suara.",
+  "howto.noNotification": "<b>Notifikasi tidak muncul:</b> izinkan notifikasi untuk situs ini di pengaturan browser.",
+  "howto.noMini": "<b>Timer mini tidak muncul:</b> timer mini butuh Chrome atau Edge di komputer. Tekan <b>Timer mini</b> di bawah timer untuk membukanya.",
 };
 
 export const STRINGS = { en, id };

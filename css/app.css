@@ -140,7 +140,7 @@ h1 {
   color: var(--muted);
 }
 
-/* "How it works" and "What you get": links and popups */
+/* "How it works", "How to use" and "What you get": links and popups */
 
 .links {
   display: flex;
@@ -377,6 +377,10 @@ button.link:active {
   gap: 12px;
   padding: 14px 24px;
   border-top: 1px solid var(--line);
+}
+
+.help-foot.end {
+  justify-content: flex-end;
 }
 
 .help-foot button {
@@ -1064,10 +1068,6 @@ footer a:focus-visible {
 
 .showcase {
   width: min(840px, calc(100vw - 24px));
-}
-
-.showcase .help-foot {
-  justify-content: flex-end;
 }
 
 /* All three at one height. On phones they scroll sideways, to the popup's edges */

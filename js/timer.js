@@ -25,7 +25,7 @@ function startRound(minutes) {
 export function timesUp() {
   if (S.state !== "running") return;
   S.state = "timesup";
-  ui.helpOpen = ui.showcaseOpen = false; // a popup would cover the buttons to choose from
+  ui.helpOpen = ui.howtoOpen = ui.showcaseOpen = false; // a popup would cover the buttons to choose from
   document.body.classList.add("alarm");
   unlockAudio();
   notify(S.round < 3 ? t("notify.roundOver", { round: S.round }) : t("notify.outOfRounds"));
@@ -151,6 +151,12 @@ export const actions = {
   closeHelp() {
     ui.helpOpen = false;
     markHelpSeen();
+  },
+  openHowto() {
+    ui.howtoOpen = true;
+  },
+  closeHowto() {
+    ui.howtoOpen = false;
   },
   openShowcase() {
     ui.showcaseOpen = true;

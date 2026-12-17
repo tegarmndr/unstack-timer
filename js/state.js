@@ -23,6 +23,7 @@ export const ui = {
   settingsOpen: false,
   logOpen: false,
   helpOpen: false,
+  howtoOpen: false,
   showcaseOpen: false,
   restored: null, // { timeAway } after a session was put back, until the first click or key press
 };
