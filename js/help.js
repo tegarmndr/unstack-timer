@@ -58,7 +58,7 @@ function guideText() {
       return t(`guide.round${S.round}`);
     case "timesup":
       if (S.round < 3) return t(`guide.timesUp${S.round}`, { mins: S.round === 1 ? r2 : r3, min });
-      return t("guide.outOfRounds", { min });
+      return t("guide.outOfRounds");
     case "rest":
       return t("guide.rest");
     case "done":
@@ -87,6 +87,11 @@ function helpHtml() {
     </section>
 
     <section class="sec">
+      <h3>${t("help.focusTitle")}</h3>
+      <p>${t("help.focus")}</p>
+    </section>
+
+    <section class="sec">
       <h3>${t("help.roundsTitle")}</h3>
       <p>${t("help.lead")}</p>
       <table class="hints">
@@ -95,6 +100,11 @@ function helpHtml() {
         </tbody>
       </table>
       <p class="note">${t("help.own")}</p>
+    </section>
+
+    <section class="sec">
+      <h3>${t("help.habitTitle")}</h3>
+      <p>${t("help.habit")}</p>
     </section>
 
     <section class="sec">

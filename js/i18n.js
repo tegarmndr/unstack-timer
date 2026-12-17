@@ -28,7 +28,7 @@ const en = {
   "phase.ready": "Ready to start",
   "phase.round": "Round {round}{ext}",
   "phase.timesUp": "Time's up",
-  "phase.outOfRounds": "Out of rounds",
+  "phase.outOfRounds": "Time for the solution",
   "phase.resting": "Resting",
   "phase.complete": "Session complete",
   // The three chips under the ring: "Round 1" over "10 min"
@@ -70,13 +70,13 @@ const en = {
   "mini.session": "Session {time}{paused}",
   "mini.round": "Round {round}/3{ext}",
   "mini.timesUp": "Round {round}/3 · Time's up",
-  "mini.outOfRounds": "Round {round}/3 · Out of rounds",
+  "mini.outOfRounds": "Round {round}/3 · See the solution",
   "mini.resting": "Resting",
 
   // Notifications
   "notify.title": "Time's up",
-  "notify.roundOver": "Round {round} is over.",
-  "notify.outOfRounds": "That was the last round. Time to read the solution.",
+  "notify.roundOver": "Round {round} is over. Still stuck? That's fine, you can look a little further now.",
+  "notify.outOfRounds": "You gave it a fair try. Now read the solution and move on.",
 
   // Bottom bar
   "bar.settings": "Settings",
@@ -169,19 +169,21 @@ const en = {
   },
 
   // The line under the buttons, per state
-  "guide.idle": "Get your first problem ready, then press Start session.",
-  "guide.ready": "Pick a problem, then press Start timer. You have {r1} minutes to try it on your own.",
+  "guide.idle": "Get your first problem ready, then press Start session. You do the work, Unstuck watches the time.",
+  "guide.ready":
+    "Pick a problem, then press Start timer. Try it on your own for {r1} minutes. You don't have to solve it.",
   "guide.extra": "{min} more minutes. Press Solved when you have the answer.",
-  "guide.round1": "Try it without opening your book or notes. Press Solved when you have the answer.",
+  "guide.round1": "Try it without your book or notes. If you don't get it, that's fine: a hint comes next.",
   "guide.round2":
-    "You can look for a hint now, like the topic or the first step. Then try again on your own.",
-  "guide.round3": "You can look up the method now, but not the answer. Then try again on your own.",
+    "Look for a hint, like the topic or the first step, and try again. Needing one is part of the method.",
+  "guide.round3":
+    "Look up the method, but not the answer yet, and try once more. If it doesn't work out, the solution comes next.",
   "guide.timesUp1":
-    "Still stuck? In round 2 ({mins} min) you can look for a hint in your book or notes. If you're close, take {min} more minutes.",
+    "Stuck? That's fine, you can stop trying on your own. Look for a hint in round 2 ({mins} min), or take {min} more minutes if you're close.",
   "guide.timesUp2":
-    "Still stuck? In round 3 ({mins} min) you can look up the method, but not the answer. If you're close, take {min} more minutes.",
+    "Still stuck? That's fine too. Look up the method in round 3 ({mins} min), or take {min} more minutes if you're close.",
   "guide.outOfRounds":
-    "Read the full solution until you could explain it yourself, then press Finish problem. If you're close, take {min} more minutes.",
+    "You gave it a fair try, so it's OK to give up here. Read the solution, take what you can from it, then press Finish problem and go on to the next one.",
   "guide.rest": "Your work time is paused. Press Back to work when you're ready.",
   "guide.done": "Done clears this summary. To keep it, download the image or copy the text first.",
   // Instead of the line above, right after a session was put back
@@ -191,12 +193,15 @@ const en = {
   "restored.away": "You were away for a while, so that time isn't counted.",
 
   // How it works dialog (inline HTML allowed)
+  "help.focusTitle": "Why use it?",
+  "help.focus":
+    "You only have to work on the problem. You don't need to check the clock, or wonder how long it's been and when to stop. Unstuck keeps track of that, and the alarm tells you when to move on, so you don't sink hours into one problem.",
   "help.whatTitle": "What is Unstuck?",
   "help.what":
     "Unstuck is a timer for <b>drilling</b>: practising by working through many problems, one after another. Each problem has a time limit, so a hard one doesn't use up your study time.",
   "help.roundsTitle": "How the rounds work",
   "help.lead":
-    "Each problem gets up to three rounds. When a round ends and you're still stuck, you can look up a little more. After the last one, you read the solution and move on to the next problem.",
+    "Each problem gets up to three rounds. When a round ends and you're still stuck, stop and look up a little more. After the last one, read the solution and go on to the next problem. <b>Giving up at that point is fine. It's how the method works.</b>",
   "help.colRound": "Round",
   "help.colUse": "What you can look at",
   "help.minutes": "{min} min",
@@ -205,14 +210,14 @@ const en = {
   "help.use3": "The method, like a similar worked example, but not the answer.",
   "help.after": "After that",
   "help.useAfter": "The full solution.",
-  "help.own": "You bring the problems and the materials. Unstuck only keeps the time.",
+  "help.own": "You bring the problems and the materials. Unstuck keeps the time.",
   "help.stepsTitle": "Using the timer",
   "help.step1":
     "Press <b>Start session</b> when you sit down to practise, then <b>Start timer</b> for each problem.",
   "help.step2":
     "When the alarm rings, go to the next round. If you're close, press <b>Think {min} more min</b> instead.",
   "help.step3":
-    "Press <b>Solved</b> as soon as you have the answer. If you had to read the solution, press <b>Finish problem</b>.",
+    "Press <b>Solved</b> if you get the answer. If you don't, read the solution and press <b>Finish problem</b>.",
   "help.step4":
     "<b>Rest</b> between problems when you need to. <b>End session</b> shows a summary you can share.",
   "help.beforeTitle": "Before you start",
@@ -226,7 +231,7 @@ const en = {
     "A problem's time runs from Start timer until you finish it. Click its name to change it.",
   "help.logSolved": "<b>Solved</b> means you found the answer yourself, with or without a hint.",
   "help.logWithSolution":
-    "<b>With solution</b> means you read the full solution. Try those again another day.",
+    "<b>With solution</b> means you read the full solution. That's practice too. Try the problem again another day.",
   "help.knowTitle": "Good to know",
   "help.knowMini":
     "The <b>mini timer</b> (Chrome and Edge) stays on top of other apps. If you close it, click the page to bring it back. Its button turns it off.",
@@ -234,6 +239,9 @@ const en = {
   "help.knowTab":
     "Your session stays in <b>this browser</b> until you press Done, even if you close the tab. The alarm can't ring while the tab is closed.",
   "help.knowShare": "<b>Share images</b> are made in your browser. Nothing is uploaded.",
+  "help.habitTitle": "It comes with practice",
+  "help.habit":
+    "Looking at the solution doesn't mean you're not good enough. It's part of the process. A problem that needed the solution today can feel familiar the next time you meet one like it.",
   "help.whyTitle": "Why Unstuck exists",
   "help.why":
     "Unstuck started as a timer for coding practice. I used to force myself to understand every problem on my own. In time I learned to accept that I sometimes couldn't yet, and that understanding can come after seeing the answer. So Unstuck gives you time to try, then tells you when to look. It works the same way for any subject.",
@@ -258,7 +266,7 @@ const id = {
   "phase.ready": "Siap mulai",
   "phase.round": "Ronde {round}{ext}",
   "phase.timesUp": "Waktu habis",
-  "phase.outOfRounds": "Ronde habis",
+  "phase.outOfRounds": "Saatnya lihat pembahasan",
   "phase.resting": "Istirahat",
   "phase.complete": "Sesi selesai",
   "pip.round": "Ronde {n}",
@@ -292,12 +300,13 @@ const id = {
   "mini.session": "Sesi {time}{paused}",
   "mini.round": "Ronde {round}/3{ext}",
   "mini.timesUp": "Ronde {round}/3 · Waktu habis",
-  "mini.outOfRounds": "Ronde {round}/3 · Ronde habis",
+  "mini.outOfRounds": "Ronde {round}/3 · Lihat pembahasan",
   "mini.resting": "Istirahat",
 
   "notify.title": "Waktu habis",
-  "notify.roundOver": "Ronde {round} selesai.",
-  "notify.outOfRounds": "Itu ronde terakhir. Saatnya baca pembahasannya.",
+  "notify.roundOver":
+    "Ronde {round} selesai. Masih buntu? Tidak apa-apa, sekarang kamu boleh melihat sedikit lebih banyak.",
+  "notify.outOfRounds": "Kamu sudah cukup mencoba. Sekarang baca pembahasannya, lalu lanjut.",
 
   "bar.settings": "Pengaturan",
   "bar.log": "Riwayat",
@@ -382,20 +391,22 @@ const id = {
     return `Hari ini di Unstuck${topic ? ` (${topic})` : ""}: ${parts.join(" · ")} 💪`;
   },
 
-  "guide.idle": "Siapkan soal pertamamu, lalu tekan Mulai sesi.",
-  "guide.ready": "Pilih satu soal, lalu tekan Mulai timer. Kamu punya {r1} menit untuk mencobanya sendiri.",
+  "guide.idle": "Siapkan soal pertamamu, lalu tekan Mulai sesi. Kamu kerjakan soalnya, Unstuck yang jaga waktunya.",
+  "guide.ready":
+    "Pilih satu soal, lalu tekan Mulai timer. Coba sendiri selama {r1} menit. Tidak harus berhasil.",
   "guide.extra": "Tambahan {min} menit. Tekan Berhasil kalau jawabannya sudah ketemu.",
-  "guide.round1": "Coba dulu tanpa membuka buku atau catatan. Tekan Berhasil kalau jawabannya sudah ketemu.",
+  "guide.round1":
+    "Coba dulu tanpa buku atau catatan. Kalau belum ketemu, tidak apa-apa: setelah ini kamu boleh cari petunjuk.",
   "guide.round2":
-    "Sekarang kamu boleh cari petunjuk, misalnya topik atau langkah pertamanya. Setelah itu, coba lagi sendiri.",
+    "Cari petunjuk, misalnya topik atau langkah pertamanya, lalu coba lagi. Butuh petunjuk itu bagian dari metodenya.",
   "guide.round3":
-    "Sekarang kamu boleh lihat caranya, tapi jangan jawabannya. Setelah itu, coba lagi sendiri.",
+    "Lihat caranya, tapi jangan jawabannya dulu, lalu coba sekali lagi. Kalau belum berhasil, setelah ini kamu boleh baca pembahasannya.",
   "guide.timesUp1":
-    "Masih buntu? Di ronde 2 ({mins} menit) kamu boleh cari petunjuk di buku atau catatan. Kalau sudah hampir ketemu, tambah {min} menit.",
+    "Buntu? Tidak apa-apa, kamu boleh berhenti mencoba sendiri. Cari petunjuk di ronde 2 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
   "guide.timesUp2":
-    "Masih buntu? Di ronde 3 ({mins} menit) kamu boleh lihat caranya, tapi jangan jawabannya. Kalau sudah hampir ketemu, tambah {min} menit.",
+    "Masih buntu? Tetap tidak apa-apa. Lihat caranya di ronde 3 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
   "guide.outOfRounds":
-    "Baca pembahasannya sampai kamu bisa menjelaskannya sendiri, lalu tekan Selesaikan soal. Kalau sudah hampir ketemu, tambah {min} menit.",
+    "Kamu sudah cukup mencoba, jadi boleh menyerah di sini. Baca pembahasannya, ambil yang bisa kamu pahami, lalu tekan Selesaikan soal dan lanjut ke soal berikutnya.",
   "guide.rest": "Waktu kerjamu dijeda. Tekan Kembali kerja kalau sudah siap.",
   "guide.done":
     "Tombol Selesai menghapus ringkasan ini. Kalau ingin menyimpannya, unduh gambar atau salin teksnya dulu.",
@@ -404,12 +415,15 @@ const id = {
     "Kamu pergi cukup lama, jadi waktu itu tidak dihitung. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
   "restored.away": "Kamu pergi cukup lama, jadi waktu itu tidak dihitung.",
 
+  "help.focusTitle": "Kenapa pakai Unstuck?",
+  "help.focus":
+    "Kamu tinggal fokus mengerjakan soal. Tidak perlu melirik jam, atau memikirkan sudah berapa lama dan kapan harus berhenti. Unstuck yang menjaga waktunya, dan alarmnya memberi tahu kapan saatnya lanjut, jadi kamu tidak tenggelam di satu soal.",
   "help.whatTitle": "Apa itu Unstuck?",
   "help.what":
     "Unstuck adalah timer untuk <b>drilling</b>, yaitu berlatih dengan mengerjakan banyak soal satu per satu. Setiap soal punya batas waktu, jadi satu soal yang sulit tidak menghabiskan waktu belajarmu.",
   "help.roundsTitle": "Cara kerjanya",
   "help.lead":
-    "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, kamu boleh melihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya.",
+    "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, berhenti dulu dan lihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya. <b>Menyerah di titik itu tidak apa-apa. Memang begitu metodenya.</b>",
   "help.colRound": "Ronde",
   "help.colUse": "Yang boleh dilihat",
   "help.minutes": "{min} menit",
@@ -418,13 +432,13 @@ const id = {
   "help.use3": "Caranya, misalnya dari contoh soal yang mirip, tapi jangan jawabannya.",
   "help.after": "Setelah itu",
   "help.useAfter": "Pembahasan lengkapnya.",
-  "help.own": "Soal dan materinya dari kamu. Unstuck hanya menghitung waktunya.",
+  "help.own": "Soal dan materinya dari kamu. Unstuck yang menjaga waktunya.",
   "help.stepsTitle": "Memakai timernya",
   "help.step1": "Tekan <b>Mulai sesi</b> saat mulai berlatih, lalu <b>Mulai timer</b> untuk setiap soal.",
   "help.step2":
     "Saat alarm berbunyi, lanjut ke ronde berikutnya. Kalau sudah hampir ketemu, tekan <b>Pikir {min} menit lagi</b>.",
   "help.step3":
-    "Tekan <b>Berhasil</b> begitu jawabannya ketemu. Kalau harus membaca pembahasannya, tekan <b>Selesaikan soal</b>.",
+    "Tekan <b>Berhasil</b> kalau jawabannya ketemu. Kalau tidak, baca pembahasannya, lalu tekan <b>Selesaikan soal</b>.",
   "help.step4":
     "<b>Istirahat</b> di antara soal kalau perlu. <b>Akhiri sesi</b> menampilkan ringkasan yang bisa dibagikan.",
   "help.beforeTitle": "Sebelum mulai",
@@ -438,7 +452,7 @@ const id = {
     "Durasi soal dihitung dari Mulai timer sampai soalnya selesai. Klik judulnya untuk menggantinya.",
   "help.logSolved": "<b>Berhasil</b> berarti kamu menemukan jawabannya sendiri, dengan atau tanpa petunjuk.",
   "help.logWithSolution":
-    "<b>Dengan solusi</b> berarti kamu membaca pembahasan lengkapnya. Coba lagi soal itu di hari lain.",
+    "<b>Dengan solusi</b> berarti kamu membaca pembahasan lengkapnya. Itu juga latihan. Coba lagi soalnya di hari lain.",
   "help.knowTitle": "Perlu diketahui",
   "help.knowMini":
     "<b>Timer mini</b> (Chrome dan Edge) selalu tampil di atas aplikasi lain. Kalau tertutup, klik halaman ini untuk memunculkannya lagi. Tombolnya bisa mematikannya.",
@@ -446,6 +460,9 @@ const id = {
   "help.knowTab":
     "Sesimu tersimpan di <b>browser ini</b> sampai kamu menekan Selesai, walaupun tab-nya ditutup. Alarm tidak bisa berbunyi selama tab tertutup.",
   "help.knowShare": "<b>Gambar untuk dibagikan</b> dibuat di browsermu. Tidak ada yang diunggah.",
+  "help.habitTitle": "Bisa karena biasa",
+  "help.habit":
+    "Melihat jawaban bukan tanda kamu tidak mampu. Itu memang bagian dari prosesnya. Soal yang hari ini perlu pembahasan bisa terasa tidak asing lagi saat kamu bertemu soal yang mirip.",
   "help.whyTitle": "Kenapa ada Unstuck",
   "help.why":
     "Unstuck awalnya timer untuk latihan coding. Dulu saya memaksakan diri harus paham setiap soal sendiri. Lama-lama saya belajar menerima kalau memang belum bisa, dan ternyata paham bisa datang setelah melihat jawabannya dulu. Jadi Unstuck memberi waktu untuk mencoba, lalu memberi tahu kapan boleh melihat. Cara ini berlaku untuk pelajaran apa saja.",
