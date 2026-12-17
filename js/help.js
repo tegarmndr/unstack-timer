@@ -14,7 +14,8 @@ import { S, ui } from "./state.js";
 // 6: naming problems, and choosing what the share image shows.
 // 7: the session is still there after a refresh or a closed tab.
 // 8: example results in "What you get", and every button in "How to use".
-const HELP_VERSION = 8;
+// 9: seeing the solution in any round.
+const HELP_VERSION = 9;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {
@@ -50,6 +51,7 @@ function guideText() {
   if (restored) return restored;
   const [r1, r2, r3] = roundMin;
   const min = EXTRA_MIN;
+  if (ui.askGiveUp) return t("giveUp.note");
   switch (S.state) {
     case "idle":
       return t("guide.idle");
@@ -61,6 +63,8 @@ function guideText() {
     case "timesup":
       if (S.round < 3) return t(`guide.timesUp${S.round}`, { mins: S.round === 1 ? r2 : r3, min });
       return t("guide.outOfRounds");
+    case "solution":
+      return t("guide.solution");
     case "rest":
       return t("guide.rest");
     case "done":

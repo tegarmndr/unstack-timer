@@ -2,7 +2,8 @@ import { EXTRA_MIN } from "./config.js";
 import { t } from "./i18n.js";
 
 /**
- * The session. `state` is one of: idle | ready | running | timesup | rest | done.
+ * The session. `state` is one of: idle | ready | running | timesup | solution | rest | done.
+ * solution = the user gave up before the rounds ran out and is reading the solution.
  * done = the session has ended and its summary is showing, until the user presses Done.
  * A session is a list of work and rest blocks; work blocks list the problems worked on in them.
  * You can only rest or end the session between problems, so a problem never spans two blocks.
@@ -25,6 +26,7 @@ export const ui = {
   helpOpen: false,
   howtoOpen: false,
   showcaseOpen: false,
+  askGiveUp: false, // asking whether to stop and see the solution; the round keeps running
   restored: null, // { timeAway } after a session was put back, until the first click or key press
 };
 

@@ -28,6 +28,12 @@ const button = (action, label, kind, ico) =>
 /** The buttons for the current state. The mini timer's (compact) are shorter and have no icons. */
 function buttonsFor(compact) {
   const b = (action, label, kind, ico) => button(action, label, kind, compact ? "" : ico);
+  if (ui.askGiveUp) {
+    return (compact ? "" : `<p class="ask">${t("giveUp.ask")}</p>`) +
+      b("keepTrying", t("btn.keepTrying"), "ghost") +
+      b("seeSolution", t(compact ? "btn.seeSolutionShort" : "btn.seeSolution"), "primary");
+  }
+  const giveUp = `<div class="sub">${b("giveUp", t("btn.giveUp"), "quiet", "flag")}</div>`;
   switch (S.state) {
     case "idle":
       return b("startSession", t("btn.startSession"), "primary", compact ? "" : "play");
@@ -38,15 +44,17 @@ function buttonsFor(compact) {
             b("rest", t("btn.rest"), "ghost", "coffee") +
             `<div class="sub">${b("endSession", t("btn.endSession"), "quiet", "stop")}</div>`;
     case "running":
-      return b("solved", t("btn.solved"), "ok", "check");
+      return b("solved", t("btn.solved"), "ok", "check") + giveUp;
     case "timesup": {
       const more = b("extend", t(compact ? "btn.thinkMoreShort" : "btn.thinkMore", { min: EXTRA_MIN }), "ghost", "clock");
       if (S.round < 3) {
         const next = t(compact ? "btn.nextRoundShort" : "btn.nextRound", { round: S.round + 1 });
-        return b("nextRound", next, "warn", "next") + more + b("solved", t("btn.solved"), "ok", "check");
+        return b("nextRound", next, "warn", "next") + more + b("solved", t("btn.solved"), "ok", "check") + giveUp;
       }
       return more + b("finish", t("btn.finish"), "primary", "flag");
     }
+    case "solution":
+      return b("finish", t("btn.finish"), "primary", "flag");
     case "rest":
       return b("backToWork", t("btn.backToWork"), "primary", "work");
     case "done":
@@ -59,7 +67,7 @@ function renderPips() {
   $("pips").hidden = S.state === "rest" || S.state === "done";
   $("pips").innerHTML = [0, 1, 2].map((i) => {
     const n = i + 1;
-    const done = S.round > n || (S.round === n && S.state === "timesup");
+    const done = S.round > n || (S.round === n && (S.state === "timesup" || S.state === "solution"));
     const cur = S.round === n && S.state === "running";
     const time = t("pip.time", { min: roundMin[i], ext: cur ? extLabel() : "" });
     return `<span class="pip ${done ? "done" : cur ? "cur" : ""}"><small>${t("pip.round", { n })}</small>${time}</span>`;
@@ -122,6 +130,8 @@ function timerView(now) {
         frac: 0,
         label: problem,
       };
+    case "solution":
+      return { cd: "00:00", phase: t("phase.outOfRounds"), frac: 0, label: problem };
     case "rest": {
       const r = now - openBlock().start;
       return { cd: r >= 3600000 ? hms(r) : hms(r).slice(3), phase: t("phase.resting"), frac: 1, label: t("top.resting") };
@@ -160,7 +170,7 @@ export function tick() {
   $("ringFg").style.strokeDashoffset = RING_LENGTH * (1 - clamp01(v.frac));
 
   // Live status first (stays readable on narrow tabs), app name last so the tab is always identifiable.
-  const titleKey = { running: "title.running", timesup: "title.timesUp", rest: "title.rest", done: "title.done" };
+  const titleKey = { running: "title.running", timesup: "title.timesUp", solution: "title.solution", rest: "title.rest", done: "title.done" };
   document.title = t(titleKey[S.state] ?? "title.idle", { cd: v.cd, round: S.round });
 
   if (ui.logOpen && S.blocks.length) renderSummary(now);
@@ -172,14 +182,17 @@ function tickMini(v, work) {
   d.getElementById("mSession").textContent =
     S.state === "idle" ? "" : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
   d.getElementById("mCd").textContent = v.cd;
-  d.getElementById("mStatus").textContent =
-    S.state === "running"
+  d.getElementById("mStatus").textContent = ui.askGiveUp
+    ? t("giveUp.askShort")
+    : S.state === "running"
       ? t("mini.round", { round: S.round, ext: extLabel() })
       : S.state === "timesup"
         ? t(S.round < 3 ? "mini.timesUp" : "mini.outOfRounds", { round: S.round })
-        : S.state === "rest"
-          ? t("mini.resting")
-          : v.phase;
+        : S.state === "solution"
+          ? t("mini.outOfRounds", { round: S.round })
+          : S.state === "rest"
+            ? t("mini.resting")
+            : v.phase;
   d.getElementById("mBar").style.width = `${clamp01(v.frac) * 100}%`;
   d.body.classList.toggle("lastmin", document.body.classList.contains("lastmin"));
 }

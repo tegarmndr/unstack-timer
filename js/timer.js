@@ -25,6 +25,7 @@ function startRound(minutes) {
 export function timesUp() {
   if (S.state !== "running") return;
   S.state = "timesup";
+  ui.askGiveUp = false; // there are new buttons to choose from
   ui.helpOpen = ui.howtoOpen = ui.showcaseOpen = false; // a popup would cover the buttons to choose from
   document.body.classList.add("alarm");
   unlockAudio();
@@ -71,6 +72,9 @@ function switchBlock(block) {
   S.blocks.push(block(now));
 }
 
+const DOUBLE_TAP = 500; // ms; the second tap of a double tap can land on the answer, which doesn't count
+let askedAt = 0;
+
 /** Keyed by the buttons' data-action. The page re-renders after each one. */
 export const actions = {
   startSession() {
@@ -104,6 +108,22 @@ export const actions = {
   },
   solved: () => endProblem(true),
   finish: () => endProblem(false),
+  /** Asks first, on the page itself: a browser dialog would stop the clock and may not show over the mini timer. */
+  giveUp() {
+    if (S.state === "timesup") silence();
+    ui.askGiveUp = true;
+    askedAt = Date.now();
+  },
+  keepTrying() {
+    ui.askGiveUp = false;
+  },
+  seeSolution() {
+    if (Date.now() - askedAt < DOUBLE_TAP) return;
+    silence();
+    clearTimeout(S.timer);
+    ui.askGiveUp = false;
+    S.state = "solution";
+  },
   rest() {
     switchBlock(restBlock);
     S.state = "rest";

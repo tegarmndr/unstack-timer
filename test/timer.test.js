@@ -23,6 +23,51 @@ test("a round runs for its length, then time is up", () => {
   assert.ok(isAlarmShowing());
 });
 
+test("seeing the solution asks first, and the round keeps running meanwhile", () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(4);
+  actions.giveUp();
+  assert.deepEqual([S.state, ui.askGiveUp], ["running", true]);
+  actions.keepTrying();
+  assert.deepEqual([S.state, ui.askGiveUp], ["running", false]);
+  actions.giveUp();
+  pass(6);
+  assert.deepEqual([S.state, ui.askGiveUp, isAlarmShowing()], ["timesup", false, true]);
+});
+
+test("giving up in round 1 stops the round and counts as done with the solution", () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(4);
+  actions.giveUp();
+  actions.seeSolution();
+  assert.equal(S.state, "running"); // a double tap isn't an answer
+  pass(1);
+  actions.seeSolution();
+  assert.deepEqual([S.state, ui.askGiveUp], ["solution", false]);
+  pass(19); // reading it: no alarm for the round that was stopped
+  assert.deepEqual([S.state, isAlarmShowing()], ["solution", false]);
+  actions.finish();
+  const [p] = problems();
+  assert.deepEqual([S.state, p.round, p.solved, p.end - p.start], ["ready", 1, false, 24 * MIN]);
+  assert.deepEqual([doneTotal(), solvedTotal()], [1, 0]);
+});
+
+test("giving up when time is up silences the alarm", () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(10);
+  actions.giveUp();
+  assert.ok(!isAlarmShowing());
+  actions.keepTrying();
+  assert.equal(S.state, "timesup");
+  actions.giveUp();
+  pass(1);
+  actions.seeSolution();
+  assert.equal(S.state, "solution");
+});
+
 test("popups close when time is up, so the buttons can be seen", () => {
   actions.startSession();
   actions.startProblem();

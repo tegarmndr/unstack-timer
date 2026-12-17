@@ -156,6 +156,19 @@ test("stored data that doesn't fit is ignored", async () => {
   assert.equal(S.state, "running");
 });
 
+test("reading the solution comes back without an alarm", async () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(3);
+  actions.giveUp();
+  pass(1);
+  actions.seeSolution();
+  await reopenAfter(5);
+  assert.deepEqual([S.state, isAlarmShowing(), worked()], ["solution", false, 9]);
+  actions.finish();
+  assert.deepEqual([S.state, S.blocks[0].problems[0].solved], ["ready", false]);
+});
+
 test("a second tab leaves the stored session alone until the first one closes", async () => {
   actions.startSession();
   actions.startProblem();

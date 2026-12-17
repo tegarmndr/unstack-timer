@@ -107,7 +107,15 @@ body {
 
 .acts {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+/* "See the solution", on its own line under the main buttons */
+.acts .sub {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .acts:empty {
@@ -131,6 +139,21 @@ button {
   color: var(--on-accent);
 }
 
+.b-quiet {
+  flex: none;
+  min-height: 30px;
+  padding: 0 12px;
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.b-quiet:hover {
+  color: var(--text);
+}
+
 .b-warn {
   border-color: var(--hint);
   background: var(--hint);
@@ -148,7 +171,8 @@ body[data-state="ready"] .status {
   color: var(--muted);
 }
 
-body[data-state="running"] {
+body[data-state="running"],
+body[data-state="solution"] {
   --ring: var(--accent);
 }
 
