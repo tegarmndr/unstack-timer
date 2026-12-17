@@ -163,6 +163,7 @@ const en = {
   "log.rename": "Click to rename",
   "log.inRound": "Round {round} · now",
   "log.solvedInRound": "Solved · round {round}",
+  "log.usedSolution": "With solution",
   "log.now": "now",
   "log.extra": "+{min} min extra time",
   "log.away": "{time} away, not counted",
@@ -218,7 +219,7 @@ const en = {
   "guide.round3":
     "Look up the method, but not the answer yet, and try once more. If it doesn't work out, the solution comes next.",
   "guide.timesUp1":
-    "Stuck? That's fine, you can stop trying on your own. Look for a hint in round 2 ({mins} min), or take {min} more minutes if you're close.",
+    "Stuck? That's fine. Look for a hint in round 2 ({mins} min), or take {min} more minutes if you're close.",
   "guide.timesUp2":
     "Still stuck? That's fine too. Look up the method in round 3 ({mins} min), or take {min} more minutes if you're close.",
   "guide.outOfRounds":
@@ -264,7 +265,7 @@ const en = {
   "help.logWithSolution":
     "<b>With solution</b> means you read the full solution. That's practice too. Try the problem again another day.",
   "help.knowMini":
-    "The <b>mini timer</b> (Chrome and Edge) stays on top of other apps. If you close it, click the page to bring it back. Its button turns it off.",
+    "The <b>mini timer</b> (Chrome and Edge) stays on top of other apps. If you close it, click the page to bring it back. Press <b>Mini timer</b> to turn it off.",
   "help.knowTab":
     "Your session stays in <b>this browser</b> until you press Done, even if you close the tab. The alarm can't ring while the tab is closed.",
   "help.knowShare": "<b>Share images</b> are made in your browser. Nothing is uploaded.",
@@ -330,7 +331,7 @@ const en = {
 const id = {
   locale: "id-ID",
 
-  tagline: "Timer drilling soal, biar tidak buntu di satu soal.",
+  tagline: "Timer drilling soal, biar tidak kelamaan di satu soal.",
   "help.link": "Cara kerja",
   "help.new": "Baru",
   "help.title": "Cara kerja",
@@ -353,27 +354,27 @@ const id = {
   "pip.time": "{min} menit{ext}",
   ext: ({ count, min }) => (count ? ` · +${min}${count > 1 ? ` ×${count}` : " mnt"}` : ""),
   tally: ({ done, solved, withSolution }) =>
-    `${done} soal · ${solved} berhasil` + (withSolution ? ` · ${done - solved} dengan solusi` : ""),
+    `${done} soal · ${solved} berhasil` + (withSolution ? ` · ${done - solved} pembahasan` : ""),
 
   "btn.startSession": "Mulai sesi",
   "btn.startTimer": "Mulai timer",
   "btn.rest": "Istirahat",
   "btn.endSession": "Akhiri sesi",
   "btn.solved": "Berhasil",
-  "btn.thinkMore": "Pikir {min} menit lagi",
+  "btn.thinkMore": "Tambah {min} menit",
   "btn.thinkMoreShort": "+{min} mnt",
-  "btn.nextRound": "Lanjut ronde {round}",
+  "btn.nextRound": "Lanjut ke ronde {round}",
   "btn.nextRoundShort": "Lanjut",
-  "btn.finish": "Selesaikan soal",
+  "btn.finish": "Soal selesai",
   "btn.giveUp": "Lihat pembahasan",
   "btn.keepTrying": "Lanjut mencoba",
   "btn.seeSolution": "Ya, lihat pembahasan",
   "btn.seeSolutionShort": "Ya, lihat",
-  "btn.backToWork": "Kembali kerja",
+  "btn.backToWork": "Lanjut latihan",
   "btn.done": "Selesai",
   "giveUp.ask": "Berhenti di sini dan lihat pembahasannya?",
   "giveUp.askShort": "Lihat pembahasan?",
-  "giveUp.note": "Tidak apa-apa. Di riwayat, soal ini akan tercatat Dengan solusi.",
+  "giveUp.note": "Tidak apa-apa. Di riwayat, soal ini ditandai Pakai pembahasan.",
   "confirm.endSession": "Akhiri sesi ini? Setelah ini kamu akan melihat ringkasannya.",
   "confirm.finishSession":
     "Hapus sesi ini? Ringkasan, judul soal, dan durasinya akan terhapus. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
@@ -393,7 +394,7 @@ const id = {
 
   "notify.title": "Waktu habis",
   "notify.roundOver":
-    "Ronde {round} selesai. Masih buntu? Tidak apa-apa, sekarang kamu boleh melihat sedikit lebih banyak.",
+    "Ronde {round} selesai. Masih buntu? Tidak apa-apa, di ronde berikutnya kamu boleh cari bantuan.",
   "notify.outOfRounds": "Kamu sudah cukup mencoba. Sekarang baca pembahasannya, lalu lanjut.",
 
   "bar.settings": "Pengaturan",
@@ -410,23 +411,23 @@ const id = {
   "invite.copy": "Salin teks dan link",
   "invite.more": "Aplikasi lain",
   "invite.copyFailed": "Tidak bisa menyalin di sini. Blok teks di atas, lalu salin sendiri.",
-  "invite.shareFailed": "Fitur bagikan tidak tersedia di sini. Coba Salin teks dan link.",
+  "invite.shareFailed": "Tidak bisa membagikan dari sini. Coba Salin teks dan link.",
 
   // "What you get": example results
-  "showcase.title": "Yang kamu dapatkan",
-  "showcase.open": "Lihat yang kamu dapatkan",
+  "showcase.title": "Contoh hasil",
+  "showcase.open": "Lihat contoh hasilnya",
   "showcase.close": "Tutup",
-  "showcase.note": "Contoh dari sesi yang sudah selesai, dalam bahasa dan warnamu.",
+  "showcase.note": "Dari satu contoh sesi, mengikuti bahasa dan warna pilihanmu.",
   "showcase.shareTitle": "Bagikan hasilmu",
   "showcase.share": "Setelah sesi berakhir, hasilnya bisa dibagikan sebagai gambar: ringkasan, semua soal, atau linimasa.",
-  "showcase.historyTitle": "Lihat waktumu dipakai untuk apa",
+  "showcase.historyTitle": "Tahu waktumu habis di soal mana",
   "showcase.history":
-    "Riwayat mencatat setiap soal: berapa lama dikerjakan, dan apakah kamu berhasil sendiri atau perlu pembahasan.",
+    "Riwayat mencatat setiap soal: berapa lama dikerjakan, dan apakah kamu bisa mengerjakannya sendiri atau perlu pembahasan.",
   "showcase.miniTitle": "Waktu selalu terlihat",
   "showcase.mini": "Di Chrome dan Edge, timer mini tetap tampil di atas jendela lain.",
   "example.topic": "Persiapan ujian",
   "example.problem1": "Sudut segitiga",
-  "example.problem2": "Soal cerita kuadrat",
+  "example.problem2": "Persamaan kuadrat",
   "example.problem3": "Bunga majemuk",
   "example.problem4": "Past tense, latihan 4",
   "example.problem5": "Kalimat pasif, latihan 2",
@@ -435,52 +436,53 @@ const id = {
   "settings.rounds": "Durasi ronde",
   "settings.inMinutes": "dalam menit",
   "settings.round": "Ronde {n}",
-  "settings.reset": "Kembalikan ke bawaan",
-  "settings.invalid": "Gunakan bilangan bulat dari {min} sampai {max}.",
+  "settings.reset": "Kembalikan ke default",
+  "settings.invalid": "Isi angka bulat dari {min} sampai {max}.",
   "settings.nextRound": "Perubahan berlaku mulai ronde berikutnya.",
-  "settings.default": "Bawaan: {defaults} menit.",
-  "settings.defaultWas": "Bawaannya {defaults} menit.",
+  "settings.default": "Default: {defaults} menit.",
+  "settings.defaultWas": "Default-nya {defaults} menit.",
   "settings.theme": "Tema",
   "theme.system": "Sistem",
   "theme.light": "Terang",
   "theme.dark": "Gelap",
   "settings.colour": "Warna",
   "palette.violet": "Ungu",
-  "palette.rose": "Mawar",
-  "palette.peach": "Persik",
+  "palette.rose": "Merah muda",
+  "palette.peach": "Peach",
   "palette.teal": "Toska",
-  "palette.sky": "Langit",
+  "palette.sky": "Biru",
   "settings.language": "Bahasa",
 
   "log.title": "Ringkasan sesi",
   "log.started": "Mulai {time}",
-  "log.workTime": "Waktu kerja",
+  "log.workTime": "Waktu latihan",
   "log.restTime": "Waktu istirahat",
   "log.problems": "Soal",
   "log.solved": "Berhasil",
-  "log.withSolution": "Dengan solusi",
-  "log.work": "Kerja {n}",
+  "log.withSolution": "Pembahasan",
+  "log.work": "Latihan {n}",
   "log.rest": "Istirahat {n}",
   "log.problem": "Soal {n}",
   "log.nameOf": "Judul soal {n}",
   "log.rename": "Klik untuk mengganti judul",
   "log.inRound": "Ronde {round} · sekarang",
   "log.solvedInRound": "Berhasil · ronde {round}",
+  "log.usedSolution": "Pakai pembahasan",
   "log.now": "sekarang",
   "log.extra": "+{min} menit tambahan",
-  "log.away": "{time} tidak di sini, tidak dihitung",
+  "log.away": "Ditinggal {time}, tidak dihitung",
   "log.empty": "Riwayat sesimu akan muncul di sini setelah kamu memulai sesi.",
 
-  "share.topic": "Apa yang kamu latih?",
+  "share.topic": "Tadi latihan apa?",
   "share.topicHint": "Opsional, tampil di gambar",
-  "share.topicPlaceholder": "mis. Trigonometri",
+  "share.topicPlaceholder": "Contoh: Trigonometri",
   "share.format": "Gambar",
-  "share.summary": "Ringkas",
+  "share.summary": "Ringkasan",
   "share.summaryNote": "Total waktu, jumlah soal, dan topik. Potret, 4:5.",
   "share.problems": "Per soal",
   "share.problemsNote": "Judul, durasi, dan hasil setiap soal. Story, 9:16.",
   "share.timeline": "Linimasa",
-  "share.timelineNote": "Urutan blok kerja dan istirahatmu. Persegi, 1:1.",
+  "share.timelineNote": "Urutan waktu latihan dan istirahatmu. Persegi, 1:1.",
   "share.problemCount": "{done} soal",
   "share.more": "+{count} lagi",
   "share.share": "Bagikan",
@@ -489,81 +491,81 @@ const id = {
   "share.saved": "Gambar tersimpan.",
   "share.copied": "Tersalin. Tempel di mana saja.",
   "share.copyFailed": "Tidak bisa menyalin di sini. Coba Unduh gambar.",
-  "share.shareFailed": "Berbagi tidak tersedia di sini. Coba Unduh gambar atau Salin teks.",
+  "share.shareFailed": "Tidak bisa membagikan dari sini. Coba Unduh gambar atau Salin teks.",
   "share.duration": ({ h, m }) => (h ? `${h}j ${String(m).padStart(2, "0")}m` : `${m}m`),
-  "share.focused": "latihan fokus",
+  "share.focused": "total latihan",
   "share.topicPill": "Topik · {topic}",
   "share.headline": ({ done, solved }) => {
-    if (!done) return "Tetap berlatih hari ini";
-    if (solved === done) return done === 1 ? "Berhasil memecahkannya sendiri" : `${done} dari ${done}, semua berhasil sendiri`;
-    if (solved > 0) return `Berhasil ${solved} dari ${done} soal sendiri`;
+    if (!done) return "Hari ini tetap latihan";
+    if (solved === done) return done === 1 ? "1 soal berhasil kukerjakan sendiri" : `${done} soal, semuanya berhasil kukerjakan sendiri`;
+    if (solved > 0) return `${solved} dari ${done} soal berhasil kukerjakan sendiri`;
     return done === 1
-      ? "Mengerjakan satu soal dan belajar dari solusinya"
-      : `Mengerjakan ${done} soal dan belajar dari setiap solusinya`;
+      ? "Mengerjakan satu soal dan belajar dari pembahasannya"
+      : `Mengerjakan ${done} soal dan belajar dari setiap pembahasannya`;
   },
   "share.text": ({ topic, duration, done, solved }) => {
-    const parts = [`${duration} latihan fokus`];
-    if (done) parts.push(`${done} soal`, `${solved} berhasil sendiri`);
+    const parts = [`latihan ${duration}`];
+    if (done) parts.push(`${done} soal`, `${solved} berhasil kukerjakan sendiri`);
     return `Hari ini di Unstuck${topic ? ` (${topic})` : ""}: ${parts.join(" · ")} 💪`;
   },
 
-  "guide.idle": "Siapkan soal pertamamu, lalu tekan Mulai sesi. Kamu kerjakan soalnya, Unstuck yang jaga waktunya.",
+  "guide.idle": "Siapkan soal pertamamu, lalu tekan Mulai sesi. Kamu kerjakan soalnya, Unstuck yang menghitung waktunya.",
   "guide.ready":
-    "Pilih satu soal, lalu tekan Mulai timer. Coba sendiri selama {r1} menit. Tidak harus berhasil.",
+    "Pilih satu soal, lalu tekan Mulai timer. Coba sendiri selama {r1} menit. Tidak harus sampai ketemu jawabannya.",
   "guide.extra": "Tambahan {min} menit. Tekan Berhasil kalau jawabannya sudah ketemu.",
   "guide.round1":
     "Coba dulu tanpa buku atau catatan. Kalau belum ketemu, tidak apa-apa: setelah ini kamu boleh cari petunjuk.",
   "guide.round2":
-    "Cari petunjuk, misalnya topik atau langkah pertamanya, lalu coba lagi. Butuh petunjuk itu bagian dari metodenya.",
+    "Cari petunjuk, misalnya topik atau langkah pertamanya, lalu coba lagi. Butuh petunjuk itu wajar, memang bagian dari metodenya.",
   "guide.round3":
     "Lihat caranya, tapi jangan jawabannya dulu, lalu coba sekali lagi. Kalau belum berhasil, setelah ini kamu boleh baca pembahasannya.",
   "guide.timesUp1":
-    "Buntu? Tidak apa-apa, kamu boleh berhenti mencoba sendiri. Cari petunjuk di ronde 2 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
+    "Buntu? Tidak apa-apa. Cari petunjuk di ronde 2 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
   "guide.timesUp2":
     "Masih buntu? Tetap tidak apa-apa. Lihat caranya di ronde 3 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
   "guide.outOfRounds":
-    "Kamu sudah cukup mencoba, jadi boleh menyerah di sini. Baca pembahasannya, ambil yang bisa kamu pahami, lalu tekan Selesaikan soal dan lanjut ke soal berikutnya.",
+    "Kamu sudah cukup mencoba, jadi boleh menyerah di sini. Baca pembahasannya, pahami sebisamu, lalu tekan Soal selesai dan lanjut ke soal berikutnya.",
   "guide.solution":
-    "Baca pembahasannya, ambil yang bisa kamu pahami, lalu tekan Selesaikan soal dan lanjut ke soal berikutnya.",
-  "guide.rest": "Waktu kerjamu dijeda. Tekan Kembali kerja kalau sudah siap.",
+    "Baca pembahasannya, pahami sebisamu, lalu tekan Soal selesai dan lanjut ke soal berikutnya.",
+  "guide.rest": "Waktu latihanmu dijeda. Tekan Lanjut latihan kalau sudah siap.",
   "guide.done":
     "Tombol Selesai menghapus ringkasan ini. Kalau ingin menyimpannya, unduh gambar atau salin teksnya dulu.",
   "restored.running": "Rondemu masih berjalan. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
   "restored.runningAway":
-    "Kamu pergi cukup lama, jadi waktu itu tidak dihitung. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
-  "restored.away": "Kamu pergi cukup lama, jadi waktu itu tidak dihitung.",
+    "Kamu sempat pergi cukup lama, jadi waktunya tidak dihitung. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
+  "restored.away": "Kamu sempat pergi cukup lama, jadi waktunya tidak dihitung.",
 
   "help.focusTitle": "Kenapa pakai Unstuck?",
   "help.focus":
-    "Kamu tinggal fokus mengerjakan soal. Tidak perlu melirik jam, atau memikirkan sudah berapa lama dan kapan harus berhenti. Unstuck yang menjaga waktunya, dan alarmnya memberi tahu kapan saatnya lanjut, jadi kamu tidak tenggelam di satu soal.",
+    "Kamu tinggal fokus mengerjakan soal. Tidak perlu melirik jam, atau memikirkan sudah berapa lama dan kapan harus berhenti. Unstuck yang menghitung waktunya, dan alarmnya memberi tahu kapan saatnya lanjut, jadi kamu tidak kelamaan di satu soal.",
   "help.whatTitle": "Apa itu Unstuck?",
   "help.what":
     "Unstuck adalah timer untuk <b>drilling</b>, yaitu berlatih dengan mengerjakan banyak soal satu per satu. Setiap soal punya batas waktu, jadi satu soal yang sulit tidak menghabiskan waktu belajarmu.",
   "help.roundsTitle": "Tiga ronde untuk setiap soal",
   "help.lead":
-    "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, berhenti dulu dan lihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya. <b>Kamu juga boleh menyerah lebih cepat, dan itu tidak apa-apa. Memang begitu metodenya.</b>",
+    "Setiap soal dikerjakan dalam paling banyak tiga ronde. Kalau waktunya habis dan kamu masih buntu, lanjut ke ronde berikutnya. Di setiap ronde, bantuan yang boleh kamu lihat bertambah. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya. <b>Kamu juga boleh menyerah lebih cepat, dan itu tidak apa-apa. Memang begitu metodenya.</b>",
   "help.colRound": "Ronde",
   "help.colUse": "Yang boleh dilihat",
   "help.minutes": "{min} menit",
   "help.use1": "Belum ada. Coba sendiri dulu.",
   "help.use2": "Petunjuk, misalnya catatan di buku atau langkah pertamanya.",
-  "help.use3": "Caranya, misalnya dari contoh soal yang mirip, tapi jangan jawabannya.",
+  "help.use3": "Cara pengerjaannya, misalnya dari contoh soal yang mirip, tapi belum jawabannya.",
   "help.after": "Setelah itu",
   "help.useAfter": "Pembahasan lengkapnya.",
-  "help.own": "Soal dan materinya dari kamu. Unstuck yang menjaga waktunya.",
+  "help.own": "Soal dan materinya kamu siapkan sendiri. Unstuck yang menghitung waktunya.",
   "help.sound": "Nyalakan <b>suara</b>. Alarmnya berbunyi sekitar 30 detik.",
   "help.notifications":
     "Izinkan <b>notifikasi</b> saat browser memintanya, supaya kamu tahu waktunya habis saat sedang di tab lain.",
   "help.phone":
-    "<b>Di HP</b>, biarkan layar menyala dan tetap di halaman ini, karena alarmnya bisa tidak berbunyi. Paling enak dipakai di komputer.",
+    "<b>Di HP</b>, biarkan layar menyala dan tetap di halaman ini. Kalau tidak, alarmnya mungkin tidak berbunyi. Paling enak dipakai di komputer.",
   "help.logTitle": "Membaca riwayat",
   "help.logProblems":
     "Durasi soal dihitung dari Mulai timer sampai soalnya selesai. Klik judulnya untuk menggantinya.",
   "help.logSolved": "<b>Berhasil</b> berarti kamu menemukan jawabannya sendiri, dengan atau tanpa petunjuk.",
   "help.logWithSolution":
-    "<b>Dengan solusi</b> berarti kamu membaca pembahasan lengkapnya. Itu juga latihan. Coba lagi soalnya di hari lain.",
+    "<b>Pakai pembahasan</b> berarti kamu membaca pembahasan lengkapnya. Itu juga latihan. Coba lagi soalnya di hari lain.",
   "help.knowMini":
-    "<b>Timer mini</b> (Chrome dan Edge) selalu tampil di atas aplikasi lain. Kalau tertutup, klik halaman ini untuk memunculkannya lagi. Tombolnya bisa mematikannya.",
+    "<b>Timer mini</b> (Chrome dan Edge) selalu tampil di atas aplikasi lain. Kalau tertutup, klik halaman ini untuk memunculkannya lagi. Untuk mematikannya, tekan tombol <b>Timer mini</b>.",
   "help.knowTab":
     "Sesimu tersimpan di <b>browser ini</b> sampai kamu menekan Selesai, walaupun tab-nya ditutup. Alarm tidak bisa berbunyi selama tab tertutup.",
   "help.knowShare": "<b>Gambar untuk dibagikan</b> dibuat di browsermu. Tidak ada yang diunggah.",
@@ -572,43 +574,43 @@ const id = {
     "Melihat jawaban bukan tanda kamu tidak mampu. Itu memang bagian dari prosesnya. Soal yang hari ini perlu pembahasan bisa terasa tidak asing lagi saat kamu bertemu soal yang mirip.",
   "help.whyTitle": "Kenapa ada Unstuck",
   "help.why":
-    "Unstuck awalnya timer untuk latihan coding. Dulu saya memaksakan diri harus paham setiap soal sendiri. Lama-lama saya belajar menerima kalau memang belum bisa, dan ternyata paham bisa datang setelah melihat jawabannya dulu. Jadi Unstuck memberi waktu untuk mencoba, lalu memberi tahu kapan boleh melihat. Cara ini berlaku untuk pelajaran apa saja.",
+    "Unstuck awalnya timer untuk latihan coding. Dulu saya memaksakan diri harus paham setiap soal sendiri. Lama-lama saya belajar menerima kalau memang belum bisa, dan ternyata paham bisa datang setelah melihat jawabannya dulu. Jadi Unstuck memberi waktu untuk mencoba, lalu memberi tahu kapan waktunya melihat jawaban. Cara ini berlaku untuk pelajaran apa saja.",
 
   // "How to use": the user guide (inline HTML allowed)
   "howto.title": "Cara pakai",
-  "howto.note": "Semua tombol, dari memulai sesi sampai membagikannya.",
+  "howto.note": "Penjelasan semua tombol, dari memulai sesi sampai membagikan hasilnya.",
   "howto.mention": "Siap mencoba?",
   "howto.open": "Lihat cara pakainya langkah demi langkah",
   "howto.prepareTitle": "1. Siapkan dulu",
   "howto.prepareProblems":
     "Pilih beberapa soal yang ada pembahasannya, lalu taruh buku atau catatan di dekatmu. Keduanya baru dipakai mulai ronde 2.",
   "howto.workTitle": "2. Kerjakan satu soal",
-  "howto.startSession": "Tekan <b>Mulai sesi</b> saat mulai berlatih. Waktu kerjamu dihitung dari sini.",
+  "howto.startSession": "Tekan <b>Mulai sesi</b> saat mulai berlatih. Waktu latihanmu dihitung dari sini.",
   "howto.startTimer":
     "Kalau soalnya sudah di depanmu, tekan <b>Mulai timer</b>. Ronde 1 dimulai, dan kamu boleh pindah ke tab atau jendela lain.",
   "howto.solved": "Kalau jawabannya ketemu, tekan <b>Berhasil</b>. Tidak perlu menunggu alarm.",
   "howto.giveUp":
-    "Kalau ingin berhenti, tekan <b>Lihat pembahasan</b>. Boleh di ronde mana pun, dan akan ada pertanyaan dulu kalau-kalau tidak sengaja tertekan.",
+    "Kalau ingin berhenti, tekan <b>Lihat pembahasan</b>. Boleh di ronde mana pun, dan Unstuck akan bertanya dulu, siapa tahu tombolnya tidak sengaja tertekan.",
   "howto.alarmTitle": "3. Saat alarm berbunyi",
   "howto.alarm": "Rondenya sudah habis. Tekan tombol yang sesuai, dan alarmnya berhenti.",
   "howto.colButton": "Tombol",
   "howto.colWhen": "Kapan ditekan",
-  "howto.nextRound": "Kamu buntu. Di ronde berikutnya kamu boleh melihat sedikit lebih banyak.",
+  "howto.nextRound": "Kamu buntu. Di ronde berikutnya kamu boleh cari bantuan lebih banyak.",
   "howto.thinkMore": "Sudah hampir ketemu. Boleh dipakai lebih dari sekali.",
   "howto.solvedLate": "Jawabannya sudah ketemu.",
   "howto.giveUpLate": "Kamu ingin melewati sisa rondenya dan langsung baca pembahasannya.",
   "howto.finish": "Muncul setelah ronde 3, atau setelah <b>Lihat pembahasan</b>. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
-  "howto.betweenTitle": "4. Di antara soal",
-  "howto.nextProblem": "Kamu siap untuk soal berikutnya. Soal baru mulai lagi dari ronde 1.",
-  "howto.rest": "Kamu butuh jeda. Waktu kerjamu berhenti sampai kamu menekan <b>Kembali kerja</b>.",
-  "howto.endSession": "Latihanmu sudah cukup. Ringkasan sesinya akan muncul.",
+  "howto.betweenTitle": "4. Setelah satu soal selesai",
+  "howto.nextProblem": "Kamu siap lanjut ke soal berikutnya. Soal baru mulai lagi dari ronde 1.",
+  "howto.rest": "Kamu mau istirahat sebentar. Waktu latihanmu berhenti sampai kamu menekan <b>Lanjut latihan</b>.",
+  "howto.endSession": "Kamu sudah selesai latihan. Ringkasan sesinya akan muncul.",
   "howto.shareTitle": "Membagikan sesi",
   "howto.shareTopic": "Setelah <b>Akhiri sesi</b>, gulir ringkasannya ke bawah. Kamu bisa menambahkan topik untuk ditampilkan di gambar.",
   "howto.shareImage":
-    "Pilih gambarnya: <b>Ringkas</b> untuk totalnya, <b>Per soal</b> untuk setiap soal, atau <b>Linimasa</b> untuk waktu kerja dan istirahat.",
+    "Pilih gambarnya: <b>Ringkasan</b> untuk totalnya, <b>Per soal</b> untuk setiap soal, atau <b>Linimasa</b> untuk waktu latihan dan istirahat.",
   "howto.shareSend": "Tekan <b>Unduh gambar</b> atau <b>Salin teks</b>. Di beberapa browser ada juga tombol <b>Bagikan</b>.",
-  "howto.shareDone": "Tombol <b>Selesai</b> menghapus sesinya, jadi simpan dulu yang ingin kamu simpan.",
-  "howto.names": "Judul soal paling panjang {chars} karakter, dan ikut tampil di gambar <b>Per soal</b>.",
+  "howto.shareDone": "Tombol <b>Selesai</b> menghapus sesinya, jadi simpan dulu hasilnya kalau masih perlu.",
+  "howto.names": "Judul soal maksimal {chars} karakter, dan ikut tampil di gambar <b>Per soal</b>.",
   "howto.miniTitle": "Timer mini",
   "howto.miniButtons": "Tombolnya sama, jadi kamu bisa lanjut ke ronde berikutnya tanpa kembali ke halaman ini.",
   "howto.settingsTitle": "Mengubah pengaturan",
@@ -617,7 +619,7 @@ const id = {
   "howto.settingsLook": "Tema, warna, dan bahasa langsung berubah, termasuk di gambar untuk dibagikan.",
   "howto.leaveTitle": "Menutup atau memuat ulang halaman",
   "howto.away":
-    "Kalau kamu pergi lebih dari sekitar 30 menit, waktunya tidak dihitung sebagai waktu kerja, dan rondenya lanjut dari posisi terakhir.",
+    "Kalau kamu pergi lebih dari sekitar 30 menit, waktunya tidak dihitung sebagai waktu latihan, dan rondenya lanjut dari posisi terakhir.",
   "howto.oneTab": "Pakai satu tab saja. Hanya tab pertama yang kamu buka yang menyimpan sesinya.",
   "howto.troubleTitle": "Kalau ada yang tidak berfungsi",
   "howto.noAlarm":

@@ -37,7 +37,7 @@ function historyHtml(blocks) {
   const rows = blocks.map((b) => {
     const problems = (b.problems ?? []).map(
       (p) => `<li><span>${p.name}</span>
-        <span class="muted">${t(p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round })}</span>
+        <span class="muted">${t(p.solved ? "log.solvedInRound" : "log.usedSolution", { round: p.round })}</span>
         <span class="mono">${hms(elapsed(p))}</span></li>`,
     );
     return `<div class="row ${b.type}">

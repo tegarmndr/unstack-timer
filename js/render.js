@@ -203,7 +203,7 @@ function tickMini(v, work) {
 function problemRows(block) {
   if (!block.problems?.length) return "";
   const rows = block.problems.map((p) => {
-    const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.withSolution", { round: p.round });
+    const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.usedSolution", { round: p.round });
     return `<li>
       <label class="problem-name" title="${t("log.rename")}">
         <input type="text" data-problem="${p.n}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.problem", { n: p.n })}"
