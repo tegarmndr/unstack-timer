@@ -53,8 +53,16 @@ const en = {
   "btn.nextRound": "Go to round {round}",
   "btn.nextRoundShort": "Next round",
   "btn.finish": "Finish problem",
+  "btn.giveUp": "See the solution",
+  "btn.keepTrying": "Keep trying",
+  "btn.seeSolution": "Yes, see the solution",
+  "btn.seeSolutionShort": "Yes, see it",
   "btn.backToWork": "Back to work",
   "btn.done": "Done",
+  // The question after "See the solution"
+  "giveUp.ask": "Stop here and see the solution?",
+  "giveUp.askShort": "See the solution?",
+  "giveUp.note": "That's fine. Your history will show this problem as With solution.",
   "confirm.endSession": "End this session? You'll see a summary of it next.",
   "confirm.finishSession":
     "Clear this session? The summary, problem names and times will be deleted. To keep them, cancel and download the image or copy the text first.",
@@ -63,6 +71,7 @@ const en = {
   "title.idle": "Unstuck",
   "title.running": "{cd} · Round {round} · Unstuck",
   "title.timesUp": "⏰ Time's up · Unstuck",
+  "title.solution": "Time for the solution · Unstuck",
   "title.rest": "Resting · {cd} · Unstuck",
   "title.done": "Session complete · Unstuck",
 
@@ -203,6 +212,8 @@ const en = {
     "Still stuck? That's fine too. Look up the method in round 3 ({mins} min), or take {min} more minutes if you're close.",
   "guide.outOfRounds":
     "You gave it a fair try, so it's OK to give up here. Read the solution, take what you can from it, then press Finish problem and go on to the next one.",
+  "guide.solution":
+    "Read the solution, take what you can from it, then press Finish problem and go on to the next one.",
   "guide.rest": "Your work time is paused. Press Back to work when you're ready.",
   "guide.done": "Done clears this summary. To keep it, download the image or copy the text first.",
   // Instead of the line above, right after a session was put back
@@ -220,7 +231,7 @@ const en = {
     "Unstuck is a timer for <b>drilling</b>: practising by working through many problems, one after another. Each problem has a time limit, so a hard one doesn't use up your study time.",
   "help.roundsTitle": "How the rounds work",
   "help.lead":
-    "Each problem gets up to three rounds. When a round ends and you're still stuck, stop and look up a little more. After the last one, read the solution and go on to the next problem. <b>Giving up at that point is fine. It's how the method works.</b>",
+    "Each problem gets up to three rounds. When a round ends and you're still stuck, stop and look up a little more. After the last one, read the solution and go on to the next problem. <b>You can also give up sooner, and that's fine. It's how the method works.</b>",
   "help.colRound": "Round",
   "help.colUse": "What you can look at",
   "help.minutes": "{min} min",
@@ -266,6 +277,8 @@ const en = {
   "howto.startTimer":
     "With the problem in front of you, press <b>Start timer</b>. Round 1 begins, and you can switch to another tab or window.",
   "howto.solved": "If you find the answer, press <b>Solved</b>. You don't have to wait for the alarm.",
+  "howto.giveUp":
+    "If you'd rather stop, press <b>See the solution</b>. You can do that in any round, and it asks first in case you pressed it by accident.",
   "howto.alarmTitle": "3. When the alarm rings",
   "howto.alarm": "The round is over. Press the button that fits, and the alarm stops.",
   "howto.colButton": "Button",
@@ -273,7 +286,7 @@ const en = {
   "howto.nextRound": "You're stuck. In the next round you can look up a little more.",
   "howto.thinkMore": "You're close. You can use it more than once.",
   "howto.solvedLate": "You have the answer.",
-  "howto.finish": "Shown after round 3. Read the solution first, then press it to go on.",
+  "howto.finish": "Shown after round 3, or after <b>See the solution</b>. Read the solution first, then press it to go on.",
   "howto.betweenTitle": "4. Between problems",
   "howto.nextProblem": "You're ready for the next problem. It starts at round 1 again.",
   "howto.rest": "You need a break. Your work time pauses until you press <b>Back to work</b>.",
@@ -340,8 +353,15 @@ const id = {
   "btn.nextRound": "Lanjut ronde {round}",
   "btn.nextRoundShort": "Lanjut",
   "btn.finish": "Selesaikan soal",
+  "btn.giveUp": "Lihat pembahasan",
+  "btn.keepTrying": "Lanjut mencoba",
+  "btn.seeSolution": "Ya, lihat pembahasan",
+  "btn.seeSolutionShort": "Ya, lihat",
   "btn.backToWork": "Kembali kerja",
   "btn.done": "Selesai",
+  "giveUp.ask": "Berhenti di sini dan lihat pembahasannya?",
+  "giveUp.askShort": "Lihat pembahasan?",
+  "giveUp.note": "Tidak apa-apa. Di riwayat, soal ini akan tercatat Dengan solusi.",
   "confirm.endSession": "Akhiri sesi ini? Setelah ini kamu akan melihat ringkasannya.",
   "confirm.finishSession":
     "Hapus sesi ini? Ringkasan, judul soal, dan durasinya akan terhapus. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
@@ -349,6 +369,7 @@ const id = {
   "title.idle": "Unstuck",
   "title.running": "{cd} · Ronde {round} · Unstuck",
   "title.timesUp": "⏰ Waktu habis · Unstuck",
+  "title.solution": "Saatnya lihat pembahasan · Unstuck",
   "title.rest": "Istirahat · {cd} · Unstuck",
   "title.done": "Sesi selesai · Unstuck",
 
@@ -481,6 +502,8 @@ const id = {
     "Masih buntu? Tetap tidak apa-apa. Lihat caranya di ronde 3 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
   "guide.outOfRounds":
     "Kamu sudah cukup mencoba, jadi boleh menyerah di sini. Baca pembahasannya, ambil yang bisa kamu pahami, lalu tekan Selesaikan soal dan lanjut ke soal berikutnya.",
+  "guide.solution":
+    "Baca pembahasannya, ambil yang bisa kamu pahami, lalu tekan Selesaikan soal dan lanjut ke soal berikutnya.",
   "guide.rest": "Waktu kerjamu dijeda. Tekan Kembali kerja kalau sudah siap.",
   "guide.done":
     "Tombol Selesai menghapus ringkasan ini. Kalau ingin menyimpannya, unduh gambar atau salin teksnya dulu.",
@@ -497,7 +520,7 @@ const id = {
     "Unstuck adalah timer untuk <b>drilling</b>, yaitu berlatih dengan mengerjakan banyak soal satu per satu. Setiap soal punya batas waktu, jadi satu soal yang sulit tidak menghabiskan waktu belajarmu.",
   "help.roundsTitle": "Tiga ronde untuk setiap soal",
   "help.lead":
-    "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, berhenti dulu dan lihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya. <b>Menyerah di titik itu tidak apa-apa. Memang begitu metodenya.</b>",
+    "Setiap soal punya paling banyak tiga ronde. Kalau satu ronde habis dan kamu masih buntu, berhenti dulu dan lihat sedikit lebih banyak. Setelah ronde terakhir, baca pembahasannya, lalu lanjut ke soal berikutnya. <b>Kamu juga boleh menyerah lebih cepat, dan itu tidak apa-apa. Memang begitu metodenya.</b>",
   "help.colRound": "Ronde",
   "help.colUse": "Yang boleh dilihat",
   "help.minutes": "{min} menit",
@@ -543,6 +566,8 @@ const id = {
   "howto.startTimer":
     "Kalau soalnya sudah di depanmu, tekan <b>Mulai timer</b>. Ronde 1 dimulai, dan kamu boleh pindah ke tab atau jendela lain.",
   "howto.solved": "Kalau jawabannya ketemu, tekan <b>Berhasil</b>. Tidak perlu menunggu alarm.",
+  "howto.giveUp":
+    "Kalau ingin berhenti, tekan <b>Lihat pembahasan</b>. Boleh di ronde mana pun, dan akan ada pertanyaan dulu kalau-kalau tidak sengaja tertekan.",
   "howto.alarmTitle": "3. Saat alarm berbunyi",
   "howto.alarm": "Rondenya sudah habis. Tekan tombol yang sesuai, dan alarmnya berhenti.",
   "howto.colButton": "Tombol",
@@ -550,7 +575,7 @@ const id = {
   "howto.nextRound": "Kamu buntu. Di ronde berikutnya kamu boleh melihat sedikit lebih banyak.",
   "howto.thinkMore": "Sudah hampir ketemu. Boleh dipakai lebih dari sekali.",
   "howto.solvedLate": "Jawabannya sudah ketemu.",
-  "howto.finish": "Muncul setelah ronde 3. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
+  "howto.finish": "Muncul setelah ronde 3, atau setelah <b>Lihat pembahasan</b>. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
   "howto.betweenTitle": "4. Di antara soal",
   "howto.nextProblem": "Kamu siap untuk soal berikutnya. Soal baru mulai lagi dari ronde 1.",
   "howto.rest": "Kamu butuh jeda. Waktu kerjamu berhenti sampai kamu menekan <b>Kembali kerja</b>.",

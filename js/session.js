@@ -57,6 +57,7 @@ function valid(s) {
       return last.type === "work" && last.end === null && !inProblem;
     case "running":
     case "timesup":
+    case "solution":
       return inProblem && isRound(s.round) && isTime(s.endAt) && s.roundTotal > 0;
     case "rest":
       return last.type === "rest" && last.end === null;

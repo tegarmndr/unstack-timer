@@ -56,7 +56,8 @@ const miniHtml = () => `
   <div class="mini-status">${t("mini.round", { round: 1, ext: "" })}</div>
   <div class="mini-time mono">06:27</div>
   <div class="mini-bar"><div></div></div>
-  <div class="mini-button">${t("btn.solved")}</div>`;
+  <div class="mini-button">${t("btn.solved")}</div>
+  <div class="mini-quiet">${t("btn.giveUp")}</div>`;
 
 let stale = true; // the images don't match the current language and colours
 let latest = 0;

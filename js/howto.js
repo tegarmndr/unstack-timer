@@ -28,7 +28,7 @@ const howtoHtml = () => `
   </section>
   <section class="sec">
     <h3>${t("howto.workTitle")}</h3>
-    <ol class="steps">${items("howto.startSession", "howto.startTimer", "howto.solved")}</ol>
+    <ol class="steps">${items("howto.startSession", "howto.startTimer", "howto.solved", "howto.giveUp")}</ol>
   </section>
   <section class="sec">
     <h3>${t("howto.alarmTitle")}</h3>
