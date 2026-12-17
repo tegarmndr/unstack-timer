@@ -48,10 +48,11 @@
       <img class="logo" src="favicon.svg" alt="" width="32" height="32">
       <div>
         <h1>Unstuck</h1>
-        <div class="tagline">
-          <span data-i18n="tagline">A timer for drilling problems without getting stuck.</span>
+        <div class="tagline" data-i18n="tagline">A timer for drilling problems without getting stuck.</div>
+        <div class="links">
           <button type="button" class="link" data-action="openHelp" id="helpBtn"
             aria-haspopup="dialog"><span data-i18n="help.link">How it works</span><span class="new" id="helpNew" data-i18n="help.new" hidden>New</span></button>
+          <button type="button" class="link" data-action="openShowcase" aria-haspopup="dialog" data-i18n="showcase.title">What you get</button>
         </div>
       </div>
     </div>
@@ -225,6 +226,38 @@
       <button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n-attr="aria-label:theme.dark;title:theme.dark"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button>
     </div>
     <button type="button" class="b-primary" data-action="closeHelp" data-i18n="help.gotIt">Got it</button>
+  </div>
+</dialog>
+
+<!-- What you get: example results, filled in by js/showcase.js. Can open on top of the guide -->
+<dialog class="help showcase" id="showcase" aria-labelledby="showcaseTitle">
+  <div class="help-head">
+    <h2 id="showcaseTitle" data-i18n="showcase.title">What you get</h2>
+    <p class="muted" data-i18n="showcase.note">Examples from a finished session, in your language and colours.</p>
+  </div>
+  <div class="help-body" id="showcaseBody" tabindex="0" autofocus>
+    <section class="sec wide">
+      <h3 data-i18n="showcase.shareTitle">Share your result</h3>
+      <p data-i18n="showcase.share">When a session ends, you can share it as an image: a summary, every problem, or a timeline.</p>
+      <div class="example-images" tabindex="0" role="group" data-i18n-attr="aria-label:showcase.shareTitle">
+        <img data-example="summary" width="1080" height="1350" alt="" data-i18n-attr="alt:share.summary">
+        <img data-example="problems" width="1080" height="1920" alt="" data-i18n-attr="alt:share.problems">
+        <img data-example="timeline" width="1080" height="1080" alt="" data-i18n-attr="alt:share.timeline">
+      </div>
+    </section>
+    <section class="sec">
+      <h3 data-i18n="showcase.historyTitle">See where your time went</h3>
+      <p data-i18n="showcase.history">The history lists every problem: how long it took, and whether you solved it or needed the solution.</p>
+      <div class="example-history" id="exampleHistory"></div>
+    </section>
+    <section class="sec">
+      <h3 data-i18n="showcase.miniTitle">Keep the time in view</h3>
+      <p data-i18n="showcase.mini">In Chrome and Edge, a mini timer stays on top of your other windows.</p>
+      <div class="example-mini" id="exampleMini" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="help-foot">
+    <button type="button" class="b-primary" data-action="closeShowcase" data-i18n="showcase.close">Close</button>
   </div>
 </dialog>
 

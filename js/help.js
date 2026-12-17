@@ -12,7 +12,8 @@ import { S, ui } from "./state.js";
 // 5: Unstuck only keeps time; the guide says what you may open in each round.
 // 6: naming problems, and choosing what the share image shows.
 // 7: the session is still there after a refresh or a closed tab.
-const HELP_VERSION = 7;
+// 8: example results, in "What you get".
+const HELP_VERSION = 8;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {
@@ -83,7 +84,8 @@ function helpHtml() {
   return `
     <section class="sec">
       <h3>${t("help.whatTitle")}</h3>
-      <p>${t("help.what")}</p>
+      <p>${t("help.what")}
+        <button type="button" class="link" data-action="openShowcase" aria-haspopup="dialog">${t("showcase.open")}</button></p>
     </section>
 
     <section class="sec">
@@ -149,9 +151,8 @@ export function renderHelp(open) {
   }
 }
 
-/** Escape and a click outside the guide close it too, like its button. */
-export function initHelp(close) {
-  const dialog = $("help");
+/** Escape and a click outside a popup close it too, like its button. */
+export function initPopup(dialog, close) {
   let pressedOutside = false; // so selecting text and letting go outside doesn't close it
   dialog.addEventListener("pointerdown", (e) => (pressedOutside = e.target === dialog));
   dialog.addEventListener("click", (e) => e.target === dialog && pressedOutside && close());

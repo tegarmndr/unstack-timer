@@ -4,7 +4,7 @@ import { CARD_FORMATS, drawCard, duration } from "./cards.js";
 import { APP_URL } from "./config.js";
 import { $, hm } from "./format.js";
 import { t } from "./i18n.js";
-import { S, doneIn, doneTotal, elapsed, solvedTotal, sumBlocks } from "./state.js";
+import { S, doneIn, elapsed, solvedIn } from "./state.js";
 
 let format = CARD_FORMATS[0];
 
@@ -17,24 +17,28 @@ export function setShareFormat(next) {
   note.textContent = t(note.dataset.i18n);
 }
 
-function sessionStats(now = Date.now()) {
-  const done = doneTotal();
-  const solved = solvedTotal();
+const sessionStats = () => statsFor(S.blocks, $("shareTopic").value.trim().slice(0, 40));
+
+/** What the image and the text say about a session's blocks. */
+export function statsFor(blocks, topic = "", now = Date.now()) {
+  const sum = (count) => blocks.reduce((total, b) => total + count(b), 0);
+  const done = sum(doneIn);
+  const solved = sum(solvedIn);
   return {
-    date: S.blocks[0]?.start ?? now,
-    work: sumBlocks("work", now),
+    date: blocks[0]?.start ?? now,
+    work: sum((b) => (b.type === "work" ? elapsed(b, now) : 0)),
     done,
     solved,
     withSolution: done - solved,
-    topic: $("shareTopic").value.trim().slice(0, 40),
-    problems: finishedProblems(),
-    blocks: blockList(now),
+    topic,
+    problems: finishedProblems(blocks),
+    blocks: blockList(blocks, now),
   };
 }
 
 /** Like the counts, without the problem being worked on now. */
-const finishedProblems = () =>
-  S.blocks
+const finishedProblems = (blocks) =>
+  blocks
     .flatMap((b) => b.problems ?? [])
     .filter((p) => p.end !== null)
     .map((p) => ({
@@ -45,9 +49,9 @@ const finishedProblems = () =>
     }));
 
 /** Numbered as in the history. A block of a few seconds with nothing done in it is left out. */
-function blockList(now) {
+function blockList(blocks, now) {
   const count = { work: 0, rest: 0 };
-  return S.blocks
+  return blocks
     .map((b) => {
       const ms = elapsed(b, now);
       const done = doneIn(b);

@@ -23,6 +23,15 @@ test("a round runs for its length, then time is up", () => {
   assert.ok(isAlarmShowing());
 });
 
+test("popups close when time is up, so the buttons can be seen", () => {
+  actions.startSession();
+  actions.startProblem();
+  actions.openHelp();
+  actions.openShowcase();
+  pass(10);
+  assert.deepEqual([ui.helpOpen, ui.showcaseOpen], [false, false]);
+});
+
 test("rounds go 10, 5, 5 minutes; after the third the problem is finished with the solution", () => {
   actions.startSession();
   actions.startProblem();
