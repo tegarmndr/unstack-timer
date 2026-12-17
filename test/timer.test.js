@@ -16,7 +16,7 @@ test("a round runs for its length, then time is up", () => {
   assert.equal(S.state, "ready");
   actions.startProblem();
   assert.equal(S.state, "running");
-  pass(9.99);
+  pass(14.99);
   assert.equal(S.state, "running");
   pass(0.01);
   assert.equal(S.state, "timesup");
@@ -32,7 +32,7 @@ test("seeing the solution asks first, and the round keeps running meanwhile", ()
   actions.keepTrying();
   assert.deepEqual([S.state, ui.askGiveUp], ["running", false]);
   actions.giveUp();
-  pass(6);
+  pass(11);
   assert.deepEqual([S.state, ui.askGiveUp, isAlarmShowing()], ["timesup", false, true]);
 });
 
@@ -57,7 +57,7 @@ test("giving up in round 1 stops the round and counts as done with the solution"
 test("giving up when time is up silences the alarm", () => {
   actions.startSession();
   actions.startProblem();
-  pass(10);
+  pass(15);
   actions.giveUp();
   assert.ok(!isAlarmShowing());
   actions.keepTrying();
@@ -74,14 +74,14 @@ test("popups close when time is up, so the buttons can be seen", () => {
   actions.openHelp();
   actions.openHowto();
   actions.openShowcase();
-  pass(10);
+  pass(15);
   assert.deepEqual([ui.helpOpen, ui.howtoOpen, ui.showcaseOpen], [false, false, false]);
 });
 
-test("rounds go 10, 5, 5 minutes; after the third the problem is finished with the solution", () => {
+test("rounds go 15, 10, 5 minutes; after the third the problem is finished with the solution", () => {
   actions.startSession();
   actions.startProblem();
-  for (const minutes of [10, 5, 5]) {
+  for (const minutes of [15, 10, 5]) {
     assert.equal(S.roundTotal, minutes * MIN);
     pass(minutes);
     assert.equal(S.state, "timesup");
@@ -91,14 +91,14 @@ test("rounds go 10, 5, 5 minutes; after the third the problem is finished with t
   assert.equal(S.state, "ready");
   assert.ok(!isAlarmShowing());
   const [p] = problems();
-  assert.deepEqual([p.round, p.solved, p.end - p.start], [3, false, 20 * MIN]);
+  assert.deepEqual([p.round, p.solved, p.end - p.start], [3, false, 30 * MIN]);
   assert.deepEqual([doneTotal(), solvedTotal()], [1, 0]);
 });
 
 test("+5 min runs the same round on, is counted, and starts over in the next round", () => {
   actions.startSession();
   actions.startProblem();
-  pass(10);
+  pass(15);
   actions.extend();
   assert.deepEqual([S.state, S.round, S.ext, S.roundTotal], ["running", 1, 1, 5 * MIN]);
   pass(5);
@@ -126,7 +126,7 @@ test("the next problem gets its whole round, not what was left of the last one",
   pass(4);
   actions.solved();
   actions.startProblem();
-  pass(9);
+  pass(14);
   assert.equal(S.state, "running");
   pass(1);
   assert.equal(S.state, "timesup");

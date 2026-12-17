@@ -48,8 +48,8 @@ test("a running round goes on after a refresh, and still ends on time", async ()
   pass(4);
   await reopenAfter(1);
   assert.deepEqual(restored, { timeAway: false });
-  assert.deepEqual([S.state, left(), worked(), findProblem(1).name], ["running", 5, 5, "Two Sum"]);
-  pass(5);
+  assert.deepEqual([S.state, left(), worked(), findProblem(1).name], ["running", 10, 5, "Two Sum"]);
+  pass(10);
   assert.equal(S.state, "timesup");
 });
 
@@ -66,7 +66,7 @@ test("a long time away isn't counted, and the round goes on from where it was", 
   actions.startProblem();
   pass(4);
   await reopenAfter(120);
-  assert.deepEqual([S.state, left(), worked(), restored.timeAway], ["running", 6, 4, true]);
+  assert.deepEqual([S.state, left(), worked(), restored.timeAway], ["running", 11, 4, true]);
   pass(2);
   actions.solved();
   const p = findProblem(1);
@@ -76,7 +76,7 @@ test("a long time away isn't counted, and the round goes on from where it was", 
 test("while a round runs, the 30 minutes start at its end", async () => {
   actions.startSession();
   actions.startProblem();
-  await reopenAfter(40);
+  await reopenAfter(45);
   assert.deepEqual([S.state, restored.timeAway], ["timesup", false]);
 
   localStorage.clear();
@@ -84,7 +84,7 @@ test("while a round runs, the 30 minutes start at its end", async () => {
   await open();
   actions.startSession();
   actions.startProblem();
-  await reopenAfter(41);
+  await reopenAfter(46);
   assert.deepEqual([S.state, restored.timeAway], ["running", true]);
 });
 
