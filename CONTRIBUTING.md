@@ -62,6 +62,7 @@ js/theme.js       System / Light / Dark
 js/config.js      defaults: round names and lengths, extra time, storage keys
 js/format.js      time formatting helpers
 js/help.js        the line under the buttons and the How it works guide
+js/howto.js       the How to use popup: the user guide
 js/share.js       sharing a session: what to say, the share sheet, download and copy
 js/cards.js       draws the share images
 js/showcase.js    the What you get popup: example results

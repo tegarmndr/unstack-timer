@@ -1,5 +1,6 @@
 // Guidance for people who open the link with no other explanation: one line under the buttons
-// that says what to do in the current state, and a "How it works" dialog for the whole flow.
+// that says what to do in the current state, and a "How it works" dialog: what it's for and how the
+// rounds work. The user guide is in howto.js.
 
 import { EXTRA_MIN, STORAGE_KEYS } from "./config.js";
 import { $ } from "./format.js";
@@ -12,7 +13,7 @@ import { S, ui } from "./state.js";
 // 5: Unstuck only keeps time; the guide says what you may open in each round.
 // 6: naming problems, and choosing what the share image shows.
 // 7: the session is still there after a refresh or a closed tab.
-// 8: example results, in "What you get".
+// 8: example results in "What you get", and every button in "How to use".
 const HELP_VERSION = 8;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
@@ -69,23 +70,18 @@ function guideText() {
 }
 
 function helpHtml() {
-  const min = EXTRA_MIN;
-  const item = (key) => `<li>${t(key, { min })}</li>`;
   const row = (name, use, minutes) => `
         <tr>
           <th scope="row"><b>${name}</b>${minutes ? `<span>${t("help.minutes", { min: minutes })}</span>` : ""}</th>
           <td>${t(use)}</td>
         </tr>`;
-  const fold = (title, ...keys) => `
-      <details>
-        <summary>${t(title)}</summary>
-        <ul class="tips">${keys.map(item).join("")}</ul>
-      </details>`;
+  const link = (action, label) =>
+    `<button type="button" class="link" data-action="${action}" aria-haspopup="dialog">${t(label)}</button>`;
   return `
     <section class="sec">
       <h3>${t("help.whatTitle")}</h3>
       <p>${t("help.what")}
-        <button type="button" class="link" data-action="openShowcase" aria-haspopup="dialog">${t("showcase.open")}</button></p>
+        ${link("openShowcase", "showcase.open")}</p>
     </section>
 
     <section class="sec">
@@ -102,6 +98,8 @@ function helpHtml() {
         </tbody>
       </table>
       <p class="note">${t("help.own")}</p>
+      <p>${t("howto.mention")}
+        ${link("openHowto", "howto.open")}</p>
     </section>
 
     <section class="sec">
@@ -110,19 +108,9 @@ function helpHtml() {
     </section>
 
     <section class="sec">
-      <h3>${t("help.stepsTitle")}</h3>
-      <ol class="steps">${["help.step1", "help.step2", "help.step3", "help.step4"].map(item).join("")}</ol>
-    </section>
-
-    <div class="folds">
-      ${fold("help.beforeTitle", "help.sound", "help.notifications", "help.phone")}
-      ${fold("help.logTitle", "help.logProblems", "help.logSolved", "help.logWithSolution")}
-      ${fold("help.knowTitle", "help.knowMini", "help.knowSettings", "help.knowTab", "help.knowShare")}
-      <details>
-        <summary>${t("help.whyTitle")}</summary>
-        <p>${t("help.why")}</p>
-      </details>
-    </div>`;
+      <h3>${t("help.whyTitle")}</h3>
+      <p>${t("help.why")}</p>
+    </section>`;
 }
 
 export function renderGuide() {
@@ -138,7 +126,7 @@ export function renderHelp(open) {
   $("helpNew").hidden = open || !hasNewInGuide();
 
   if (open) {
-    // Only when the text changed (language, round lengths): a redraw would fold the open sections
+    // Only when the text changed (language, round lengths): a redraw would lose a text selection
     const html = helpHtml();
     if (html !== shownHtml) body.innerHTML = shownHtml = html;
     if (!dialog.open) {

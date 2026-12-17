@@ -52,6 +52,7 @@
         <div class="links">
           <button type="button" class="link" data-action="openHelp" id="helpBtn"
             aria-haspopup="dialog"><span data-i18n="help.link">How it works</span><span class="new" id="helpNew" data-i18n="help.new" hidden>New</span></button>
+          <button type="button" class="link" data-action="openHowto" aria-haspopup="dialog" data-i18n="howto.title">How to use</button>
           <button type="button" class="link" data-action="openShowcase" aria-haspopup="dialog" data-i18n="showcase.title">What you get</button>
         </div>
       </div>
@@ -229,6 +230,18 @@
   </div>
 </dialog>
 
+<!-- How to use: the user guide, filled in by js/howto.js. Can open on top of How it works -->
+<dialog class="help" id="howto" aria-labelledby="howtoTitle">
+  <div class="help-head">
+    <h2 id="howtoTitle" data-i18n="howto.title">How to use</h2>
+    <p class="muted" data-i18n="howto.note">Every button, from starting a session to sharing it.</p>
+  </div>
+  <div class="help-body" id="howtoBody" tabindex="0" autofocus></div>
+  <div class="help-foot end">
+    <button type="button" class="b-primary" data-action="closeHowto" data-i18n="help.gotIt">Got it</button>
+  </div>
+</dialog>
+
 <!-- What you get: example results, filled in by js/showcase.js. Can open on top of the guide -->
 <dialog class="help showcase" id="showcase" aria-labelledby="showcaseTitle">
   <div class="help-head">
@@ -256,7 +269,7 @@
       <div class="example-mini" id="exampleMini" aria-hidden="true"></div>
     </section>
   </div>
-  <div class="help-foot">
+  <div class="help-foot end">
     <button type="button" class="b-primary" data-action="closeShowcase" data-i18n="showcase.close">Close</button>
   </div>
 </dialog>

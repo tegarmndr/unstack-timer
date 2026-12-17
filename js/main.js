@@ -1,5 +1,6 @@
 import { $ } from "./format.js";
 import { initPopup, isFirstVisit, renderGuide } from "./help.js";
+import { initHowto } from "./howto.js";
 import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
@@ -77,6 +78,10 @@ initPopup($("help"), () => {
   allActions.closeHelp();
   render();
 });
+initPopup($("howto"), () => {
+  allActions.closeHowto();
+  render();
+});
 initPopup($("showcase"), () => {
   allActions.closeShowcase();
   render();
@@ -97,6 +102,7 @@ setTheme(theme);
 setPalette(palette);
 setInterval(tick, 250);
 render();
+initHowto();
 initShowcase();
 
 initSession((restored) => {

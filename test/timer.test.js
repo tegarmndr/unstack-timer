@@ -27,9 +27,10 @@ test("popups close when time is up, so the buttons can be seen", () => {
   actions.startSession();
   actions.startProblem();
   actions.openHelp();
+  actions.openHowto();
   actions.openShowcase();
   pass(10);
-  assert.deepEqual([ui.helpOpen, ui.showcaseOpen], [false, false]);
+  assert.deepEqual([ui.helpOpen, ui.howtoOpen, ui.showcaseOpen], [false, false, false]);
 });
 
 test("rounds go 10, 5, 5 minutes; after the third the problem is finished with the solution", () => {
