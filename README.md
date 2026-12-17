@@ -11,7 +11,7 @@
 
 ![A round in progress, the choices when time is up, and the mini timer](docs/screenshot.png)
 
-Unstuck keeps one hard problem from taking over your study session. You try it on your own for fifteen minutes. If you're still stuck, you look for a hint, then for the method, and then you read the solution and move on.
+Unstuck keeps one hard problem from taking over your study session. You try it on your own for fifteen minutes. If you're still stuck, you look for a hint, then for the method, and then you read the solution and move on. You can also go to the solution sooner. That's part of the method.
 
 It works for anything you learn by doing exercises, like maths, physics, a language or coding. You bring the problems and the materials. Unstuck only keeps the time.
 
@@ -26,7 +26,15 @@ It works for anything you learn by doing exercises, like maths, physics, a langu
 
 When a round ends, an alarm rings. You go to the next round, take five more minutes if you're close, or mark the problem as solved. You can change the length of each round in Settings.
 
+The app has a step-by-step guide too: open **How to use** at the top of the page. **What you get** shows example results.
+
 ## Features
+
+### Giving up is allowed, in any round
+
+Press **See the solution** whenever you've had enough. Unstuck asks first, in case you pressed it by accident, and the round keeps running until you say yes. Then the timer stops, so you can read the solution and go on to the next problem.
+
+<img src="docs/see-solution.png" width="760" alt="Unstuck asks whether to stop and see the solution. After a yes, it says it's time for the solution">
 
 ### A mini timer on top of your other apps
 
@@ -53,6 +61,7 @@ Share a session as a summary, a list of problems or a timeline. The images are m
 - The alarm rings even when you're in another tab.
 - Your session is still there after a refresh or a closed tab.
 - Rest between problems and your work time pauses.
+- If you're away for more than about 30 minutes, that time isn't counted as work.
 
 ## Why Unstuck exists
 
@@ -71,7 +80,7 @@ None of this is specific to coding, so it works for any subject. If you do use i
 
 ## Privacy
 
-There is no account and no tracking, and the page makes no requests to other sites. Your settings and your current session are stored in your own browser. Pressing **Done** deletes the session.
+There is no account and no tracking, and the page makes no requests to other sites. Your settings and your current session are stored in your own browser. Pressing **Done** deletes the session, after asking you first.
 
 ## Running locally
 

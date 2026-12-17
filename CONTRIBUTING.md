@@ -31,8 +31,8 @@ Scopes we use:
 | ------- | --------------------------------------------------------- |
 | `timer` | Rounds, countdown, alarm, session and rest logic          |
 | `mini`  | The picture-in-picture mini timer                         |
-| `ui`    | Main page layout, styles, favicon, tab title              |
-| `theme` | Light / dark / system theme                               |
+| `ui`    | Main page layout, popups, styles, favicon, tab title      |
+| `theme` | Light / dark / system theme and the colours               |
 | `a11y`  | Accessibility                                             |
 | `share` | Sharing a session as an image or text                     |
 | `i18n`  | Text in the dictionary and translations                   |
@@ -46,6 +46,7 @@ Add a new scope here when a new part of the app appears, rather than stretching 
 index.html        markup
 favicon.svg       the logo: tab icon, page header and mini timer
 link-preview.jpg  the image shown for a link to Unstuck, drawn by scripts/link-preview.html
+docs/             the images in README.md
 fonts/            Inter and JetBrains Mono, with their licences (SIL Open Font License)
 css/tokens.css    colours and fonts
 css/app.css       the main page
@@ -58,8 +59,8 @@ js/render.js      draws the page and the mini timer from the state
 js/rounds.js      round durations and their panel
 js/mini.js        the picture-in-picture mini timer
 js/alarm.js       alarm sound and notifications
-js/theme.js       System / Light / Dark
-js/config.js      defaults: round names and lengths, extra time, storage keys
+js/theme.js       System / Light / Dark and the five colours
+js/config.js      round lengths and limits, extra time, the app's address, storage keys
 js/format.js      time formatting helpers
 js/help.js        the line under the buttons and the How it works guide
 js/howto.js       the How to use popup: the user guide
@@ -68,7 +69,7 @@ js/cards.js       draws the share images
 js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
-test/             tests for the timer, the saved session and the texts
+test/             tests for the timer, the saved session, the example session and the texts
 scripts/          commit checks, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
@@ -89,10 +90,15 @@ Everything is in the visitor's own `localStorage`:
 | `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
 | `unstuck-session` | The current session: its times, results and the names you gave to problems | From **Start session** until **Done** |
 
+### Images
+
+When a change shows in the images of `README.md`, update the files in `docs/` in the same PR, and
+`link-preview.jpg` if the rounds, the tagline, the logo or the default colours change.
+
 ## Text in the app
 
-Every piece of text the app shows lives in `js/i18n.js`, keyed by name: buttons, labels, the guide,
-the share card. Code calls `t("key", { vars })`; static text in `index.html` carries
+Every piece of text the app shows lives in `js/i18n.js`, keyed by name: buttons, labels, the popups,
+the share images. Code calls `t("key", { vars })`; static text in `index.html` carries
 `data-i18n="key"` (or `data-i18n-attr="placeholder:key"`). To change wording, edit the dictionary,
 not the markup or the code. Add new text there too, so it can be translated.
 
@@ -151,9 +157,9 @@ docs: add contributing guide
 ```
 
 ```
-feat(timer)!: change round lengths to 10/10/5 minutes
+feat(timer)!: change round lengths to 20/10/10 minutes
 
-Shorter last round, based on how long hints actually take.
+Longer last round, based on how long the method actually takes.
 
 BREAKING CHANGE: saved sessions from older versions show the old round lengths.
 Refs: #12
@@ -178,12 +184,13 @@ npm test
 They use Node's own test runner (20.11 or later), so there's nothing to install. CI runs them on every
 PR, and a push to `main` is only deployed if they pass.
 
-| File                   | Covers                                                                    |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `test/timer.test.js`   | What each button does, rounds, work and rest time                         |
-| `test/session.test.js` | Keeping the session, putting it back, time away, two tabs, damaged data   |
-| `test/i18n.test.js`    | Every language has every text, and every text that's asked for exists     |
-| `test/format.test.js`  | Countdown and durations                                                   |
+| File                    | Covers                                                                  |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `test/timer.test.js`    | What each button does, rounds, work and rest time                       |
+| `test/session.test.js`  | Keeping the session, putting it back, time away, two tabs, damaged data |
+| `test/i18n.test.js`     | Every language has every text, and every text that's asked for exists   |
+| `test/format.test.js`   | Countdown and durations                                                 |
+| `test/showcase.test.js` | The example session in What you get adds up                             |
 
 `test/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
 timer and the share images still need a look in a real browser. When you fix a bug in the timer or the
