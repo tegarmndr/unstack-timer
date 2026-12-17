@@ -106,6 +106,15 @@ const en = {
   "invite.more": "Other apps",
   "invite.copyFailed": "Couldn't copy here. Select the text above and copy it yourself.",
   "invite.shareFailed": "Sharing isn't available here. Try Copy text and link.",
+  "invite.asImage": "Share as an image",
+  "invite.asImageNote": "Sized for stories and statuses. The address on it can't be tapped, so add the link too.",
+  "invite.copyLink": "Copy link",
+  "invite.imageFailed": "Couldn't make the image here. Try Copy text and link.",
+  "invite.imageShareFailed": "Sharing isn't available here. Try Download image.",
+  // On the image
+  "invite.imageTitle": "Goal: 10 problems.\nAn hour later:\nstill on number 1.",
+  "invite.imageAbout": "Unstuck is a timer for drilling problems.\nTime's up? Time to move on.",
+  "invite.imageFree": "Try it free. No sign-up.",
 
   // "What you get": example results
   "showcase.title": "What you get",
@@ -412,6 +421,14 @@ const id = {
   "invite.more": "Aplikasi lain",
   "invite.copyFailed": "Tidak bisa menyalin di sini. Blok teks di atas, lalu salin sendiri.",
   "invite.shareFailed": "Tidak bisa membagikan dari sini. Coba Salin teks dan link.",
+  "invite.asImage": "Bagikan sebagai gambar",
+  "invite.asImageNote": "Pas untuk Story atau Status. Alamat di gambar tidak bisa diklik, jadi sertakan link juga.",
+  "invite.copyLink": "Salin link",
+  "invite.imageFailed": "Gambarnya tidak bisa dibuat di sini. Coba Salin teks dan link.",
+  "invite.imageShareFailed": "Tidak bisa membagikan dari sini. Coba Unduh gambar.",
+  "invite.imageTitle": "Niatnya 10 soal.\nSejam kemudian,\nmasih nomor 1.",
+  "invite.imageAbout": "Unstuck itu timer buat drilling soal.\nWaktunya habis? Saatnya lanjut.",
+  "invite.imageFree": "Coba gratis, tanpa daftar.",
 
   // "What you get": example results
   "showcase.title": "Contoh hasil",

@@ -1129,8 +1129,34 @@ footer a:focus-visible,
   text-decoration: none;
 }
 
-.invite #inviteStatus:empty {
-  display: none;
+.invite-image {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.invite-image img {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* Not drawn yet: keep its place, without the browser's frame for a missing image */
+.invite-image img:not([src]) {
+  visibility: hidden;
+}
+
+.invite-image h3,
+.invite-image p {
+  margin: 0 0 8px;
+}
+
+/* Next to Close, so it's in view wherever the popup is scrolled to */
+.invite #inviteStatus {
+  flex: 1;
+  margin: 0;
 }
 
 /* "What you get", a wider popup in the guide's style */
