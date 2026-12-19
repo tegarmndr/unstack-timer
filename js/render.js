@@ -104,7 +104,7 @@ export function render() {
 
 /** Countdown text, label under it, ring fill (0–1) and the label above the ring, for the current state. */
 function timerView(now) {
-  const problem = t("top.problem", { problem: S.problemNo, round: S.round });
+  const problem = t("top.problem", { problem: S.problemNo });
   switch (S.state) {
     case "idle":
       return { cd: mmss(roundMin[0] * 60000), phase: t("phase.notStarted"), frac: 1, label: t("top.noProblem") };
@@ -162,12 +162,15 @@ export function tick() {
   $("tz").textContent = `${tzName} · ${tzOffset()}`;
 
   // How long the open problem has taken, so a few "+5 min" don't add up unnoticed. Past the planned
-  // rounds it turns to the warning colour. The mini timer, short of room, shows it instead of the session.
+  // rounds it turns to the warning colour. The page shows it next to the session; the mini timer, short
+  // of room, shows it instead of the session.
   const work = sumBlocks("work", now);
   const problem = problemTime(now);
   const over = problem !== null && problem > plannedTime();
   $("session").textContent = hms(work);
   $("sessionNote").textContent = S.state === "rest" ? t("top.paused") : "";
+  $("problemClock").textContent = problem === null ? "" : hms(problem);
+  $("problemWrap").classList.toggle("over", over);
 
   const v = timerView(now);
   if (S.state === "running" && v.left <= 0) {

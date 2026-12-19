@@ -434,6 +434,13 @@ button.link:active {
   font-weight: 500;
 }
 
+/* The problem has taken longer than its three rounds were planned for */
+.topline .over,
+.topline .over strong {
+  color: var(--warning);
+  font-weight: 600;
+}
+
 .ring {
   position: relative;
   width: 248px;
