@@ -52,7 +52,7 @@ function historyHtml(blocks) {
 
 const miniHtml = () => `
   <div class="mini-head"><span><img src="favicon.svg" alt="" width="18" height="18">Unstuck</span>
-    <span class="mono">${t("mini.session", { time: hms(3.75 * MIN), paused: "" })}</span></div>
+    <span class="mono">${t("mini.problemTime", { problem: 1, time: hms(15 * MIN - (11 * MIN + 27000)) })}</span></div>
   <div class="mini-status">${t("mini.round", { round: 1, ext: "" })}</div>
   <div class="mini-time mono">11:27</div>
   <div class="mini-bar"><div></div></div>

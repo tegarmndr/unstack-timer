@@ -18,6 +18,9 @@ function load() {
 /** Minutes for rounds 1–3. */
 export let roundMin = load();
 
+/** The time the three rounds add up to: a problem that takes longer has gone past the plan. */
+export const plannedTime = () => roundMin.reduce((sum, m) => sum + m, 0) * 60000;
+
 export const isDefaultRounds = () => roundMin.every((m, i) => m === DEFAULT_ROUND_MIN[i]);
 
 function save() {

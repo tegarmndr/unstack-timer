@@ -44,6 +44,9 @@ export const openProblem = () => openBlock().problems.at(-1);
 /** How long a block or a problem took, so far if it's still open. */
 export const elapsed = (x, now) => (x.end ?? now) - x.start - (x.away ?? 0);
 
+/** How long the problem being worked on has taken so far, all its rounds and extra time included; null between problems. */
+export const problemTime = (now) => (["running", "timesup", "solution"].includes(S.state) ? elapsed(openProblem(), now) : null);
+
 export const sumBlocks = (type, now) =>
   S.blocks.filter((b) => b.type === type).reduce((sum, b) => sum + elapsed(b, now), 0);
 
