@@ -10,9 +10,9 @@ import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { renderInvite } from "./invite.js";
 import { MINI_SUPPORTED, mini } from "./mini.js";
-import { renderRoundsPanel, roundMin } from "./rounds.js";
+import { plannedTime, renderRoundsPanel, roundMin } from "./rounds.js";
 import { renderShowcase } from "./showcase.js";
-import { S, doneIn, doneTotal, elapsed, extLabel, findProblem, openBlock, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
+import { S, doneIn, doneTotal, elapsed, extLabel, findProblem, openBlock, problemTime, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
 import { timesUp } from "./timer.js";
 
 /** 24-hour "16:54:47" in every language (some locales would use dots). */
@@ -161,7 +161,11 @@ export function tick() {
   $("clock").textContent = clockTime(now);
   $("tz").textContent = `${tzName} · ${tzOffset()}`;
 
+  // How long the open problem has taken, so a few "+5 min" don't add up unnoticed. Past the planned
+  // rounds it turns to the warning colour. The mini timer, short of room, shows it instead of the session.
   const work = sumBlocks("work", now);
+  const problem = problemTime(now);
+  const over = problem !== null && problem > plannedTime();
   $("session").textContent = hms(work);
   $("sessionNote").textContent = S.state === "rest" ? t("top.paused") : "";
 
@@ -182,13 +186,19 @@ export function tick() {
   document.title = t(titleKey[S.state] ?? "title.idle", { cd: v.cd, round: S.round });
 
   if (ui.logOpen && S.blocks.length) renderSummary(now);
-  if (mini) tickMini(v, work);
+  if (mini) tickMini(v, work, problem, over);
 }
 
-function tickMini(v, work) {
+function tickMini(v, work, problem, over) {
   const d = mini.document;
-  d.getElementById("mSession").textContent =
-    S.state === "idle" ? "" : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
+  const clock = d.getElementById("mSession");
+  clock.textContent =
+    S.state === "idle"
+      ? ""
+      : problem !== null
+        ? t("mini.problemTime", { problem: S.problemNo, time: hms(problem) })
+        : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
+  clock.classList.toggle("over", over);
   showTime(d.getElementById("mCd"), v.cd);
   d.getElementById("mStatus").textContent = ui.askGiveUp
     ? t("giveUp.askShort")

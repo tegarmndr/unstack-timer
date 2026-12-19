@@ -66,6 +66,12 @@ body {
   color: var(--muted);
 }
 
+/* The problem has taken longer than its three rounds were planned for */
+.sess.over {
+  color: var(--warning);
+  font-weight: 600;
+}
+
 .mid {
   flex: 1;
   min-height: 0;

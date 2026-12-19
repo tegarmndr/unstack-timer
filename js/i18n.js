@@ -78,6 +78,7 @@ const en = {
 
   // Mini timer
   "mini.session": "Session {time}{paused}",
+  "mini.problemTime": "Problem {problem} · {time}",
   "mini.round": "Round {round}/3{ext}",
   "mini.timesUp": "Round {round}/3 · Time's up",
   "mini.outOfRounds": "Round {round}/3 · See the solution",
@@ -396,6 +397,7 @@ const id = {
   "title.done": "Sesi selesai · Unstuck",
 
   "mini.session": "Sesi {time}{paused}",
+  "mini.problemTime": "Soal {problem} · {time}",
   "mini.round": "Ronde {round}/3{ext}",
   "mini.timesUp": "Ronde {round}/3 · Waktu habis",
   "mini.outOfRounds": "Ronde {round}/3 · Lihat pembahasan",
